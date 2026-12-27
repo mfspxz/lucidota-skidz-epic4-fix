@@ -15,17 +15,20 @@
 //! overwriting the frozen extract. With no argument the output
 //! path is exactly the Python's.
 //!
-//! HTTP: the Python used urllib; the port shells out to `curl`
-//! (a binary), the estate pattern — see
-//! tools/rust/PORT-NOTES-fetch-osm.md for parity notes.
+//! HTTP: the Python used urllib; the port originally shelled
+//! out to `curl`. INX-001 (org-026 adoption): HTTP is now the
+//! estate's https-transport organelle (`ref-https-transport`)
+//! in-process via `send_blocking` — the fetch-sro pattern. No
+//! curl subprocess anywhere in this bin.
 
 use std::collections::BTreeMap;
 use std::env;
 use std::fs;
 use std::path::PathBuf;
-use std::process::{exit, Command};
+use std::process::exit;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use ref_https_transport::{HttpsRequest, Method};
 use serde_json::Value;
 
 /// fetch_osm.py's BBOX: (south, west, north, east) of the DTES
@@ -56,7 +59,7 @@ const MIRRORS: [&str; 2] = [
 const USER_AGENT: &str = "skidzontheblock-factory/1.0";
 
 /// fetch_osm.py's urlopen timeout was 110s.
-const CURL_MAX_TIME: &str = "110";
+const TIMEOUT_MS: u64 = 110_000;
 
 /// Repo root: the Python hardcoded the absolute output path.
 /// The port follows the crate pattern (nim-package,
@@ -91,43 +94,36 @@ fn quote_plus(text: &str) -> String {
     out
 }
 
-/// POST the form body to one mirror via curl and return the raw
+/// POST the form body to one mirror via the https-transport
+/// organelle (org-026, `send_blocking`) and return the raw
 /// response bytes. Err carries a short failure description.
 ///
 /// urllib raises on HTTP >= 400 (HTTPError) as well as on
 /// transport errors, and the Python then tries the next mirror;
-/// `curl --fail` reproduces that trigger (exit 22 on HTTP
-/// errors). The Python's urllib also sent
+/// the transport returns statuses as data, so this caller
+/// checks `status >= 400` itself — the `--fail` semantics the
+/// curl version had. The Python's urllib also sent
 /// `Accept-Encoding: identity`, so the raw bytes it wrote were
 /// the uncompressed JSON; the same header is set here.
 fn fetch(url: &str, body: &str) -> Result<Vec<u8>, String> {
-    let out = Command::new("curl")
-        .arg("-sS")
-        .arg("--fail")
-        .arg("--max-time")
-        .arg(CURL_MAX_TIME)
-        .arg("-X")
-        .arg("POST")
-        .arg(url)
-        .arg("-H")
-        .arg(format!("User-Agent: {USER_AGENT}"))
-        .arg("-H")
-        .arg("Content-Type: application/x-www-form-urlencoded")
-        .arg("-H")
-        .arg("Accept-Encoding: identity")
-        .arg("--data-binary")
-        .arg(body)
-        .output()
-        .map_err(|e| format!("curl spawn failed: {e}"))?;
-    if !out.status.success() {
-        let stderr = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        return Err(if stderr.is_empty() {
-            format!("curl exited with {}", out.status)
-        } else {
-            stderr
-        });
+    let req = HttpsRequest::new(Method::Post, url)
+        .header("User-Agent", USER_AGENT)
+        .header("Content-Type", "application/x-www-form-urlencoded")
+        .header("Accept-Encoding", "identity")
+        .body(body.as_bytes().to_vec())
+        .timeout_ms(TIMEOUT_MS)
+        // The DTES-core extract is ~4.2 MB; the cap exists so a
+        // pathological response is an error, never a silently
+        // truncated parse (fetch-sro pattern).
+        .max_bytes(64 * 1024 * 1024);
+    let resp = ref_https_transport::send_blocking(&req).map_err(|e| e.to_string())?;
+    if resp.truncated {
+        return Err("response exceeded the 64 MiB cap".to_string());
     }
-    Ok(out.stdout)
+    if resp.status >= 400 {
+        return Err(format!("HTTP {}", resp.status));
+    }
+    Ok(resp.body)
 }
 
 /// (year, month, day) for a day count since 1970-01-01 —

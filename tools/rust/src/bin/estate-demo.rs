@@ -12,8 +12,11 @@
 //!    timestamp) for a sample newspaper issue, sign the envelope
 //!    with wsign, and validate hash / version vector / timestamp /
 //!    signature inside this program.
-//! 3. ai-router — one POST /v1/chat/completions call (via curl)
-//!    for a one-line NPC barker line; raw response saved verbatim.
+//! 3. ai-router — one POST /v1/chat/completions call (via the
+//!    org-026 https-transport organelle, `send_blocking` —
+//!    INX-003 swapped it off the curl subprocess the first port
+//!    used) for a one-line NPC barker line; raw response saved
+//!    verbatim.
 //!
 //! Every step records what ACTUALLY happened (real command output,
 //! real model name returned, failures stated plainly) into
@@ -24,6 +27,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use ref_https_transport::{HttpsRequest, Method};
 
 // ------------------------------------------------------------------
 // Constants (mirroring the Python module)
@@ -917,11 +922,13 @@ fn step2_inner(
 }
 
 // ------------------------------------------------------------------
-// Step 3 — ai-router chat completion via curl
+// Step 3 — ai-router chat completion via org-026 https-transport
 //
 // The Python shells out to router-call.py (urllib + vault
-// credential). The Rust port calls the same endpoint with curl
-// directly, using the same key lookup order as router-call.py's
+// credential). The Rust port originally called the same endpoint
+// with a curl subprocess; INX-003 swapped that to the estate's
+// https-transport organelle (ref-https-transport, send_blocking),
+// using the same key lookup order as router-call.py's
 // local_bearer(): ~/workspace/keys/ROUTER_KEY first, then the
 // .router_key file beside router-call.py. (The vault-surrogate
 // fallback is not available to the port — see PORT-NOTES.)
@@ -942,8 +949,10 @@ fn router_key(home: &Path) -> Option<String> {
     None
 }
 
-/// Split curl's stdout: body + "\n" + status code (from
-/// -w "\n%{http_code}"). Returns (code, body).
+/// Split the synthesized transport stdout: body + "\n" + status
+/// code (the shape curl's -w "\n%{http_code}" produced, kept so
+/// the raw-record assembly below is byte-identical to the curl
+/// version's). Returns (code, body).
 fn split_curl_stdout(stdout: &str) -> Option<(u32, String)> {
     let idx = stdout.rfind('\n')?;
     let code: u32 = stdout[idx + 1..].trim().parse().ok()?;
@@ -994,24 +1003,33 @@ fn step3_inner(home: &Path, here: &Path) -> Result<(bool, Vec<String>), String> 
             ))
         }
     };
-    let args: Vec<String> = vec![
-        "-sS".to_string(),
-        "-X".to_string(),
-        "POST".to_string(),
-        ROUTER_URL.to_string(),
-        "-H".to_string(),
-        format!("Authorization: Bearer {key}"),
-        "-H".to_string(),
-        "Content-Type: application/json".to_string(),
-        "-H".to_string(),
-        format!("User-Agent: {ROUTER_UA}"),
-        "--data".to_string(),
-        format!("@{}", req_path.display()),
-        "-w".to_string(),
-        "\n%{http_code}".to_string(),
-    ];
-    let (rc, stdout, stderr) = run_capture(Path::new("curl"), &args, 240)
-        .map_err(|e| format!("EXCEPTION: {e}"))?;
+    // INX-003: the POST goes through the org-026 transport
+    // in-process. The (rc, stdout, stderr) triple the assembly
+    // below consumes is synthesized in curl's shape: rc 0 on a
+    // completed transfer, stdout = body + "\n" + status code
+    // (curl's -w), stderr empty; on a transport failure rc 1,
+    // empty stdout, the error text on stderr — the same failure
+    // shape a failed curl run produced. The request body is the
+    // request file's bytes verbatim (curl's --data @file), and
+    // the 240s outer bound the curl run had is the transport's
+    // whole-transfer timeout here.
+    let req_body = fs::read(&req_path).map_err(|e| format!("EXCEPTION: OSError: {e}"))?;
+    let req = HttpsRequest::new(Method::Post, ROUTER_URL)
+        .header("Authorization", format!("Bearer {key}"))
+        .header("Content-Type", "application/json")
+        .header("User-Agent", ROUTER_UA)
+        .body(req_body)
+        .timeout_ms(240_000)
+        .max_bytes(64 * 1024 * 1024);
+    let (rc, stdout, stderr) = match ref_https_transport::send_blocking(&req) {
+        Ok(resp) if !resp.truncated => (
+            0,
+            format!("{}\n{}", String::from_utf8_lossy(&resp.body), resp.status),
+            String::new(),
+        ),
+        Ok(_) => (1, String::new(), "response exceeded the 64 MiB cap".to_string()),
+        Err(e) => (1, String::new(), e.to_string()),
+    };
 
     // Assemble the raw record in router-call.py's output shape:
     // "HTTP <code>" line, then the body, then a trailing newline

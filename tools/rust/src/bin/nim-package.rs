@@ -18,16 +18,20 @@
 //! package is canon. See tools/rust/PORT-NOTES-nim-package.md for
 //! parity notes against the Python originals.
 //!
-//! HTTP: shells out to `curl` (a binary) against the ai-router
-//! worker, with the bearer key read from the same files
+//! HTTP: the estate's https-transport organelle
+//! (`ref-https-transport`, org-026) in-process via
+//! `send_blocking` against the ai-router worker — INX-002
+//! swapped it off the `curl` subprocess the first port used —
+//! with the bearer key read from the same files
 //! router-call.py prefers (~/workspace/keys/ROUTER_KEY, then the
 //! router skill's legacy .router_key). No Python anywhere.
 
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{exit, Command};
+use std::process::exit;
 
+use ref_https_transport::{HttpsRequest, Method};
 use serde_json::{json, Value};
 
 const MODEL: &str = "nim/google/gemma-4-31b-it";
@@ -38,7 +42,7 @@ const USER_AGENT: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KH
 /// fired long before the Python scripts' outer subprocess
 /// timeouts (200s wo / 280s chunks) ever could. 120s is therefore
 /// the effective per-call timeout of the Python pair; keep it.
-const CURL_MAX_TIME: &str = "120";
+const TIMEOUT_MS: u64 = 120_000;
 
 /// Verbatim from nim_package_wo.py (leading/trailing newlines
 /// included — the prompt is DIGEST + LAYOUT + INSTR).
@@ -156,32 +160,30 @@ fn router_key() -> Option<String> {
     None
 }
 
-/// POST the request file to the ai-router via curl and return the
-/// raw response body. Returns None on any transport failure —
-/// mirroring the Python pair, where a failed router-call left
-/// stdout empty and the caller reported FAIL / PARSE FAIL.
+/// POST the request file to the ai-router via the
+/// https-transport organelle (org-026, `send_blocking`) and
+/// return the raw response body. Returns None on any transport
+/// failure — mirroring the Python pair, where a failed
+/// router-call left stdout empty and the caller reported FAIL /
+/// PARSE FAIL. The curl version had no `--fail`, so HTTP error
+/// statuses were handed back as body exactly as the transport
+/// hands them back here; only a missing response is None. The
+/// request body is the file's bytes verbatim (curl's
+/// `--data-binary @file`).
 fn router_call(req_path: &Path, key: &str) -> Option<String> {
-    let out = Command::new("curl")
-        .arg("-sS")
-        .arg("--max-time")
-        .arg(CURL_MAX_TIME)
-        .arg("-X")
-        .arg("POST")
-        .arg(ROUTER_URL)
-        .arg("-H")
-        .arg(format!("Authorization: Bearer {key}"))
-        .arg("-H")
-        .arg("Content-Type: application/json")
-        .arg("-H")
-        .arg(format!("User-Agent: {USER_AGENT}"))
-        .arg("--data-binary")
-        .arg(format!("@{}", req_path.display()))
-        .output()
-        .ok()?;
-    if !out.status.success() {
+    let body = fs::read(req_path).ok()?;
+    let req = HttpsRequest::new(Method::Post, ROUTER_URL)
+        .header("Authorization", format!("Bearer {key}"))
+        .header("Content-Type", "application/json")
+        .header("User-Agent", USER_AGENT)
+        .body(body)
+        .timeout_ms(TIMEOUT_MS)
+        .max_bytes(64 * 1024 * 1024);
+    let resp = ref_https_transport::send_blocking(&req).ok()?;
+    if resp.truncated {
         return None;
     }
-    Some(String::from_utf8_lossy(&out.stdout).into_owned())
+    Some(String::from_utf8_lossy(&resp.body).into_owned())
 }
 
 /// Pull (content, model) out of a chat-completions response body.

@@ -57,9 +57,10 @@ name = "fetch-sro"
 path = "src/bin/fetch-sro.rs"
 
 # fetch-osm uses serde_json for PARSING the Overpass response
-# summary only (already declared below); HTTP is a curl
-# subprocess (the Python used urllib — see
-# PORT-NOTES-fetch-osm.md).
+# summary only (already declared below); HTTP is the
+# ref-https-transport organelle (org-026) in-process — INX-001
+# swapped it off the curl subprocess the first port used (the
+# Python used urllib — see PORT-NOTES-fetch-osm.md).
 [[bin]]
 name = "fetch-osm"
 path = "src/bin/fetch-osm.rs"
