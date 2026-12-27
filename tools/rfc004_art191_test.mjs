@@ -211,15 +211,15 @@ check('stored name is exactly "Brickhouse"', src && src.name === 'Brickhouse', s
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 4 distinct nodes', distinct.size === 4, `${distinct.size}`);
 check('registry maps 295769099 to brickhouse', BUILDING_ART.get(295769099) === 'brickhouse');
-check('registry now holds 185 footprints', BUILDING_ART.size === 185, `${BUILDING_ART.size}`);
+check('registry now holds 186 footprints', BUILDING_ART.size === 186, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 182 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 182,
+check('audit: exactly 183 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 183,
   `${dressedNamed.length}/${named.length}`);
-check('The Argyll (299783925) is not dressed',
-  buildingArtKey(byId.get(299783925)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 299783925 }) === null);
+check('Des Brisay Block (136570551) is not dressed',
+  buildingArtKey(byId.get(136570551)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 136570551 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'brickhouse.png');
 check('asset brickhouse.png exists', existsSync(file));

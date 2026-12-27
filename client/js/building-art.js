@@ -9445,6 +9445,7 @@ export const BUILDING_ART = new Map([
   [363413673, 'woodwards-pedestrian-bridge'],
   [136570540, 'gastown-hotel'],
   [297968283, 'mavis-mcmullen-place-downtown'],
+  [299783925, 'the-argyll'],
 ]);
 
 export function buildingArtKey(building) {
