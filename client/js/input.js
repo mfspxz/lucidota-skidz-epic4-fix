@@ -43,6 +43,8 @@ const ACTION_KEYS = {
   KeyC: 'color',
   KeyT: 'spray-design',
   KeyB: 'spray-buff',
+  KeyH: 'whinny',
+  KeyV: 'ride-trike',
   Enter: 'finish',
   // U-045: dialogue option keys — the number row (and the
   // numpad) pick the dialogue box's numbered options. The

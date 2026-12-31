@@ -76,7 +76,11 @@ import { createMenus } from './menus.js';
 import { createComplaints } from './complaints.js';
 import { createDuoCops } from './duo-cops.js';
 import { createCitywide } from './sparkle-pony-citywide.js';
+import { createMetalSparkleRider } from './metal-sparkle-rider.js';
 import { createSparkleGps } from './sparkle-gps.js';
+import { createVoices, mountSubtitles } from './voices.js';
+import { createSageCult } from './sage-cult.js';
+import { createRadio } from './radio.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -110,6 +114,23 @@ const hudState = createHudState();
 game.hud = hudState;
 game.hudFeed = (t) => pushFeed(hudState, t, performance.now() / 1000);
 game.hudToast = (t) => pushToast(hudState, t, performance.now() / 1000);
+// VOICES: generated TTS for everyone (K toggles), subtitles overlay,
+// gibberish-blip fallback. Dialogue nodes + named barks speak.
+game.voices = createVoices({
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onSubtitle: mountSubtitles(),
+  audioContext: () => {
+    if (!game._voiceCtx && typeof AudioContext !== 'undefined') game._voiceCtx = new AudioContext();
+    return game._voiceCtx || null;
+  },
+});
+window.addEventListener('keydown', (ev) => {
+  if (ev.code === 'KeyK' && !ev.repeat) {
+    const on = game.voices.toggle();
+    game.hudToast(on ? '🗣 VOICES ON' : '🤐 VOICES OFF (subtitles stay)');
+    if (on) game.voices.speak('Voices on. The whole block talks now.', { speaker: 'sparkle-pony-cop', interrupt: true });
+  }
+});
 // Complaints Department: Miss Information Boots, desk east of spawn.
 game.complaints = createComplaints({ x: Player.x + 220, y: Player.y + 60, storage: typeof localStorage !== 'undefined' ? localStorage : null });
 // The Duo: Hobo Cop (half man half horse, knows every alley) +
@@ -118,11 +139,21 @@ game.complaints = createComplaints({ x: Player.x + 220, y: Player.y + 60, storag
 game.duoCops = createDuoCops({
   x: Player.x, y: Player.y,
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
-  onEvent: (e) => { if (e.text) UI.showPrompt(e.text); },
+  onEvent: (e) => {
+    if (e.text) { UI.showPrompt(e.text); game.voices.speak(e.text, { speaker: e.npc || 'narrator' }); }
+  },
 });
 // SPARKLE PONY CITYWIDE: poster campaign, ticker, TRICYCLE app
 // (Y), Whinny Across The City quest, stick cutscene cards.
 game.citywide = createCitywide({
+  x: Player.x, y: Player.y,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
+});
+// METAL SPARKLE PONY RIDER: rideable trike (V mount/dismount,
+// E near trike too), pony companion follow/patrol/sidecar,
+// whinny horn (H), wheelie (Space rolling), quest chain.
+game.rider = createMetalSparkleRider({
   x: Player.x, y: Player.y,
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
@@ -133,6 +164,13 @@ game.citywide = createCitywide({
 game.sparkleGps = createSparkleGps({
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   fetchFn: typeof fetch !== 'undefined' ? fetch.bind(window) : null,
+});
+// DTES SATIRE + SAGE WORSHIP CULT: fictional worst bastards loudly
+// worship vancouversublets.ca (verified), history plaque quest.
+game.sageCult = createSageCult({
+  x: Player.x, y: Player.y,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
 });
 setInterval(() => game.sparkleGps.poll(), 20000);
 window.addEventListener('keydown', (ev) => {
@@ -166,7 +204,7 @@ game.combat = {
   stamina: createStamina(),
   tutorial: createTutorial(),
   onHit: (hit) => combatOnHit(
-    { ...Juice, sound: (id) => AudioSFX.play(id === 'combat_kill' ? 'success' : 'warning') },
+    { ...Juice, sound: (id) => AudioSFX.play(id) }, // synth combat_* ids
     hit,
   ),
 };
@@ -295,6 +333,11 @@ game.zoneFeed = zoneFeed;
 //            says it is over.
 gameBus.on(DIALOGUE_EVENTS.NODE, (record) => {
   UI.setDialogueView(record.payload);
+  if (record.payload?.text) {
+    game.voices.speak(record.payload.text, {
+      speaker: record.payload.speaker || 'narrator', interrupt: true, priority: true,
+    });
+  }
 });
 gameBus.on(DIALOGUE_EVENTS.ENDED, () => {
   UI.setDialogueView(null);
@@ -365,6 +408,8 @@ const menus = createMenus({
   onRespawn: (kind) => setState(kind === 'load' ? 'play' : 'menu'),
 });
 game.menus = menus;
+// RADIOS: N next / Shift+N prev / - = volume / Shift+V DJ voice.
+game.radio = createRadio({ isMuted: () => AudioSFX.isMuted() });
 
 // The night the loop is currently living, folded at dawn:
 // stains laid and dig reports since the last settlement.
@@ -680,6 +725,7 @@ function stepIntegration(dt) {
   // step; the census is Stream 2's spawner bodies when they
   // land on game.npcBodies, else an empty census (the feed's
   // meters + standing-affinity derivation still runs).
+  AudioSFX.setScene?.(zoneAtPlayer(), game.hour, game.heatLevel || 0, game.hour >= 23 || game.hour < 1);
   zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []);
 
   // U-045: the dialogue box's offline flag rides the loop's
@@ -1888,6 +1934,7 @@ function update(dt) {
   }
   UI.update(dt, game);
   menus.update();
+  game.radio.update(dt, game.hour);
   if (game.paused) return;
 
   V1.beforeUpdate(dt, game);
@@ -1938,7 +1985,10 @@ function update(dt) {
   if (game.complaints.near(Player.x, Player.y)) {
     UI.showPrompt('E — COMPLAINTS DEPARTMENT (Miss Information Boots)');
     if (Input.isPressed('interact') && !game.complaints.open) {
-      game.complaints.openUI((entry) => game.hudToast(`${entry.id} ${entry.stamp} · REP +${entry.repDelta}`));
+      game.complaints.openUI((entry) => {
+        game.hudToast(`${entry.id} ${entry.stamp} · REP +${entry.repDelta}`);
+        game.voices.speak(`Complaint ${entry.id}. ${entry.stamp}. Entered into the record, darling.`, { speaker: 'boots', priority: true });
+      });
     }
   }
   // Duo patrol + sparkle de-escalation aura + quest markers.
@@ -1955,6 +2005,16 @@ function update(dt) {
       });
     }
   }
+  const cultHit = game.sageCult.near(Player.x, Player.y);
+  if (cultHit && !game.complaints.near(Player.x, Player.y) && !duoNear) {
+    UI.showPrompt(cultHit.kind === 'plaque'
+      ? `E — READ ${cultHit.title} (${game.sageCult.progress().have}/${game.sageCult.progress().goal})`
+      : `E — ${cultHit.name.toUpperCase()} WORSHIPS LOUDLY`);
+    if (Input.isPressed('interact')) {
+      const e = game.sageCult.interact(cultHit);
+      if (e?.type === 'quest-done') game.hudToast(`🏆 +${e.reward.cred} CRED · ${e.reward.item}`);
+    }
+  }
   const posterSpot = game.citywide.nearSpot(Player.x, Player.y);
   if (posterSpot && !game.complaints.near(Player.x, Player.y) && !duoNear) {
     const pr = game.citywide.progress();
@@ -1963,6 +2023,26 @@ function update(dt) {
       const e = game.citywide.interact(posterSpot);
       if (e?.type === 'quest-done') game.hudToast(`🏆 +${e.reward.cred} CRED · ${e.reward.item}`);
     }
+  }
+  // Metal Sparkle Pony rider: companion step, mount/horn/wheelie.
+  for (const e of game.rider.step(dt, Player)) {
+    if (e.type === 'quest-done') game.hudToast(`🏆 +${e.reward.cred} CRED · ${e.reward.item}`);
+  }
+  if (game.rider.mounted) {
+    UI.showPrompt(`🐴 ${game.rider.questProgress().label} · H WHINNY · SPACE WHEELIE · V DISMOUNT`);
+    if (Input.isPressed('ride-trike')) game.rider.toggleMount(Player);
+    else if (Input.isPressed('whinny')) game.rider.whinny(Player);
+    else if (Input.isPressed('action')) game.rider.wheelie(Player);
+  } else if (game.rider.nearTrike(Player.x, Player.y) && !game.complaints.near(Player.x, Player.y)) {
+    UI.showPrompt('V/E — RIDE THE SICKEST TRIKE · METAL SPARKLE PONY APPROVES');
+    if (Input.isPressed('ride-trike') || Input.isPressed('interact')) {
+      const e = game.rider.toggleMount(Player);
+      if (e?.type === 'quest-start') game.hudToast('🐴 SADDLE UP, BABY');
+    }
+  } else if (Input.isPressed('whinny')) {
+    game.rider.whinny(Player);
+  } else if (Input.isPressed('ride-trike')) {
+    game.rider.callPony(Player);
   }
   combatWorld.update(dt, [{ actor: Player, loadout: game.weaponLoadout }], game.npcBodies || []);
   for (; seamEventCursor < combatWorld.events.length; seamEventCursor += 1) {
@@ -2054,6 +2134,7 @@ function draw() {
     drawGhost(ctx, visual.player.stateAt(visual.player.timeSec), visual.skin, camera);
   }
   for (const sleeper of sleeperStore.list(ZONE)) drawSleeper(ctx, sleeper, camera);
+  game.rider.draw(ctx, camera, performance.now() / 1000);
   Player.draw(ctx, camera);
   // Depth caps (RENDERER-SPEC §3.3): the far caps of tall
   // buildings — and any registered overhead structure — draw
@@ -2066,6 +2147,7 @@ function draw() {
   game.complaints.draw(ctx, camera);
   game.duoCops.draw(ctx, camera, performance.now() / 1000);
   game.citywide.draw(ctx, camera);
+  game.sageCult.draw(ctx, camera);
   game.sparkleGps.draw(ctx, camera, performance.now() / 1000);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
@@ -2090,6 +2172,7 @@ function draw() {
       hudState, canvas.width, canvas.height, performance.now() / 1000);
     game.citywide.drawTicker(ctx, canvas.width, canvas.height, performance.now() / 1000);
     game.citywide.drawCard(ctx, canvas.width, canvas.height);
+    game.radio.draw(ctx, canvas.width, canvas.height, performance.now() / 1000, game.hour);
   }
   // WO-17: everything under the HUD stacks off the stack the
   // UI just drew — HUD + zone plate, measured this frame. The
