@@ -1,0 +1,47 @@
+{
+  "which": "local",
+  "url": "http://127.0.0.1:40345/",
+  "fps": 11.3,
+  "pixels": {
+    "canvas": [
+      960,
+      540
+    ],
+    "colors": 1669,
+    "nonBlackPct": 99.6
+  },
+  "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "frame(): a frame fault was caught; the loop continues: ReferenceError: x is not defined",
+    "WebSocket connection to 'wss://multi.cutecity.cc/ws?room=block&name=HoboMayor27' failed: Establishing a tunnel via proxy server failed.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "WebSocket connection to 'wss://skidz-governor.cutecity.workers.dev/v1/zones/cambie-street_w_powell-street-cordova-street/connect' failed: Establishing a tunnel via proxy server failed.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed": [
+    "404 http://127.0.0.1:40345/assets/parks/small/harbour-green.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/coal-harbour.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/cathedral-square.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/devonian-harbour.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/nelson-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/barclay-heritage-square.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/sunset-beach.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/alexandra-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/morton-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/david-lam-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/george-wainborn-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/emery-barnes-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/coopers-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/creekside-park.webp",
+    "404 http://127.0.0.1:40345/assets/parks/small/vanier-park.webp"
+  ]
+}
