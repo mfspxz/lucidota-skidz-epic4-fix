@@ -1,0 +1,2849 @@
+{
+ "model": "skidz-city-flows",
+ "version": 1,
+ "generated": "2026-12-31",
+ "purpose": "How the whole city flows through the DTES block: external flow sources, routes/vectors into telemetry zones, hourly/seasonal curves, surge triggers, NPC spawn implications. Companion to telemetry-zones.json (30 zones, T01-T19 sources inherited by id) and herd.js (674 spots / 6969 capacity).",
+ "method": "Recurse+pivot research 2026-12-31: transit/stadium/cruise/university/hospital/court/port/film/festival/weather/cheque/NYE. Magnitudes PROVEN where cited; hourly/seasonal curves DERIVED shapes normalized 0..1 unless source gives profile; spawn multipliers are game tuning anchored to cited surge ratios (e.g. +116% => x2.16), NOT headcount predictions. Every flow gates into existing telemetry zone ids (validated).",
+ "coverage": "30 flows. UNKNOWNs: SFU/UBC-downtown/VCC headcounts, Chinatown footfall, nightlife licensed capacity, NYE magnitude, per-block pedestrian series east of Gore.",
+ "composition": "Spawner: base herd intensity(zone,hour) x product of active flow multipliers for flows gating that zone, capped; roles/groupSize bias proc-people generation; surgeTriggers are calendar/event flags the game clock can set.",
+ "sources": [
+  {
+   "id": "F01",
+   "name": "TransLink 2024 TSPR: Stadium-Chinatown +29% event year, +116% Taylor Swift period; SeaBus +64%",
+   "url": "https://buzzer.translink.ca/2025/05/transit-growth-outpaces-driving-growth-in-metro-vancouver/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F02",
+   "name": "Venue capacities: BC Place 54,500 (22,120 MLS), Rogers Arena 18,871 hockey/19,000 concert",
+   "url": "https://en.wikipedia.org/wiki/Sports_in_Vancouver",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F03",
+   "name": "SeaBus 5,606,400 riders 2025, 16,900/weekday Q2 2026, 15-min headway, 400/vessel",
+   "url": "https://en.wikipedia.org/wiki/Seabus",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F04",
+   "name": "West Coast Express 1,734,200 riders 2025, 7,200/weekday, 5 trains each way Mon-Fri",
+   "url": "https://www.translink.ca/schedules-and-maps/west-coast-express",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F05",
+   "name": "PavCo 2023/24: BC Place >1M guests ~100 events; Convention Centre 1.75M attendees 328 events, up to 15k delegates",
+   "url": "https://www.bcpavco.com/pdfs/2023_24%20Annual%20Service%20Plan%20Report%20BC%20Pavilion%20Corporation(4).pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F06",
+   "name": "Cruise: 1.32M pax/327 calls 2024 record; ~1.2M/301 calls 2025; 50k Fri-Mon peak; 42 triple-berth days",
+   "url": "https://www.cruisehive.com/vancouver-braces-for-season-of-near-daily-cruise-arrivals/172420",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F07",
+   "name": "SFU Vancouver 4 downtown facilities; UBC Robson Sq; BCIT Downtown; UBC Vancouver 49,165 students",
+   "url": "https://www.sfu.ca/fs/projects-initiatives/sustainable-initiatives/sustainable-development/vancouver-campus.html",
+   "label": "PROVEN presence"
+  },
+  {
+   "id": "F08",
+   "name": "St Paul's ED ~80-85k visits/yr, 11k MH/substance; VGH ED 95k+/yr, 255/day",
+   "url": "https://emergency.med.ubc.ca/education/em-ultrasound-fellowship",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F09",
+   "name": "Downtown Community Court 211 Gore / Provincial Court 222 Main; DCC ~2,500 accused/yr, 12,146 individuals 2015",
+   "url": "https://www2.gov.bc.ca/assets/gov/law-crime-and-justice/courthouse-services/community-court/dcc-efficiency-evaluation.pdf",
+   "label": "PROVEN dated"
+  },
+  {
+   "id": "F10",
+   "name": "Centerm 1.5M TEU capacity, ~1/5 port containers, truck moves to 3,168/day projected",
+   "url": "https://www.hatch.com/Projects/Infrastructure/Centerm-Expansion-Project",
+   "label": "PROVEN capacity"
+  },
+  {
+   "id": "F11",
+   "name": "~2,000 filming days/yr, Gastown/Chinatown heavy; 412 productions/2,549 film days 2017",
+   "url": "http://vancouver.ca/files/cov/2018-05-31-2017-film-data.PDF",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F12",
+   "name": "2017 event counts self-reported: Celebration of Light 1.2M, Pride 650k, Chinatown parade 100k; CoL cancelled 2026",
+   "url": "https://vancouver.ca/files/cov/2018-05-10-attendee-participant-counts-for-2017-events.PDF",
+   "label": "PROVEN self-reported dated"
+  },
+  {
+   "id": "F13",
+   "name": "PNE Fair 642,149 guests 2026/15 days, 612,404 in 2025; >2M visitors/yr",
+   "url": "https://pne.ca/files/uploads/2026/09/FINAL-Release-2026-Fair-Wrap.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F14",
+   "name": "BC assistance Wednesday issue dates 2026-27: Dec 16 2026, Jan 20 2027; 28/35-day cycle",
+   "url": "https://dateandclock.com/ca/bc-income-assistance-payment-dates",
+   "label": "PROVEN schedule"
+  },
+  {
+   "id": "F15",
+   "name": "ECCC 1991-2020 normals YVR: 1,119.2mm rain, 169.5 precip days; Nov wettest, Jul driest",
+   "url": "https://weathercanada.net/guides/vancouver-weather-by-month/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "F16",
+   "name": "NYE 2026 free transit 17:00-05:00, 63 extra buses, last trains ~02:16, last SeaBus 02:22, NightBus 01:30+",
+   "url": "https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve",
+   "label": "PROVEN"
+  }
+ ],
+ "flows": [
+  {
+   "id": "skytrain-expo-waterfront",
+   "name": "Expo Line terminus pulse",
+   "category": "transit",
+   "origin": "Surrey/Burnaby/New West via Expo Line",
+   "gateZones": [
+    "waterfront-station",
+    "gastown-water-st",
+    "cambie-hastings"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Waterfront Station",
+     "Cordova St",
+     "Hastings St"
+    ]
+   },
+   "magnitude": {
+    "annual": "Waterfront 10.684M boardings 2025 (Expo+Canada)",
+    "dailyTypical": "~29k/day boardings avg",
+    "peakEvent": "event nights x2.16 at Stadium-Chinatown (T05)",
+    "label": "PROVEN magnitude / DERIVED curve"
+   },
+   "hourlyCurve24": [
+    0.12,
+    0.06,
+    0.04,
+    0.03,
+    0.06,
+    0.18,
+    0.45,
+    0.8,
+    0.9,
+    0.7,
+    0.62,
+    0.65,
+    0.72,
+    0.68,
+    0.68,
+    0.75,
+    0.9,
+    0.95,
+    0.8,
+    0.65,
+    0.55,
+    0.45,
+    0.35,
+    0.2
+   ],
+   "weeklyShape": "weekday>Sat 65%>Sun 48% (T18)",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "AM/PM peak",
+    "stadium event egress",
+    "NYE free transit 17:00-05:00"
+   ],
+   "spawn": {
+    "roles": [
+     "commuter",
+     "tourist",
+     "student"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     2.2
+    ],
+    "behaviour": "quarter-hour pulse trains; spill east along Cordova/Hastings"
+   },
+   "sourceIds": [
+    "F01",
+    "T04",
+    "T18"
+   ],
+   "confidence": "PROVEN magnitude / DERIVED curve"
+  },
+  {
+   "id": "skytrain-stadium-chinatown",
+   "name": "Stadium-Chinatown event gate",
+   "category": "transit",
+   "origin": "Expo Line, both directions",
+   "gateZones": [
+    "stadium-chinatown-station",
+    "pender-chinatown",
+    "keefer-main"
+   ],
+   "routeVector": {
+    "bearingDeg": 45,
+    "via": [
+     "Beatty St",
+     "Keefer St",
+     "Main St"
+    ]
+   },
+   "magnitude": {
+    "annual": "4.803M boardings 2025",
+    "dailyTypical": "~13k/day avg",
+    "peakEvent": "+116% concert period; +29% event year 2024",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.1,
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.12,
+    0.18,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.55,
+    0.75,
+    0.95,
+    1,
+    0.55,
+    0.4,
+    0.85,
+    1,
+    0.6
+   ],
+   "weeklyShape": "event-calendar driven",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "Canucks/Whitecaps/Lions home game",
+    "BC Place concert",
+    "Canada Sevens"
+   ],
+   "spawn": {
+    "roles": [
+     "fan",
+     "tourist",
+     "vendor"
+    ],
+    "groupSize": [
+     2,
+     6
+    ],
+    "multiplierRange": [
+     1,
+     3.2
+    ],
+    "behaviour": "pre-game inbound NE, post-game flood 22:00-23:30"
+   },
+   "sourceIds": [
+    "F01",
+    "F02"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "skytrain-main-science-world",
+   "name": "Main St-Science World gate",
+   "category": "transit",
+   "origin": "Expo Line east/south",
+   "gateZones": [
+    "main-science-world",
+    "union-strathcona",
+    "prior-terminal"
+   ],
+   "routeVector": {
+    "bearingDeg": 315,
+    "via": [
+     "Main St north",
+     "Prior St",
+     "Union St"
+    ]
+   },
+   "magnitude": {
+    "annual": "3.62M boardings",
+    "dailyTypical": "~10k/day avg",
+    "peakEvent": "PNE/festival days via bus bridge",
+    "label": "PROVEN magnitude"
+   },
+   "hourlyCurve24": [
+    0.12,
+    0.06,
+    0.04,
+    0.03,
+    0.06,
+    0.18,
+    0.45,
+    0.8,
+    0.9,
+    0.7,
+    0.62,
+    0.65,
+    0.72,
+    0.68,
+    0.68,
+    0.75,
+    0.9,
+    0.95,
+    0.8,
+    0.65,
+    0.55,
+    0.45,
+    0.35,
+    0.2
+   ],
+   "weeklyShape": "weekday peak",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "Science World school trips",
+    "PNE Fair Aug-Sep",
+    "False Creek events"
+   ],
+   "spawn": {
+    "roles": [
+     "student",
+     "family",
+     "commuter"
+    ],
+    "groupSize": [
+     1,
+     4
+    ],
+    "multiplierRange": [
+     1,
+     1.8
+    ],
+    "behaviour": "walk north up Main into DTES edge"
+   },
+   "sourceIds": [
+    "T04"
+   ],
+   "confidence": "PROVEN magnitude"
+  },
+  {
+   "id": "seabus-north-shore",
+   "name": "SeaBus North Shore shuttle",
+   "category": "transit",
+   "origin": "Lonsdale Quay, North Vancouver",
+   "gateZones": [
+    "waterfront-station",
+    "gastown-water-st",
+    "crab-park"
+   ],
+   "routeVector": {
+    "bearingDeg": 180,
+    "via": [
+     "Waterfront SeaBus terminal",
+     "Cordova St"
+    ]
+   },
+   "magnitude": {
+    "annual": "5.606M riders 2025",
+    "dailyTypical": "16,900/weekday Q2 2026",
+    "peakEvent": "400/vessel, 15-min headway; +64% Taylor Swift period",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.08,
+    0.25,
+    0.6,
+    1,
+    0.95,
+    0.55,
+    0.4,
+    0.42,
+    0.48,
+    0.45,
+    0.45,
+    0.6,
+    0.9,
+    1,
+    0.7,
+    0.4,
+    0.25,
+    0.15,
+    0.1,
+    0.06
+   ],
+   "weeklyShape": "weekday>weekend; 06:00-01:00 Mon-Sat",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "North Shore commute",
+    "concert nights",
+    "NYE last sailing 02:22"
+   ],
+   "spawn": {
+    "roles": [
+     "commuter",
+     "tourist"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.64
+    ],
+    "behaviour": "15-min metronome pulse, 400-person batches"
+   },
+   "sourceIds": [
+    "F03"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "west-coast-express",
+   "name": "West Coast Express Mission line",
+   "category": "transit",
+   "origin": "Mission/Maple Ridge/Coquitlam",
+   "gateZones": [
+    "waterfront-station",
+    "gastown-water-st"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Waterfront Station",
+     "Cordova St"
+    ]
+   },
+   "magnitude": {
+    "annual": "1.734M riders 2025",
+    "dailyTypical": "7,200/weekday, 5 trains each way",
+    "peakEvent": "~720/train avg",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.08,
+    0.25,
+    0.6,
+    1,
+    0.95,
+    0.55,
+    0.4,
+    0.42,
+    0.48,
+    0.45,
+    0.45,
+    0.6,
+    0.9,
+    1,
+    0.7,
+    0.4,
+    0.25,
+    0.15,
+    0.1,
+    0.06
+   ],
+   "weeklyShape": "Mon-Fri only, no holidays",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "06:40-08:40 arrivals x5",
+    "15:50-18:20 departures x5",
+    "NYE early eastbound 13:00/15:00/16:20/17:30/18:20"
+   ],
+   "spawn": {
+    "roles": [
+     "commuter"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.5
+    ],
+    "behaviour": "sharp 5-pulse morning injection, evening extraction"
+   },
+   "sourceIds": [
+    "F04"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "hastings-bus-corridor",
+   "name": "Hastings bus river (14/16/20/R5/N35)",
+   "category": "transit",
+   "origin": "UBC/Broadway/Victoria/SFU via Hastings",
+   "gateZones": [
+    "hastings-bus-corridor",
+    "main-hastings",
+    "hastings-100block",
+    "clark-hastings",
+    "cambie-hastings"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Hastings St full corridor"
+    ]
+   },
+   "magnitude": {
+    "annual": "68,000 daily transit trips corridor",
+    "dailyTypical": "~1,000 buses/day, 90s headways busiest",
+    "peakEvent": "route 16: 5.316M/yr; R5: 4.347M/yr",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.12,
+    0.06,
+    0.04,
+    0.03,
+    0.06,
+    0.18,
+    0.45,
+    0.8,
+    0.9,
+    0.7,
+    0.62,
+    0.65,
+    0.72,
+    0.68,
+    0.68,
+    0.75,
+    0.9,
+    0.95,
+    0.8,
+    0.65,
+    0.55,
+    0.45,
+    0.35,
+    0.2
+   ],
+   "weeklyShape": "daily, NightBus N35 after SkyTrain",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "peak crush loads",
+    "detours push riders to sidewalk",
+    "NYE NightBus from 01:30"
+   ],
+   "spawn": {
+    "roles": [
+     "commuter",
+     "resident",
+     "student"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.6
+    ],
+    "behaviour": "continuous east-west conveyor through the block's spine"
+   },
+   "sourceIds": [
+    "T03",
+    "T06"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "bc-place-events",
+   "name": "BC Place mega-events",
+   "category": "stadium",
+   "origin": "Region-wide, Stadium-Chinatown station",
+   "gateZones": [
+    "stadium-chinatown-station",
+    "pender-chinatown",
+    "georgia-main"
+   ],
+   "routeVector": {
+    "bearingDeg": 45,
+    "via": [
+     "Beatty St",
+     "Expo Blvd",
+     "Keefer St"
+    ]
+   },
+   "magnitude": {
+    "annual": ">1M guests/yr, ~100 events (2023/24)",
+    "dailyTypical": "event days only",
+    "peakEvent": "54,500 cap; record 65,061 concert; Whitecaps 22,120 MLS config",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.1,
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.12,
+    0.18,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.55,
+    0.75,
+    0.95,
+    1,
+    0.55,
+    0.4,
+    0.85,
+    1,
+    0.6
+   ],
+   "weeklyShape": "Whitecaps Mar-Oct, Lions Jun-Nov, concerts year-round",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "stadium concert",
+    "Grey Cup/playoffs",
+    "Canada Sevens Feb"
+   ],
+   "spawn": {
+    "roles": [
+     "fan",
+     "tourist",
+     "vendor",
+     "scalper"
+    ],
+    "groupSize": [
+     2,
+     8
+    ],
+    "multiplierRange": [
+     1,
+     4
+    ],
+    "behaviour": "biggest single surge in city; egress wave NE into Chinatown/DTES edge"
+   },
+   "sourceIds": [
+    "F02",
+    "F05"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "rogers-arena-events",
+   "name": "Rogers Arena hockey/concerts",
+   "category": "stadium",
+   "origin": "Region-wide",
+   "gateZones": [
+    "stadium-chinatown-station",
+    "georgia-main",
+    "pender-chinatown"
+   ],
+   "routeVector": {
+    "bearingDeg": 45,
+    "via": [
+     "Griffiths Way",
+     "Expo Blvd",
+     "Beatty St"
+    ]
+   },
+   "magnitude": {
+    "annual": ">150 events/yr, >1.1M guests/yr (media guide)",
+    "dailyTypical": "event days",
+    "peakEvent": "18,871 hockey / 19,000 concert",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.1,
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.12,
+    0.18,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.55,
+    0.75,
+    0.95,
+    1,
+    0.55,
+    0.4,
+    0.85,
+    1,
+    0.6
+   ],
+   "weeklyShape": "Canucks Oct-Apr, 41 home games + playoffs",
+   "seasonalCurve12": [
+    1,
+    0.95,
+    0.85,
+    0.7,
+    0.6,
+    0.55,
+    0.5,
+    0.52,
+    0.65,
+    0.85,
+    0.98,
+    1
+   ],
+   "surgeTriggers": [
+    "Canucks home game 19:00",
+    "playoff run",
+    "arena concert"
+   ],
+   "spawn": {
+    "roles": [
+     "fan",
+     "tourist"
+    ],
+    "groupSize": [
+     2,
+     6
+    ],
+    "multiplierRange": [
+     1,
+     3
+    ],
+    "behaviour": "19:00 puck drop inbound, 22:00 egress; bars fill pre/post"
+   },
+   "sourceIds": [
+    "F02"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "cruise-canada-place",
+   "name": "Cruise ship turnarounds",
+   "category": "tourism",
+   "origin": "Alaska cruise, Canada Place berths",
+   "gateZones": [
+    "waterfront-station",
+    "gastown-water-st",
+    "gastown-steam-clock"
+   ],
+   "routeVector": {
+    "bearingDeg": 135,
+    "via": [
+     "Canada Place",
+     "Water St",
+     "Gastown"
+    ]
+   },
+   "magnitude": {
+    "annual": "1.32M passengers 2024 record, 327 calls; ~1.2M/301 calls 2025",
+    "dailyTypical": "seasonal; 50k Fri-Mon peak weeks",
+    "peakEvent": "3-ship days, 42 triple-berth days 2025",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.12,
+    0.25,
+    0.45,
+    0.7,
+    0.9,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.28,
+    0.15,
+    0.06
+   ],
+   "weeklyShape": "weekend-heavy turnarounds",
+   "seasonalCurve12": [
+    0.02,
+    0.02,
+    0.08,
+    0.35,
+    0.85,
+    1,
+    1,
+    1,
+    0.95,
+    0.5,
+    0.08,
+    0.02
+   ],
+   "surgeTriggers": [
+    "May-Sep Alaska season",
+    "3-ship turnaround day",
+    "pre/post-cruise hotel nights"
+   ],
+   "spawn": {
+    "roles": [
+     "tourist",
+     "crew",
+     "vendor"
+    ],
+    "groupSize": [
+     2,
+     5
+    ],
+    "multiplierRange": [
+     1,
+     2.5
+    ],
+    "behaviour": "morning disembark flood, luggage drag to Waterfront/Gastown; zero in winter"
+   },
+   "sourceIds": [
+    "F06"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "convention-centre",
+   "name": "Vancouver Convention Centre delegates",
+   "category": "tourism",
+   "origin": "Canada Place East/West buildings",
+   "gateZones": [
+    "waterfront-station",
+    "gastown-water-st"
+   ],
+   "routeVector": {
+    "bearingDeg": 135,
+    "via": [
+     "Canada Place",
+     "Cordova St"
+    ]
+   },
+   "magnitude": {
+    "annual": "1.75M attendees, 328 events 2023/24",
+    "dailyTypical": "~4,800/day avg, spiky",
+    "peakEvent": "up to 15,000-16,000 delegates single event",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.12,
+    0.25,
+    0.45,
+    0.7,
+    0.9,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.28,
+    0.15,
+    0.06
+   ],
+   "weeklyShape": "weekday conferences",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "mega-conference week",
+    "consumer show weekend"
+   ],
+   "spawn": {
+    "roles": [
+     "delegate",
+     "tourist",
+     "vendor"
+    ],
+    "groupSize": [
+     1,
+     4
+    ],
+    "multiplierRange": [
+     1,
+     2
+    ],
+    "behaviour": "lanyard herds at lunch/evening spill to Gastown"
+   },
+   "sourceIds": [
+    "F05"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "gastown-tourism",
+   "name": "Gastown/Water St tourism",
+   "category": "tourism",
+   "origin": "Cruise + hotels + day-trippers",
+   "gateZones": [
+    "gastown-water-st",
+    "gastown-steam-clock",
+    "nightlife-gastown"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Water St",
+     "Steam Clock",
+     "Maple Tree Sq"
+    ]
+   },
+   "magnitude": {
+    "annual": "31,700/day busiest block pilot counts",
+    "dailyTypical": "19,200-31,700/day by block",
+    "peakEvent": "Sat peak hour 2,734 Steam Clock block",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.12,
+    0.25,
+    0.45,
+    0.7,
+    0.9,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.28,
+    0.15,
+    0.06
+   ],
+   "weeklyShape": "Sat peak",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "cruise season",
+    "Water St pedestrian pilot",
+    "NYE nightlife"
+   ],
+   "spawn": {
+    "roles": [
+     "tourist",
+     "busker",
+     "vendor"
+    ],
+    "groupSize": [
+     2,
+     5
+    ],
+    "multiplierRange": [
+     1,
+     2
+    ],
+    "behaviour": "eastward drift from Steam Clock toward DTES boundary at Carrall"
+   },
+   "sourceIds": [
+    "T01",
+    "T02"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "sfu-downtown",
+   "name": "SFU Vancouver campus",
+   "category": "university",
+   "origin": "Harbour Centre/Woodward's/Segal/Wosk",
+   "gateZones": [
+    "cambie-hastings",
+    "abbott-hastings",
+    "gastown-water-st"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Hastings St",
+     "Cordova St",
+     "Abbott St"
+    ]
+   },
+   "magnitude": {
+    "annual": "largest post-secondary presence in CBD (headcount UNKNOWN)",
+    "dailyTypical": "term-time weekdays",
+    "peakEvent": "convocation/dialogue events",
+    "label": "PROVEN presence / UNKNOWN headcount"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.03,
+    0.1,
+    0.35,
+    0.75,
+    1,
+    0.85,
+    0.7,
+    0.65,
+    0.8,
+    0.75,
+    0.7,
+    0.85,
+    0.6,
+    0.4,
+    0.3,
+    0.28,
+    0.25,
+    0.15,
+    0.08,
+    0.04
+   ],
+   "weeklyShape": "Mon-Fri term",
+   "seasonalCurve12": [
+    0.9,
+    0.95,
+    0.9,
+    0.85,
+    0.6,
+    0.35,
+    0.25,
+    0.3,
+    0.95,
+    1,
+    0.95,
+    0.55
+   ],
+   "surgeTriggers": [
+    "term start Sep/Jan",
+    "evening grad classes",
+    "public dialogue events"
+   ],
+   "spawn": {
+    "roles": [
+     "student",
+     "professor"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.7
+    ],
+    "behaviour": "Woodward's puts students directly on Hastings 100-block"
+   },
+   "sourceIds": [
+    "F07"
+   ],
+   "confidence": "PROVEN presence / UNKNOWN headcount"
+  },
+  {
+   "id": "ubc-bcit-downtown",
+   "name": "UBC Robson Sq + BCIT Downtown",
+   "category": "university",
+   "origin": "Robson Square / 555 Seymour",
+   "gateZones": [
+    "cambie-hastings",
+    "abbott-hastings"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Hastings St",
+     "Seymour St"
+    ]
+   },
+   "magnitude": {
+    "annual": "UBC Vancouver 49,165 students total (mostly Point Grey)",
+    "dailyTypical": "downtown subset UNKNOWN",
+    "peakEvent": "evening/weekend courses",
+    "label": "DERIVED"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.03,
+    0.1,
+    0.35,
+    0.75,
+    1,
+    0.85,
+    0.7,
+    0.65,
+    0.8,
+    0.75,
+    0.7,
+    0.85,
+    0.6,
+    0.4,
+    0.3,
+    0.28,
+    0.25,
+    0.15,
+    0.08,
+    0.04
+   ],
+   "weeklyShape": "weekday+evening",
+   "seasonalCurve12": [
+    0.9,
+    0.95,
+    0.9,
+    0.85,
+    0.6,
+    0.35,
+    0.25,
+    0.3,
+    0.95,
+    1,
+    0.95,
+    0.55
+   ],
+   "surgeTriggers": [
+    "term start",
+    "continuing-studies evenings"
+   ],
+   "spawn": {
+    "roles": [
+     "student",
+     "commuter"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.4
+    ],
+    "behaviour": "west-side injection walking east"
+   },
+   "sourceIds": [
+    "F07"
+   ],
+   "confidence": "DERIVED"
+  },
+  {
+   "id": "vcc-education",
+   "name": "VCC / language schools / film school",
+   "category": "university",
+   "origin": "Downtown + Broadway campuses",
+   "gateZones": [
+    "main-science-world",
+    "stadium-chinatown-station",
+    "hastings-bus-corridor"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Main St",
+     "Broadway buses"
+    ]
+   },
+   "magnitude": {
+    "annual": "UNKNOWN enrolment split",
+    "dailyTypical": "weekday",
+    "peakEvent": "Sep intake",
+    "label": "UNKNOWN magnitude"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.03,
+    0.1,
+    0.35,
+    0.75,
+    1,
+    0.85,
+    0.7,
+    0.65,
+    0.8,
+    0.75,
+    0.7,
+    0.85,
+    0.6,
+    0.4,
+    0.3,
+    0.28,
+    0.25,
+    0.15,
+    0.08,
+    0.04
+   ],
+   "weeklyShape": "Mon-Fri",
+   "seasonalCurve12": [
+    0.9,
+    0.95,
+    0.9,
+    0.85,
+    0.6,
+    0.35,
+    0.25,
+    0.3,
+    0.95,
+    1,
+    0.95,
+    0.55
+   ],
+   "surgeTriggers": [
+    "Sep/Jan intake",
+    "international student arrivals"
+   ],
+   "spawn": {
+    "roles": [
+     "student"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.5
+    ],
+    "behaviour": "bus-borne, Hastings corridor"
+   },
+   "sourceIds": [
+    "F07"
+   ],
+   "confidence": "UNKNOWN magnitude"
+  },
+  {
+   "id": "st-pauls-hospital",
+   "name": "St. Paul's Hospital ED",
+   "category": "hospital",
+   "origin": "Burrard St (new Strathcona campus opening 2027)",
+   "gateZones": [
+    "georgia-main",
+    "main-hastings",
+    "heatley-services"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Georgia St",
+     "Main St",
+     "Hastings St"
+    ]
+   },
+   "magnitude": {
+    "annual": "~80,000-85,000 ED visits/yr",
+    "dailyTypical": "~222/day ED",
+    "peakEvent": "11,000 MH/substance ED visits/yr",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.3,
+    0.22,
+    0.18,
+    0.16,
+    0.2,
+    0.32,
+    0.5,
+    0.68,
+    0.8,
+    0.88,
+    0.94,
+    1,
+    0.98,
+    0.96,
+    0.94,
+    0.92,
+    0.9,
+    0.88,
+    0.84,
+    0.78,
+    0.7,
+    0.6,
+    0.48,
+    0.38
+   ],
+   "weeklyShape": "24/7, evening peak",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "overdose wave",
+    "cold snap",
+    "cheque week"
+   ],
+   "spawn": {
+    "roles": [
+     "patient",
+     "nurse",
+     "paramedic",
+     "outreach"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.6
+    ],
+    "behaviour": "ambulance + walk-in churn; discharge flow back to DTES services; 2027 move puts it IN Strathcona"
+   },
+   "sourceIds": [
+    "F08"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "vgh-referral",
+   "name": "VGH regional referral",
+   "category": "hospital",
+   "origin": "12th Ave, region-wide catchment",
+   "gateZones": [
+    "hastings-bus-corridor",
+    "main-science-world"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Main St buses",
+     "Broadway"
+    ]
+   },
+   "magnitude": {
+    "annual": "95,000+ ED visits/yr",
+    "dailyTypical": "255/day avg Feb2025-Jan2026",
+    "peakEvent": "level-1 trauma",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.3,
+    0.22,
+    0.18,
+    0.16,
+    0.2,
+    0.32,
+    0.5,
+    0.68,
+    0.8,
+    0.88,
+    0.94,
+    1,
+    0.98,
+    0.96,
+    0.94,
+    0.92,
+    0.9,
+    0.88,
+    0.84,
+    0.78,
+    0.7,
+    0.6,
+    0.48,
+    0.38
+   ],
+   "weeklyShape": "24/7",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "major trauma",
+    "winter surge"
+   ],
+   "spawn": {
+    "roles": [
+     "patient",
+     "nurse",
+     "paramedic"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.3
+    ],
+    "behaviour": "bus/ambulance link, weaker direct block flow"
+   },
+   "sourceIds": [
+    "F08"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "courts-222-main",
+   "name": "Provincial Court + Downtown Community Court",
+   "category": "court",
+   "origin": "222 Main St / 211 Gore Ave \u2014 inside the block",
+   "gateZones": [
+    "main-hastings",
+    "gore-pender-services",
+    "keefer-main"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Main St",
+     "Gore Ave",
+     "Cordova St"
+    ]
+   },
+   "magnitude": {
+    "annual": "DCC ~2,500 accused/yr early eval; 12,146 individuals 2015",
+    "dailyTypical": "weekday court hours",
+    "peakEvent": "morning docket call",
+    "label": "PROVEN (dated)"
+   },
+   "hourlyCurve24": [
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.03,
+    0.1,
+    0.35,
+    0.8,
+    1,
+    0.95,
+    0.9,
+    0.6,
+    0.95,
+    0.95,
+    0.85,
+    0.6,
+    0.3,
+    0.12,
+    0.06,
+    0.03,
+    0.02,
+    0.01,
+    0.01
+   ],
+   "weeklyShape": "Mon-Fri",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "09:30 docket",
+    "bail hearings",
+    "warrant sweeps"
+   ],
+   "spawn": {
+    "roles": [
+     "accused",
+     "lawyer",
+     "sheriff",
+     "support-worker"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.8
+    ],
+    "behaviour": "09:00 inbound, lunch spill, 16:00 release wave onto Main/Hastings"
+   },
+   "sourceIds": [
+    "F09"
+   ],
+   "confidence": "PROVEN (dated)"
+  },
+  {
+   "id": "port-centerm",
+   "name": "Centerm container terminal",
+   "category": "port",
+   "origin": "South shore Burrard Inlet, Clark Dr",
+   "gateZones": [
+    "clark-hastings",
+    "hastings-campbell-clark",
+    "powell-oppenheimer"
+   ],
+   "routeVector": {
+    "bearingDeg": 180,
+    "via": [
+     "Clark Dr",
+     "Powell St",
+     "Hastings St"
+    ]
+   },
+   "magnitude": {
+    "annual": "1.5M TEU capacity, ~1/5 of port containers",
+    "dailyTypical": "up to ~3,168 truck moves/day at full capacity (projected)",
+    "peakEvent": "~300 vessel calls/yr at capacity",
+    "label": "PROVEN capacity / DERIVED flow"
+   },
+   "hourlyCurve24": [
+    0.55,
+    0.5,
+    0.45,
+    0.45,
+    0.6,
+    0.85,
+    1,
+    0.95,
+    0.85,
+    0.8,
+    0.78,
+    0.75,
+    0.8,
+    0.82,
+    0.85,
+    0.9,
+    0.95,
+    0.9,
+    0.8,
+    0.72,
+    0.65,
+    0.6,
+    0.58,
+    0.56
+   ],
+   "weeklyShape": "24/7 terminal",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "vessel berthing",
+    "shift change",
+    "rail shunting Burrard Inlet line"
+   ],
+   "spawn": {
+    "roles": [
+     "longshore",
+     "trucker",
+     "rail-crew"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.5
+    ],
+    "behaviour": "truck river on Clark, shift-change pulses, train noise through Strathcona"
+   },
+   "sourceIds": [
+    "F10"
+   ],
+   "confidence": "PROVEN capacity / DERIVED flow"
+  },
+  {
+   "id": "film-sets",
+   "name": "Film/TV location shoots",
+   "category": "film",
+   "origin": "Gastown/Chinatown/DTES standing sets",
+   "gateZones": [
+    "gastown-water-st",
+    "pender-chinatown",
+    "powell-japan-town",
+    "hastings-100block"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Water St",
+     "Pender St",
+     "Powell St"
+    ]
+   },
+   "magnitude": {
+    "annual": "~2,000 filming days/yr city-wide",
+    "dailyTypical": "4-6 permits/day peak years",
+    "peakEvent": "412 productions 2017; 2,549 film days",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.15,
+    0.1,
+    0.08,
+    0.08,
+    0.15,
+    0.35,
+    0.65,
+    0.9,
+    1,
+    0.95,
+    0.9,
+    0.88,
+    0.85,
+    0.88,
+    0.9,
+    0.85,
+    0.7,
+    0.55,
+    0.45,
+    0.38,
+    0.32,
+    0.28,
+    0.22,
+    0.18
+   ],
+   "weeklyShape": "Mon-Thu 07:00-23:00 standard hours",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "street closure shoot",
+    "night shoot to midnight Fri/Sat",
+    "basecamp trucks on Alexander/Powell"
+   ],
+   "spawn": {
+    "roles": [
+     "crew",
+     "extra",
+     "security",
+     "caterer"
+    ],
+    "groupSize": [
+     3,
+     10
+    ],
+    "multiplierRange": [
+     1,
+     2
+    ],
+    "behaviour": "block closure displaces herd, crew village appears overnight, extras queue"
+   },
+   "sourceIds": [
+    "F11"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "festivals-parades",
+   "name": "Festivals & parades",
+   "category": "festival",
+   "origin": "Chinatown/Gastown/False Creek/English Bay spillover",
+   "gateZones": [
+    "pender-chinatown",
+    "keefer-main",
+    "gastown-water-st",
+    "stadium-chinatown-station"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Pender St",
+     "Keefer St",
+     "Main St"
+    ]
+   },
+   "magnitude": {
+    "annual": "Chinatown Spring Festival >100k spectators; Pride 650k (2017 self-reported); Celebration of Light 1.2M/3 nights (2017, now cancelled)",
+    "dailyTypical": "event days",
+    "peakEvent": "100k+ single parade through Chinatown",
+    "label": "PROVEN (self-reported, dated)"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.12,
+    0.25,
+    0.45,
+    0.7,
+    0.9,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.28,
+    0.15,
+    0.06
+   ],
+   "weeklyShape": "weekends",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "Lunar New Year parade Jan/Feb",
+    "Pride early Aug",
+    "Dragon Boat Jun",
+    "Powell St Festival Aug"
+   ],
+   "spawn": {
+    "roles": [
+     "festival-goer",
+     "performer",
+     "vendor",
+     "tourist"
+    ],
+    "groupSize": [
+     2,
+     8
+    ],
+    "multiplierRange": [
+     1,
+     3.5
+    ],
+    "behaviour": "route closures funnel crowds through Keefer/Pender/Main"
+   },
+   "sourceIds": [
+    "F12"
+   ],
+   "confidence": "PROVEN (self-reported, dated)"
+  },
+  {
+   "id": "pne-fair",
+   "name": "PNE Fair / Hastings Park",
+   "category": "festival",
+   "origin": "Hastings Park, east on Hastings",
+   "gateZones": [
+    "clark-hastings",
+    "hastings-campbell-clark",
+    "hastings-bus-corridor"
+   ],
+   "routeVector": {
+    "bearingDeg": 270,
+    "via": [
+     "Hastings St westbound buses",
+     "Clark Dr"
+    ]
+   },
+   "magnitude": {
+    "annual": "642,149 guests 2026 fair, 15 days; >2M visitors/yr all events",
+    "dailyTypical": "~43k/day fair days",
+    "peakEvent": "Summer Night Concerts",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.12,
+    0.25,
+    0.45,
+    0.7,
+    0.9,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.28,
+    0.15,
+    0.06
+   ],
+   "weeklyShape": "mid-Aug to Labour Day",
+   "seasonalCurve12": [
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    1,
+    0.9,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "surgeTriggers": [
+    "PNE Fair 15 days",
+    "Fright Nights Oct 61,689 (2024)",
+    "Playland season"
+   ],
+   "spawn": {
+    "roles": [
+     "family",
+     "fan",
+     "vendor"
+    ],
+    "groupSize": [
+     2,
+     6
+    ],
+    "multiplierRange": [
+     1,
+     2
+    ],
+    "behaviour": "east-end magnet pulls Hastings bus loads past the block both ways"
+   },
+   "sourceIds": [
+    "F13"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "cheque-day",
+   "name": "Cheque day (income/disability assistance)",
+   "category": "income",
+   "origin": "Province-wide payment, DTES cash economy",
+   "gateZones": [
+    "main-hastings",
+    "hastings-100block",
+    "cordova-market",
+    "hastings-market-0-300",
+    "gore-pender-services"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Hastings St",
+     "Cordova St",
+     "Main St"
+    ]
+   },
+   "magnitude": {
+    "annual": "monthly Wednesday issue (Dec 16 2026 for Jan; next Jan 20 2027)",
+    "dailyTypical": "payment Wed + 2 days",
+    "peakEvent": "service visits +55% cheque day; OD deaths +40% post-payment (T16)",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.15,
+    0.1,
+    0.08,
+    0.08,
+    0.15,
+    0.35,
+    0.65,
+    0.9,
+    1,
+    0.95,
+    0.9,
+    0.88,
+    0.85,
+    0.88,
+    0.9,
+    0.85,
+    0.7,
+    0.55,
+    0.45,
+    0.38,
+    0.32,
+    0.28,
+    0.22,
+    0.18
+   ],
+   "weeklyShape": "monthly Wednesday, 28/35-day cycle",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "cheque Wednesday",
+    "rent due 1st",
+    "35-day gap months (Dec16->Jan20)"
+   ],
+   "spawn": {
+    "roles": [
+     "resident",
+     "vendor",
+     "outreach",
+     "dealer"
+    ],
+    "groupSize": [
+     1,
+     4
+    ],
+    "multiplierRange": [
+     1.25,
+     1.55
+    ],
+    "behaviour": "market/shelter/service zones swell; cash moves, debts settle, risk spikes"
+   },
+   "sourceIds": [
+    "F14",
+    "T16"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "shelter-services",
+   "name": "Shelter/service daily circuit",
+   "category": "service",
+   "origin": "Insite, shelters, meal programs, Street Market",
+   "gateZones": [
+    "main-hastings",
+    "heatley-services",
+    "gore-pender-services",
+    "cordova-market",
+    "shelter-thornton"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Hastings St",
+     "Cordova St",
+     "Heatley Ave"
+    ]
+   },
+   "magnitude": {
+    "annual": "Insite 480-1,028 visits/day (conflict set); SRO 6,681 units; PiT homeless 2,715 citywide",
+    "dailyTypical": "daily circuit",
+    "peakEvent": "Street Market Mon-Sat 10:00-16:30",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.15,
+    0.35,
+    0.6,
+    0.85,
+    1,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.7,
+    0.45,
+    0.25,
+    0.15,
+    0.1,
+    0.06,
+    0.04,
+    0.03
+   ],
+   "weeklyShape": "daily, market closed Sun",
+   "seasonalCurve12": [
+    1,
+    0.95,
+    0.85,
+    0.7,
+    0.6,
+    0.55,
+    0.5,
+    0.52,
+    0.65,
+    0.85,
+    0.98,
+    1
+   ],
+   "surgeTriggers": [
+    "meal times",
+    "shelter intake evening",
+    "extreme weather activation"
+   ],
+   "spawn": {
+    "roles": [
+     "resident",
+     "outreach",
+     "vendor",
+     "nurse"
+    ],
+    "groupSize": [
+     1,
+     4
+    ],
+    "multiplierRange": [
+     1,
+     1.8
+    ],
+    "behaviour": "the block's own heartbeat: queue, eat, market, shelter loop"
+   },
+   "sourceIds": [
+    "T09",
+    "T10",
+    "T12",
+    "T17"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "weather-rain",
+   "name": "Rain/wind weather engine",
+   "category": "weather",
+   "origin": "Pacific frontal systems",
+   "gateZones": [
+    "crab-park",
+    "powell-oppenheimer",
+    "main-hastings",
+    "gastown-water-st"
+   ],
+   "routeVector": {
+    "bearingDeg": 135,
+    "via": [
+     "all outdoor zones"
+    ]
+   },
+   "magnitude": {
+    "annual": "1,119mm rain/yr, 169.5 precip days (1991-2020 normals)",
+    "dailyTypical": "Nov 171mm/19.6 days; Jul 34mm/6.2 days",
+    "peakEvent": "atmospheric river / snow event",
+    "label": "PROVEN normals / DERIVED response"
+   },
+   "hourlyCurve24": [
+    0.3,
+    0.22,
+    0.18,
+    0.16,
+    0.2,
+    0.32,
+    0.5,
+    0.68,
+    0.8,
+    0.88,
+    0.94,
+    1,
+    0.98,
+    0.96,
+    0.94,
+    0.92,
+    0.9,
+    0.88,
+    0.84,
+    0.78,
+    0.7,
+    0.6,
+    0.48,
+    0.38
+   ],
+   "weeklyShape": "Oct-Mar wet season",
+   "seasonalCurve12": [
+    1,
+    0.95,
+    0.85,
+    0.7,
+    0.6,
+    0.55,
+    0.5,
+    0.52,
+    0.65,
+    0.85,
+    0.98,
+    1
+   ],
+   "surgeTriggers": [
+    "atmospheric river",
+    "snow/ice transit meltdown",
+    "summer heat dome",
+    "wildfire smoke"
+   ],
+   "spawn": {
+    "roles": [
+     "resident",
+     "commuter",
+     "outreach"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     0.5,
+     1.4
+    ],
+    "behaviour": "rain empties parks/tourist zones, fills shelters/awning lines; sun does reverse"
+   },
+   "sourceIds": [
+    "F15"
+   ],
+   "confidence": "PROVEN normals / DERIVED response"
+  },
+  {
+   "id": "nye-tonight",
+   "name": "NYE tonight Dec 31 2026",
+   "category": "event",
+   "origin": "City-wide, free transit magnet",
+   "gateZones": [
+    "nightlife-gastown",
+    "nightlife-chinatown",
+    "waterfront-station",
+    "stadium-chinatown-station",
+    "hastings-bus-corridor"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Water St",
+     "Hastings St",
+     "Cordova St"
+    ]
+   },
+   "magnitude": {
+    "annual": "free transit 17:00 Dec31-05:00 Jan1, 63 extra buses",
+    "dailyTypical": "tonight",
+    "peakEvent": "last SkyTrain Waterfront 02:16 King George; last SeaBus 02:22; NightBus 01:30+",
+    "label": "PROVEN schedule / UNKNOWN magnitude"
+   },
+   "hourlyCurve24": [
+    0.85,
+    0.6,
+    0.35,
+    0.15,
+    0.05,
+    0.03,
+    0.04,
+    0.06,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.32,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.72,
+    0.85,
+    0.95,
+    1,
+    0.98,
+    0.92
+   ],
+   "weeklyShape": "annual Dec 31",
+   "seasonalCurve12": [
+    0.5,
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.9,
+    0.8,
+    0.7,
+    1
+   ],
+   "surgeTriggers": [
+    "17:00 free-fare gates open",
+    "23:00-00:30 countdown beats",
+    "01:30 NightBus takeover",
+    "02:16 last train cliff"
+   ],
+   "spawn": {
+    "roles": [
+     "partygoer",
+     "tourist",
+     "vendor",
+     "cop"
+    ],
+    "groupSize": [
+     2,
+     8
+    ],
+    "multiplierRange": [
+     1,
+     3
+    ],
+    "behaviour": "inbound evening, midnight peak Gastown, 00:30-02:30 egress flood, then NightBus trickle"
+   },
+   "sourceIds": [
+    "F16"
+   ],
+   "confidence": "PROVEN schedule / UNKNOWN magnitude"
+  },
+  {
+   "id": "nightlife-circuit",
+   "name": "Nightlife circuit Gastown/Chinatown",
+   "category": "nightlife",
+   "origin": "Bars/clubs Water St + Chinatown revival",
+   "gateZones": [
+    "nightlife-gastown",
+    "nightlife-chinatown",
+    "gastown-steam-clock"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Water St",
+     "Keefer St",
+     "Main St"
+    ]
+   },
+   "magnitude": {
+    "annual": "UNKNOWN licensed capacity total",
+    "dailyTypical": "Fri/Sat peak",
+    "peakEvent": "last call 02:00-03:00",
+    "label": "DERIVED"
+   },
+   "hourlyCurve24": [
+    0.85,
+    0.6,
+    0.35,
+    0.15,
+    0.05,
+    0.03,
+    0.04,
+    0.06,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.32,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.72,
+    0.85,
+    0.95,
+    1,
+    0.98,
+    0.92
+   ],
+   "weeklyShape": "Thu-Sat",
+   "seasonalCurve12": [
+    0.45,
+    0.5,
+    0.65,
+    0.8,
+    1,
+    1,
+    1,
+    0.98,
+    0.85,
+    0.65,
+    0.5,
+    0.45
+   ],
+   "surgeTriggers": [
+    "payday Friday",
+    "event night spillover",
+    "patio season"
+   ],
+   "spawn": {
+    "roles": [
+     "partygoer",
+     "bartender",
+     "bouncer",
+     "cab-driver"
+    ],
+    "groupSize": [
+     2,
+     6
+    ],
+    "multiplierRange": [
+     1,
+     2.4
+    ],
+    "behaviour": "22:00 build, 02:00 ejection wave into taxi/transit scramble"
+   },
+   "sourceIds": [
+    "T01"
+   ],
+   "confidence": "DERIVED"
+  },
+  {
+   "id": "commute-downtown-jobs",
+   "name": "Downtown/DTES jobs commute",
+   "category": "commute",
+   "origin": "CBD + DTES plan area jobs",
+   "gateZones": [
+    "waterfront-station",
+    "cambie-hastings",
+    "hastings-bus-corridor",
+    "abbott-hastings"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Hastings St",
+     "Cordova St",
+     "Granville St"
+    ]
+   },
+   "magnitude": {
+    "annual": "DTES jobs 21,105 (2016); CBD far larger UNKNOWN here",
+    "dailyTypical": "weekday peaks",
+    "peakEvent": "return-to-office Tue-Thu hump",
+    "label": "PROVEN DTES / DERIVED shape"
+   },
+   "hourlyCurve24": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.08,
+    0.25,
+    0.6,
+    1,
+    0.95,
+    0.55,
+    0.4,
+    0.42,
+    0.48,
+    0.45,
+    0.45,
+    0.6,
+    0.9,
+    1,
+    0.7,
+    0.4,
+    0.25,
+    0.15,
+    0.1,
+    0.06
+   ],
+   "weeklyShape": "Mon-Fri, Tue-Thu strongest",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "08:00-09:00 inbound",
+    "17:00 outbound",
+    "lunch spill 12:00"
+   ],
+   "spawn": {
+    "roles": [
+     "commuter",
+     "office-worker",
+     "barista"
+    ],
+    "groupSize": [
+     1,
+     2
+    ],
+    "multiplierRange": [
+     1,
+     1.7
+    ],
+    "behaviour": "tidal: fills 08:00, empties 17:00, lunch ripple"
+   },
+   "sourceIds": [
+    "T15"
+   ],
+   "confidence": "PROVEN DTES / DERIVED shape"
+  },
+  {
+   "id": "chinatown-daily",
+   "name": "Chinatown daily life",
+   "category": "neighbourhood",
+   "origin": "Pender/Keefer/Main merchant + resident core",
+   "gateZones": [
+    "pender-chinatown",
+    "keefer-main",
+    "powell-japan-town"
+   ],
+   "routeVector": {
+    "bearingDeg": 0,
+    "via": [
+     "Pender St",
+     "Keefer St",
+     "Main St"
+    ]
+   },
+   "magnitude": {
+    "annual": "1,821 residents 2016; footfall never counted (UNKNOWN)",
+    "dailyTypical": "daily merchant hours",
+    "peakEvent": "weekend dim sum / grocery peak",
+    "label": "PROVEN residents / UNKNOWN footfall"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.15,
+    0.35,
+    0.6,
+    0.85,
+    1,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.7,
+    0.45,
+    0.25,
+    0.15,
+    0.1,
+    0.06,
+    0.04,
+    0.03
+   ],
+   "weeklyShape": "daily, weekend peak",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "weekend grocery run",
+    "Lunar New Year",
+    "night market revival"
+   ],
+   "spawn": {
+    "roles": [
+     "elder",
+     "merchant",
+     "shopper",
+     "tourist"
+    ],
+    "groupSize": [
+     1,
+     4
+    ],
+    "multiplierRange": [
+     1,
+     2
+    ],
+    "behaviour": "morning elder circuit, weekend family influx"
+   },
+   "sourceIds": [
+    "T13"
+   ],
+   "confidence": "PROVEN residents / UNKNOWN footfall"
+  },
+  {
+   "id": "strathcona-residential",
+   "name": "Strathcona/Japantown residents",
+   "category": "neighbourhood",
+   "origin": "Union/Prior/Powell residential",
+   "gateZones": [
+    "union-strathcona",
+    "powell-japan-town",
+    "alexander-waterfront",
+    "prior-terminal"
+   ],
+   "routeVector": {
+    "bearingDeg": 270,
+    "via": [
+     "Union St",
+     "Powell St",
+     "Alexander St"
+    ]
+   },
+   "magnitude": {
+    "annual": "Strathcona 13,235 residents 2021",
+    "dailyTypical": "daily local",
+    "peakEvent": "Powell St Festival Aug",
+    "label": "PROVEN"
+   },
+   "hourlyCurve24": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.08,
+    0.25,
+    0.6,
+    1,
+    0.95,
+    0.55,
+    0.4,
+    0.42,
+    0.48,
+    0.45,
+    0.45,
+    0.6,
+    0.9,
+    1,
+    0.7,
+    0.4,
+    0.25,
+    0.15,
+    0.1,
+    0.06
+   ],
+   "weeklyShape": "daily",
+   "seasonalCurve12": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ],
+   "surgeTriggers": [
+    "school run",
+    "festival weekend",
+    "new St Paul's 2027 opening"
+   ],
+   "spawn": {
+    "roles": [
+     "resident",
+     "student",
+     "dog-walker"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.6
+    ],
+    "behaviour": "quiet residential tide lapping DTES east edge"
+   },
+   "sourceIds": [
+    "T14"
+   ],
+   "confidence": "PROVEN"
+  },
+  {
+   "id": "sro-residential-core",
+   "name": "SRO residential core (Cordova/Jackson/Heatley)",
+   "category": "neighbourhood",
+   "origin": "6,681 SRO units / 7,000+ tenants (2019), ~7,400 designated rooms 2025",
+   "gateZones": [
+    "cordova-sro",
+    "hastings-jackson-heatley",
+    "hastings-100block"
+   ],
+   "routeVector": {
+    "bearingDeg": 90,
+    "via": [
+     "Cordova St",
+     "Jackson Ave",
+     "Heatley Ave"
+    ]
+   },
+   "magnitude": {
+    "annual": "resident population, not visits",
+    "dailyTypical": "highest low-income housing concentration 100-block Hastings",
+    "peakEvent": "cheque day + extreme weather",
+    "label": "PROVEN stock / DERIVED flow"
+   },
+   "hourlyCurve24": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.05,
+    0.15,
+    0.35,
+    0.6,
+    0.85,
+    1,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.7,
+    0.45,
+    0.25,
+    0.15,
+    0.1,
+    0.06,
+    0.04,
+    0.03
+   ],
+   "weeklyShape": "daily, market closed Sun",
+   "seasonalCurve12": [
+    1,
+    0.95,
+    0.85,
+    0.7,
+    0.6,
+    0.55,
+    0.5,
+    0.52,
+    0.65,
+    0.85,
+    0.98,
+    1
+   ],
+   "surgeTriggers": [
+    "cheque Wednesday",
+    "extreme weather",
+    "building eviction/fire displacement"
+   ],
+   "spawn": {
+    "roles": [
+     "resident",
+     "elder",
+     "outreach"
+    ],
+    "groupSize": [
+     1,
+     3
+    ],
+    "multiplierRange": [
+     1,
+     1.6
+    ],
+    "behaviour": "home-base tide: morning out to services/market, evening return; never zero at night"
+   },
+   "sourceIds": [
+    "T11",
+    "T12"
+   ],
+   "confidence": "PROVEN stock / DERIVED flow"
+  }
+ ]
+}
