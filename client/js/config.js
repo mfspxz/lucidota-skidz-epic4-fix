@@ -65,7 +65,10 @@ export const SW_CACHE = {
   // Version 10 (2026-12-31, DEPLOY-V20): real-art wiring + street-grid
   // correction + New Year event; live v19 shipped version 9.
   // Version 11 (2026-12-31 redteam): precache voices/radio/multiplayer/GPS/merch modules.
-  version: 11,
+  // Version 12 (2026-12-31 black-gameplay P0): v20.1 shipped a
+  // mixed bundle missing js/multiplayer.js — module graph never
+  // linked, black canvas. Bump retires the broken v11 cache.
+  version: 12,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

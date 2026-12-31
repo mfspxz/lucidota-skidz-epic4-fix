@@ -186,7 +186,12 @@
             try { sessionStorage.removeItem(HEAL_KEY); } catch (e) { /* flag hygiene only */ }
             return;
           }
-          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+          // No controller = fresh browser: a module-graph link
+          // failure (e.g. a bundle missing an imported file,
+          // v20.1 multiplayer.js) also lands here, and healing
+          // cannot fix the server. Say so instead of sitting
+          // black forever (2026-12-31 black-gameplay P0).
+          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) { showFailure(); return; }
           if (healed()) { showFailure(); return; }
           markHealed();
           heal();
