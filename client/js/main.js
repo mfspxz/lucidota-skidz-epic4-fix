@@ -13,6 +13,7 @@ import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
 import { createCombatWorld, createLoadout, equippedWeapon, swapWeapon } from './systems/weapons.js';
+import { BALANCE as COMBAT_BALANCE, createStamina, createTutorial, onHit as combatOnHit } from './combat-feel.js';
 import { Rag } from './rag.js';
 import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
 import {
@@ -60,6 +61,7 @@ import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { DIALOGUE_EVENTS } from './systems/dialogue.js';
 import { Entities } from './v1-entities.js';
 import NEWYEAR_EVENT from '../data/newyear-event.json' with { type: 'json' };
+import { Loot } from './loot.js';
 import { createZoneStatusFeed, zoneAtAll, zoneById } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
 import {
@@ -98,10 +100,22 @@ const game = {
 };
 window.__eastVanGame = game;
 const combatWorld = createCombatWorld({
+  onHit: null,
   onDamage: (e) => { if (game.combat?.onHit) game.combat.onHit(e); },
 });
 game.weaponLoadout = createLoadout(['pipe', 'throwing_knife', 'bottle']);
 game.combatWorld = combatWorld;
+// Combat feel/QA layer: balance, stamina, tutorial, hit feedback.
+// Weapons/enemy/loot lanes call game.combat.onHit with Juice hooks.
+game.combat = {
+  balance: COMBAT_BALANCE,
+  stamina: createStamina(),
+  tutorial: createTutorial(),
+  onHit: (hit) => combatOnHit(
+    { ...Juice, sound: (id) => AudioSFX.play(id === 'combat_kill' ? 'success' : 'warning') },
+    hit,
+  ),
+};
 
 let canvas;
 let ctx;
@@ -1111,6 +1125,7 @@ game.waves = waves;
 // New Year's Eve content pack (client/data/newyear-event.json):
 // NIM-generated buildings/eventBeats/barks, Dec 31 23:00-00:30 window.
 game.newyear = NEWYEAR_EVENT;
+game.loot = Loot; // loot tables: rollLoot/applyLoot/panel (client/js/loot.js)
 
 function courtAnchor() {
   const bench = zonesByKind('benches')[0];
@@ -1860,9 +1875,10 @@ function update(dt) {
     }
   }
   Juice.update(dt);
+  game.combat.stamina.update(dt);
   if (prevHealth !== null && Player.stats.health < prevHealth) {
-    Juice.hurt();
-    Juice.shake(0.3);
+    const dmg = prevHealth - Player.stats.health;
+    game.combat.onHit({ x: Player.x, y: Player.y, dmg, playerHit: true, killed: Player.stats.health <= 0 });
   }
   prevHealth = Player.stats.health;
 
