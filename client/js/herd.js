@@ -143,7 +143,7 @@ export function buildSpawnSpots(streets, crossStreets, zones, dials = HERD_DIALS
   });
 }
 
-export function createHerd({ spots, seed = 20261231, entropy = false, dials = HERD_DIALS } = {}) {
+export function createHerd({ spots, seed = 20261231, entropy = false, dials = HERD_DIALS, decorate = null } = {}) {
   const rng = mulberry32(entropy ? entropySeed() : seed);
   const agents = [];       // pooled simulated bodies (near+mid)
   const zoneFlow = new globalThis.Map(); // far statistical counts
@@ -173,6 +173,7 @@ export function createHerd({ spots, seed = 20261231, entropy = false, dials = HE
         travelled: 0, groupSize: size, bornHour: hourFloat,
         source: 'herd',
       };
+      if (decorate) decorate(body, spot, hourFloat);
       agents.push(body); made.push(body); spawnedTotal += 1;
     }
     return made;
@@ -191,8 +192,8 @@ export function createHerd({ spots, seed = 20261231, entropy = false, dials = HE
     return pool[pool.length - 1];
   }
 
-  function update(dt, { hourFloat = 12, player = null } = {}) {
-    const intensity = herdIntensity(hourFloat);
+  function update(dt, { hourFloat = 12, player = null, intensityScale = 1 } = {}) {
+    const intensity = Math.min(1, herdIntensity(hourFloat) * intensityScale);
     const pulse = 1 + 0.35 * transitPulse(hourFloat * 60);
     target = Math.min(dials.capacity, Math.round(dials.capacity * intensity * pulse));
     // Simulated share: near full + mid simple; rest statistical.

@@ -20,6 +20,7 @@ import { gameBus } from './systems/bus.js';
 import { RealArt } from './real-art.js';
 import { createHerd, buildSpawnSpots } from './herd.js';
 import { ProcPeople } from './proc-people.js';
+import { createIntegration } from './integration.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -188,13 +189,16 @@ let population = [];
 // HERD (2026-12-31): 674 vectored spawn spots, capacity 6969,
 // LOD near/mid/statistical. Entropy seed: real-random streets.
 let herd = null; let herdBodies = [];
+const herdIntegration = createIntegration();
 function updateHerd(dt) {
   if (!herd) {
     const spots = buildSpawnSpots(Map.streets, Map.crossStreets, ALL_ZONES);
-    herd = createHerd({ spots, entropy: true });
+    herd = createHerd({ spots, entropy: true,
+      decorate: (b, spot, h) => herdIntegration.decorateHerdBody(b, spot, h) });
   }
   const hourFloat = clock.hourFloat !== undefined ? clock.hourFloat : clock.hour + clock.minute / 60;
-  herd.update(Math.min(dt, 0.1), { hourFloat, player: Player });
+  herd.update(Math.min(dt, 0.1), { hourFloat, player: Player,
+    intensityScale: herdIntegration.herdScale(hourFloat) });
   herdBodies = herd.bodiesNear(Player);
 }
 let barCrowdBodies = [];
