@@ -190,13 +190,21 @@ export function drawHud(ctx, state, h, width = 960, height = 540, now = 0) {
 }
 
 export function drawMinimap(ctx, state, x, y, w, hgt) {
+  // Local-zoom minimap (2026-12-31 visual defect: whole-world
+  // scale rendered a huge black rectangle with one pink dot).
+  // Window = 700m around the player, clamped to the world.
   const mw = Map.width || 4000, mh = Map.height || 3000;
-  const scale = Math.min(w / mw, hgt / mh);
-  const ox = x + (w - mw * scale) / 2, oy = y + (hgt - mh * scale) / 2;
+  const p0 = state.player || {};
+  const win = 700 * 32; // PIXELS_PER_METER frame
+  const cxw = Number.isFinite(p0.x) ? Math.min(Math.max(p0.x, win / 2), Math.max(win / 2, mw - win / 2)) : mw / 2;
+  const cyw = Number.isFinite(p0.y) ? Math.min(Math.max(p0.y, win / 2), Math.max(win / 2, mh - win / 2)) : mh / 2;
+  const scale = Math.min(w / win, hgt / win);
+  const ox = x + w / 2 - cxw * scale, oy = y + hgt / 2 - cyw * scale;
   ctx.save();
   ctx.globalAlpha = 0.92;
   box(ctx, x, y, w, hgt);
-  ctx.fillStyle = '#1b1826'; ctx.fillRect(ox, oy, mw * scale, mh * scale);
+  ctx.beginPath(); ctx.rect(x, y, w, hgt); ctx.clip();
+  ctx.fillStyle = '#1b1826'; ctx.fillRect(x, y, w, hgt);
   ctx.fillStyle = '#3f3a4d';
   for (const s of [...(Map.streets || []), ...(Map.crossStreets || [])]) {
     ctx.fillRect(ox + s.x * scale, oy + s.y * scale,

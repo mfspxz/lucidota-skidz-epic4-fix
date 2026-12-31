@@ -1982,10 +1982,19 @@ function draw(ctx, state = latestState) {
   ctx.textBaseline = 'alphabetic';
   layoutBoxes = [];
   unregisterHitTarget('menu-action');
-  const hudHeight = drawHUD(ctx, latestState, width);
-  const plateHeight = drawZonePlate(ctx, latestState, width, hudHeight);
-  lastTopStackHeight = hudHeight + plateHeight;
-  drawMinimap(ctx, latestState, width, hudHeight + plateHeight);
+  // ONE HUD (2026-12-31 visual defect): in play the GTA-style
+  // hud.js layer owns cash/clock/health/minimap; this module's
+  // old top bar + zone plate + minimap drew underneath it —
+  // contradictory cash, double clocks, ~40% occlusion. Prompt,
+  // dialogue and menus below stay this module's in every state.
+  if (latestState?.state === 'play') {
+    lastTopStackHeight = 34; // cred bar + objective toast zone
+  } else {
+    const hudHeight = drawHUD(ctx, latestState, width);
+    const plateHeight = drawZonePlate(ctx, latestState, width, hudHeight);
+    lastTopStackHeight = hudHeight + plateHeight;
+    drawMinimap(ctx, latestState, width, hudHeight + plateHeight);
+  }
   drawPrompt(ctx, width, height);
   drawDialogueBox(ctx, width, height);
   drawMenu(ctx, latestState, width, height);

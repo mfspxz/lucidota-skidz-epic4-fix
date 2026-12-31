@@ -31,7 +31,14 @@ function expectedFiles() {
   // — originals are 2400px / 292MB of building portraits drawn
   // into ~200px rects; firing all of them at import starved
   // every small sprite and the player saw procedural fallback.
-  for (const park of PARKS) files.push({ key: `park:${park.id}`, url: `assets/parks/small/${park.id}.webp`, heavy: true });
+  // Only parks with a shipped small webp (2026-12-31 visual
+  // defect: 15 PARKS ids have no art file and 404'd every boot).
+  const PARK_ART = new Set(['oppenheimer', 'pigeon', 'crab', 'thornton',
+    'andy-livingstone', 'victory-square', 'maclean', 'strathcona',
+    'sun-yat-sen', 'stanley-park', 'trillium-north']);
+  for (const park of PARKS) {
+    if (PARK_ART.has(park.id)) files.push({ key: `park:${park.id}`, url: `assets/parks/small/${park.id}.webp`, heavy: true });
+  }
   files.push({ key: `park:${BLOOD_ALLEY.id}`, url: `assets/parks/small/${BLOOD_ALLEY.id}.webp`, heavy: true });
   // WO-8 (Zack's official art): the named alleys' ground textures.
   files.push({ key: 'alley:piss-alley', url: 'assets/parks/small/piss-alley.webp', heavy: true });

@@ -229,9 +229,15 @@ export const Player = {
     const sprite = Sprites.get('player', this.facing || 'down', frame)
       || Sprites.get('player', 'down', 0);
     if (sprite) {
+      // Player visibility (2026-12-31 visual defect): pink
+      // ground ring + slightly larger sprite so the player
+      // reads instantly against roof/street polygons.
+      ctx.strokeStyle = 'rgba(255,47,179,0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(0, 10, 24, 8, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-      ctx.fillRect(-17, 9, 34, 5);
-      ctx.drawImage(sprite, -24, -53, 48, 64);
+      ctx.fillRect(-19, 9, 38, 5);
+      ctx.drawImage(sprite, -28, -63, 56, 74);
       ctx.restore();
       return;
     }

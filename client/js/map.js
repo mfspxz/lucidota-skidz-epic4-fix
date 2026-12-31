@@ -1024,18 +1024,42 @@ function drawBuilding(ctx, building) {
       ctx.restore();
     }
   }
-  // The raised roof.
+  // The raised roof. Inset toward the centroid with a parapet
+  // rim (2026-12-31 visual defect: full-footprint flat roof
+  // polygons dominated the frame as giant mauve slabs; the
+  // inset + rim + seams read as a roof on a building, and the
+  // wall/façade band shows around it).
   ctx.save();
   ctx.translate(0, -H);
   tracePolygon(ctx, building.points);
+  ctx.fillStyle = building.facade?.wall || building.wallColor;
+  ctx.fill();
+  const cen = building.center;
+  const inset = building.points.map(([px, py]) => [
+    px + (cen.x - px) * 0.07, py + (cen.y - py) * 0.07,
+  ]);
+  tracePolygon(ctx, inset);
   ctx.fillStyle = building.roof?.color || building.color;
   ctx.fill();
-  ctx.strokeStyle = '#30383b';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#20262a';
+  ctx.lineWidth = 3;
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(240,235,210,0.28)';
+  ctx.strokeStyle = 'rgba(240,235,210,0.35)';
   ctx.lineWidth = 1;
   ctx.stroke();
+  // Roof seams clipped to the inset: scale/detail, cheap lines.
+  ctx.save();
+  tracePolygon(ctx, inset); ctx.clip();
+  ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+  ctx.lineWidth = 2;
+  const bb = building.bounds;
+  for (let sx = bb.x + 64; sx < bb.x + bb.width; sx += 64) {
+    ctx.beginPath(); ctx.moveTo(sx, bb.y); ctx.lineTo(sx, bb.y + bb.height); ctx.stroke();
+  }
+  for (let sy = bb.y + 64; sy < bb.y + bb.height; sy += 64) {
+    ctx.beginPath(); ctx.moveTo(bb.x, sy); ctx.lineTo(bb.x + bb.width, sy); ctx.stroke();
+  }
+  ctx.restore();
   const center = building.center;
   if (pointInPolygon(center, building.points)) {
     ctx.fillStyle = 'rgba(20,24,27,0.38)';

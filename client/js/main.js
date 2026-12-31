@@ -2366,7 +2366,7 @@ function frame(time) {
     const message = err && err.message ? err.message : String(err);
     if (!frameErrorMessages.has(message)) {
       frameErrorMessages.add(message);
-      console.error('frame(): a frame fault was caught; the loop continues:', err);
+      console.error('frame(): a frame fault was caught; the loop continues:', err, err && err.stack);
     }
   }
 }
