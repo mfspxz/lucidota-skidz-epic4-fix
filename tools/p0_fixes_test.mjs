@@ -1,0 +1,20 @@
+// P0 fixes regression (playthrough1): KeyB conflict, tutorial, clock, guards.
+import { readFileSync } from 'node:fs';
+import { createTutorial } from '../client/js/combat-feel.js';
+let pass = 0, fail = 0;
+const ok = (c, n) => { c ? pass++ : fail++; console.log(c ? 'PASS' : 'FAIL', n); };
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const menus = read('../client/js/menus.js'), input = read('../client/js/input.js'), main = read('../client/js/main.js'), v1 = read('../client/js/v1.js'), player = read('../client/js/player.js');
+ok(!menus.includes("code === 'KeyB'"), 'menus: KeyB no longer opens map');
+ok(menus.includes("code === 'KeyM'") && menus.includes('MAP  (M)'), 'menus: M opens map + prompt updated');
+ok(input.includes("KeyB: 'spray-buff'"), 'input: B stays spray-buff');
+ok(!input.includes("KeyM: 'mute'") && input.includes("KeyN: 'mute'"), 'input: mute moved M->N, no conflict');
+ok(v1.includes('(7 + state.time / 45) % 24'), 'clock: float hour advances minutes');
+ok(main.includes('game.rider?.step') && main.includes('game.rider?.draw'), 'guards: rider optional-chained');
+ok(player.includes('bumpCount') && main.includes('Blocked — slide'), 'bump feedback wired');
+const t = createTutorial();
+ok(t.next().includes('WASD'), 'tutorial teaches movement first');
+t.record('moved'); ok(t.next().includes('OBJECTIVE'), 'tutorial objective second');
+t.record('interacted'); ok(t.next().includes('F / tap HIT'), 'tutorial weapons third (F, not J)');
+console.log(`p0_fixes: ${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);

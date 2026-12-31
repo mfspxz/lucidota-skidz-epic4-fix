@@ -81,6 +81,7 @@ import { createSparkleGps } from './sparkle-gps.js';
 import { createVoices, mountSubtitles } from './voices.js';
 import { createSageCult } from './sage-cult.js';
 import { createRadio } from './radio.js';
+import { createMultiplayer } from './multiplayer.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -171,6 +172,20 @@ game.sageCult = createSageCult({
   x: Player.x, y: Player.y,
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
+});
+// MULTIPLAYER: presence/rooms/chat/complaints sync/hail via
+// skidz-multi Worker DO. Offline = solo, auto-reconnect.
+game.multiplayer = createMultiplayer({
+  player: Player,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
+});
+window.addEventListener('keydown', (ev) => {
+  if (ev.code !== 'Enter' || ev.repeat) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  const text = window.prompt(ev.shiftKey ? 'BARK (speech bubble):' : 'CHAT to the block:');
+  if (text) (ev.shiftKey ? game.multiplayer.bark(text) : game.multiplayer.chat(text));
 });
 setInterval(() => game.sparkleGps.poll(), 20000);
 window.addEventListener('keydown', (ev) => {
@@ -707,11 +722,11 @@ function stepIntegration(dt) {
   // settles under a jam:-prefixed key, so it can never
   // collide in the dawn ledger with a real-clock rollover
   // settlement (U-019/U-023 own those, consumed in frame()).
-  if (prevJamHour === 6 && game.hour === 7) {
+  if (prevJamHour === 6 && Math.floor(game.hour) === 7) {
     game.day += 1;
     settleNight(`jam:day-${game.day - 1}`);
   }
-  prevJamHour = game.hour;
+  prevJamHour = Math.floor(game.hour);
 
   // F2 (playtest gate T2): the HUD's standing numbers ARE
   // the governor's fold. GLOBAL REP reads game.globalRep;
@@ -725,8 +740,8 @@ function stepIntegration(dt) {
   // step; the census is Stream 2's spawner bodies when they
   // land on game.npcBodies, else an empty census (the feed's
   // meters + standing-affinity derivation still runs).
-  AudioSFX.setScene?.(zoneAtPlayer(), game.hour, game.heatLevel || 0, game.hour >= 23 || game.hour < 1);
-  zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []);
+  game._sceneTick = (game._sceneTick || 0) + dt;
+  if (game._sceneTick >= 0.5) { game._sceneTick = 0; AudioSFX.setScene?.(zoneAtPlayer(), game.hour, game.heatLevel || 0, game.hour >= 23 || game.hour < 1); zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []); }
 
   // U-045: the dialogue box's offline flag rides the loop's
   // actual connectivity truth — the weather client's mode off
@@ -1935,6 +1950,7 @@ function update(dt) {
   UI.update(dt, game);
   menus.update();
   game.radio.update(dt, game.hour);
+  game.multiplayer?.update(dt, !!game.rider?.mounted, game.weaponLoadout?.equipped || null);
   if (game.paused) return;
 
   V1.beforeUpdate(dt, game);
@@ -1954,6 +1970,10 @@ function update(dt) {
   }
   game.transitLabel = Map.transitLabel(); // U-010: statusLine() verbatim, never hardcoded
   const mv = Input.getMoveVector();
+  if (mv.x || mv.y) game.combat.tutorial.record('moved');
+  if (Input.isPressed('interact')) game.combat.tutorial.record('interacted');
+  if (Input.isDown('spray')) game.combat.tutorial.record('sprayed');
+  if (!game._spawnToast) { game._spawnToast = true; game.hudToast('🎯 Survive the block · WASD move · F swing · M map · E talk'); }
   recorder.record({
     mx: mv.x, my: mv.y, act: Input.isDown('action') ? 1 : 0,
     x: Player.x, y: Player.y, f: Player.facing,
@@ -1965,6 +1985,7 @@ function update(dt) {
       x: Player.x, y: Player.y, facing: Player.facing, vx: mv.x, vy: mv.y,
     });
   }
+  if (Player.bumpCount !== (game._bumpSeen || 0)) { game._bumpSeen = Player.bumpCount; Juice.shake?.(0.08); UI.showPrompt('🧱 Blocked — slide along the wall'); }
   prevPlayerX = Player.x;
   prevPlayerY = Player.y;
   V1.update(dt, game);
@@ -1992,7 +2013,7 @@ function update(dt) {
     }
   }
   // Duo patrol + sparkle de-escalation aura + quest markers.
-  for (const e of game.duoCops.step(dt, Player, game.seams.stats().heat)) {
+  for (const e of game.duoCops?.step(dt, Player, game.seams.stats().heat) || []) {
     if (e.type === 'heat-shed') game.seams.deescalate(e.shed);
   }
   const duoNear = game.duoCops.near(Player.x, Player.y);
@@ -2025,15 +2046,15 @@ function update(dt) {
     }
   }
   // Metal Sparkle Pony rider: companion step, mount/horn/wheelie.
-  for (const e of game.rider.step(dt, Player)) {
+  for (const e of game.rider?.step(dt, Player) || []) {
     if (e.type === 'quest-done') game.hudToast(`🏆 +${e.reward.cred} CRED · ${e.reward.item}`);
   }
-  if (game.rider.mounted) {
+  if (game.rider?.mounted) {
     UI.showPrompt(`🐴 ${game.rider.questProgress().label} · H WHINNY · SPACE WHEELIE · V DISMOUNT`);
     if (Input.isPressed('ride-trike')) game.rider.toggleMount(Player);
     else if (Input.isPressed('whinny')) game.rider.whinny(Player);
     else if (Input.isPressed('action')) game.rider.wheelie(Player);
-  } else if (game.rider.nearTrike(Player.x, Player.y) && !game.complaints.near(Player.x, Player.y)) {
+  } else if (game.rider?.nearTrike(Player.x, Player.y) && !game.complaints.near(Player.x, Player.y)) {
     UI.showPrompt('V/E — RIDE THE SICKEST TRIKE · METAL SPARKLE PONY APPROVES');
     if (Input.isPressed('ride-trike') || Input.isPressed('interact')) {
       const e = game.rider.toggleMount(Player);
@@ -2134,8 +2155,9 @@ function draw() {
     drawGhost(ctx, visual.player.stateAt(visual.player.timeSec), visual.skin, camera);
   }
   for (const sleeper of sleeperStore.list(ZONE)) drawSleeper(ctx, sleeper, camera);
-  game.rider.draw(ctx, camera, performance.now() / 1000);
+  game.rider?.draw(ctx, camera, performance.now() / 1000);
   Player.draw(ctx, camera);
+  game.multiplayer?.draw(ctx, camera);
   // Depth caps (RENDERER-SPEC §3.3): the far caps of tall
   // buildings — and any registered overhead structure — draw
   // over the bodies, before the night and the juice.

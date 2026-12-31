@@ -67,14 +67,18 @@ export function onHit(fx, { x, y, dmg, killed = false, playerHit = false, weapon
 }
 
 const TUTORIAL = [
-  { id: 'attack', text: 'J / tap ATK — swing', done: (s) => s.swings > 0 },
+  { id: 'move', text: 'WASD / stick — walk the block. Shift runs', done: (s) => s.moved > 0 },
+  { id: 'objective', text: 'OBJECTIVE: survive the block — earn cred, file a complaint with Boots (E, east of spawn)', done: (s) => s.interacted > 0 },
+  { id: 'attack', text: 'F / tap HIT — swing your pipe. Q swaps weapon, R throws', done: (s) => s.swings > 0 },
+  { id: 'map', text: 'M — map · Tab hold — weapon wheel · Esc — pause', done: (s) => s.mapped > 0 },
+  { id: 'spray', text: 'Hold G by a wall — spray a tag. B buffs rival tags', done: (s) => s.sprayed > 0 },
   { id: 'weapon', text: 'Pick up a weapon — fists are a last resort', done: (s) => s.weapon !== 'fists' },
   { id: 'stamina', text: 'Watch stamina — winded swings whiff', done: (s) => s.winded > 0 },
   { id: 'flee', text: 'Outnumbered? RUN. Live to hustle tomorrow', done: (s) => s.fled > 0 },
   { id: 'loot', text: 'Downed enemies drop loot — walk over it', done: (s) => s.looted > 0 },
 ];
 export function createTutorial() {
-  const state = { swings: 0, weapon: 'fists', winded: 0, fled: 0, looted: 0 };
+  const state = { swings: 0, weapon: 'fists', winded: 0, fled: 0, looted: 0, moved: 0, interacted: 0, mapped: 0, sprayed: 0 };
   const shown = new Set();
   return {
     state,

@@ -86,6 +86,7 @@ export const Player = {
   // of the U-022 state contract (the contract is closed;
   // what you ride is a scene fact, not a saved status).
   ride: null,
+  bumpCount: 0, bumpAxis: null, bumpDir: 0, bumpAge: 9,
 
   mount(rideOrId) {
     const ride = typeof rideOrId === 'string' ? createRide(rideOrId) : rideOrId;
@@ -186,12 +187,14 @@ export const Player = {
     // velocity is zeroed. Emitted only when movement on that
     // axis was actually attempted (velocity non-zero), with
     // the position the body stayed at.
+    this.bumpAge += dt;
     const nextX = this.x + this.vx * dt;
     if (canOccupy(nextX, this.y)) {
       this.x = nextX;
     } else {
       if (this.vx !== 0) {
         gameBus.emit(BUS_EVENTS.COLLISION, { axis: 'x', x: this.x, y: this.y });
+        if (this.bumpAge > 0.35) { this.bumpCount += 1; this.bumpAxis = 'x'; this.bumpDir = Math.sign(this.vx); this.bumpAge = 0; }
       }
       this.vx = 0;
     }
@@ -202,6 +205,7 @@ export const Player = {
     } else {
       if (this.vy !== 0) {
         gameBus.emit(BUS_EVENTS.COLLISION, { axis: 'y', x: this.x, y: this.y });
+        if (this.bumpAge > 0.35) { this.bumpCount += 1; this.bumpAxis = 'y'; this.bumpDir = Math.sign(this.vy); this.bumpAge = 0; }
       }
       this.vy = 0;
     }
@@ -210,7 +214,8 @@ export const Player = {
   draw(ctx, camera = { x: 0, y: 0 }) {
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
-    ctx.translate(Math.round(this.x), Math.round(this.y));
+    const bumpNudge = this.bumpAge < 0.18 ? -this.bumpDir * 3 * (1 - this.bumpAge / 0.18) : 0;
+    ctx.translate(Math.round(this.x + (this.bumpAxis === 'x' ? bumpNudge : 0)), Math.round(this.y + (this.bumpAxis === 'y' ? bumpNudge : 0)));
     ctx.imageSmoothingEnabled = false;
 
     // Closure Lane F, Unit 4: the figure paints from the

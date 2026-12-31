@@ -124,7 +124,7 @@ export function createMenus(deps) {
   }
   persistSettings();
   const say = (t) => { toast = t; toastUntil = performance.now() + 2600; UI.showPrompt?.(t); };
-  function open(name) {
+  function open(name) { if (name === 'map') game.combat?.tutorial?.record('mapped');
     screen = name; cursor = 0;
     if (name !== 'none' && name !== 'wheel') { game.paused = true; UI.showMenu('play'); }
     if (name === 'wheel') { game.paused = true; UI.showMenu('play');
@@ -170,7 +170,7 @@ export function createMenus(deps) {
 
   const PAUSE_ROWS = [
     ['RESUME', () => close()],
-    ['MAP  (B)', () => open('map')],
+    ['MAP  (M)', () => open('map')],
     ['WEAPONS / INVENTORY  (Tab)', () => open('wheel')],
     ['SETTINGS', () => open('settings')],
     ['SAVE / LOAD', () => open('save')],
@@ -203,7 +203,7 @@ export function createMenus(deps) {
       if (!e.repeat && screen === 'none') { wheelHeld = true; open('wheel'); } return; }
     if (screen === 'none') {
       if (code === 'Escape' || code === 'KeyP') { e.preventDefault(); e.stopImmediatePropagation(); open('pause'); }
-      else if (code === 'KeyB') { e.preventDefault(); open('map'); }
+      else if (code === 'KeyM') { e.preventDefault(); open('map'); }
       else if (code === 'KeyI') { e.preventDefault(); open('wheel'); }
       else if (/^Digit[1-8]$/.test(code)) {
         const entry = wheelEntries(game.weaponLoadout)[Number(code[5]) - 1];
@@ -214,7 +214,7 @@ export function createMenus(deps) {
     // a screen is open: swallow game keys
     e.preventDefault(); e.stopImmediatePropagation();
     const rows = screen === 'pause' ? PAUSE_ROWS.length : screen === 'settings' ? SETTING_ROWS.length : 0;
-    if (code === 'Escape' || code === 'KeyP' || (code === 'KeyB' && screen === 'map')) {
+    if (code === 'Escape' || code === 'KeyP' || (code === 'KeyM' && screen === 'map')) {
       if (screen === 'pause' || screen === 'map' || screen === 'wheel') close();
       else open('pause');
     } else if (code === 'ArrowDown' || code === 'KeyS') cursor = rows ? (cursor + 1) % rows : cursor;

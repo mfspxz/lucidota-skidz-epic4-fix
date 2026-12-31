@@ -287,7 +287,7 @@ function update(dt, game) {
   // stands down. Death is processed exactly once.
   if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
   game.cash = state.cash;
-  game.hour = (7 + Math.floor(state.time / 45)) % 24;
+  game.hour = (7 + state.time / 45) % 24; // float: HUD minutes advance, not frozen 7.00
   UI.showPrompt(currentPrompt());
 }
 

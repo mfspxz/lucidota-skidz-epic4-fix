@@ -50,7 +50,8 @@ globalThis.cancelAnimationFrame = () => {};
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.location = { href: 'http://localhost/', reload() {} };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'boot-test', maxTouchPoints: 0 }, configurable: true });
-globalThis.fetch = async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+import { readFile } from 'node:fs/promises';
+globalThis.fetch = async (url) => { try { const path = new URL(url).pathname; const file = new URL('..' + path.replace(/^.*?(\/client\/)/, '/client/'), import.meta.url); const text = await readFile(file, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text }; } catch { return { ok: false, status: 404, json: async () => ({}), text: async () => '' }; } };
 globalThis.AudioContext = undefined;
 globalThis.Image = class { constructor() { this.width = 0; this.height = 0; } };
 
@@ -69,3 +70,4 @@ try {
   console.log('BOOT FAIL:', e.stack.split('\n').slice(0, 4).join(' | '));
   process.exitCode = 1;
 }
+process.exit(process.exitCode || 0); // timers otherwise hang CI

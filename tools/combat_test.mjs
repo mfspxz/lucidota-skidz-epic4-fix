@@ -55,8 +55,8 @@ check('player-hit hurt+vignette hook', calls.some((c) => c[0] === 'hurt'));
 
 // tutorial: prompts sequence and complete
 const tut = createTutorial();
-check('tutorial first prompt attack', /swing/.test(tut.next()));
-tut.record('swings'); tut.record('weapon', 'pipe'); tut.record('winded'); tut.record('fled'); tut.record('looted');
+check('tutorial first prompt movement', /WASD/.test(tut.next()));
+tut.record('moved'); tut.record('interacted'); tut.record('mapped'); tut.record('sprayed'); tut.record('swings'); tut.record('weapon', 'pipe'); tut.record('winded'); tut.record('fled'); tut.record('looted');
 check('tutorial completes', tut.complete() && tut.next() === null);
 
 // respawn contract + balance sanity
