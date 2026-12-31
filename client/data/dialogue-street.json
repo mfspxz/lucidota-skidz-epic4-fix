@@ -1435,6 +1435,222 @@
    "zone": "benches_south",
    "event": "newyear",
    "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-183",
+   "line": "House rule one: look with your eyes, tip with your wallet, keep your hands in your own postal code.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-184",
+   "line": "I'm not expensive, darling. You're just budgeting like it's 1997.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-185",
+   "line": "The pole has seen things. The pole has a therapist. The pole is thriving.",
+   "role": "balmoral_bouncer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-186",
+   "line": "Consent is sexy, cash is sexier, and both are mandatory.",
+   "role": "balmoral_bartender",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-187",
+   "line": "He said he'd die for me. I said great, start by tipping like it.",
+   "role": "balmoral_dj",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-188",
+   "line": "Eat pussy or die trying is the motto, but around here we start with 'buy her a drink and ask nicely.'",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-189",
+   "line": "My stage name has a pension plan. Does yours?",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-190",
+   "line": "Glitter is just stripper shrapnel. You'll find it in your car in June.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-191",
+   "line": "No, you can't 'save' me. I have a mortgage and a group chat.",
+   "role": "balmoral_bouncer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-192",
+   "line": "The DJ takes requests. The DJ also takes bribes. The DJ is incorruptible on Nickelback.",
+   "role": "balmoral_bartender",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-193",
+   "line": "Big Dee doesn't bounce people. She relocates their attitude to the sidewalk.",
+   "role": "balmoral_dj",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-194",
+   "line": "Marla cut me off at two drinks and saved my marriage. Bartenders are clergy.",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-195",
+   "line": "I do my own taxes and my own choreography. One of those scares men more.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-196",
+   "line": "Tip like the rent's due, because somebody's is.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-197",
+   "line": "Walk-home train leaves at two. Trixie has the flashlight and the gossip.",
+   "role": "balmoral_bouncer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-198",
+   "line": "Coats McGee has held this jacket since 2019. It's basically a timeshare now.",
+   "role": "balmoral_bartender",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-199",
+   "line": "Regular Ron's stool has a plaque. Ron wrote the plaque. Ron is the plaque committee.",
+   "role": "balmoral_dj",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-200",
+   "line": "We're not 'exotic dancers,' we're union-adjacent athletes with better shoes.",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-201",
+   "line": "He brought flowers to the club. Flowers! Sir, this is a workplace, bring a twenty.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-202",
+   "line": "The Balmoral: come for the show, stay because Big Dee respects your manners.",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-203",
+   "line": "My heels are six inches and my boundaries are higher.",
+   "role": "balmoral_bouncer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-204",
+   "line": "Everybody wants a lap dance, nobody wants to fund the laundry. Glitter math.",
+   "role": "balmoral_bartender",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-205",
+   "line": "Ask, don't grab. It's not a farmers market and I'm not a melon.",
+   "role": "balmoral_dj",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-206",
+   "line": "The motto's on the poster, the poster's on the wall, the wall's seen worse than you.",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31"
   }
  ],
  "factionBands": [

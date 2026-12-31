@@ -1,0 +1,312 @@
+{
+ "schema": "skidz-balmoral-nightlife/1",
+ "generated": "2026-12-31",
+ "venue": {
+  "name": "Balmoral Hotel bar",
+  "address": "159 E Hastings",
+  "zone": "hastings-100block",
+  "art": "client/assets/buildings/balmoral.png",
+  "note": "Fictional cast in a real building shell. Adult fictional characters only, all 25+, consensual, satirical, non-graphic. No real people."
+ },
+ "theme": {
+  "slogan": "EAT PUSSY OR DIE \u2014 ask nicely, tip properly, walk her home safe",
+  "themeNight": "Fridays",
+  "song": {
+   "title": "Eat Pussy or Die (Ask Nicely)",
+   "hook": "Eat pussy or die tryin', but first you ask politely / tip the girl, respect the girl, walk her home nightly / Big Dee at the door and Marla pourin' lightly / Balmoral girls run the block and they run it rightly."
+  }
+ },
+ "signage": [
+  {
+   "id": "sign-house-rules",
+   "text": "HOUSE RULES: EYES YES. HANDS NO. TIPS LOUD."
+  },
+  {
+   "id": "sign-motto",
+   "text": "EAT PUSSY OR DIE \u2014 ASK NICELY"
+  },
+  {
+   "id": "poster-theme-night",
+   "text": "FRIDAY: MADAME MIDNIGHT'S STANDARDS & PRACTICES REVUE"
+  },
+  {
+   "id": "poster-walk-home",
+   "text": "2AM WALK-HOME TRAIN \u2014 NOBODY LEAVES ALONE WHO DOESN'T WANT TO"
+  },
+  {
+   "id": "sign-coat-check",
+   "text": "COATS $2. SECRETS FREE. CHARGERS BY NEGOTIATION."
+  }
+ ],
+ "cast": [
+  {
+   "id": "velvet-val",
+   "name": "Velvet Val",
+   "role": "headliner dancer",
+   "age": 34,
+   "personType": "balmoral-dancer",
+   "bio": "Runs the room like a union meeting with better lighting. Self-described slut, professional, unimpressed by cheap tippers.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "cherry-bomb",
+   "name": "Cherry Bomb",
+   "role": "dancer",
+   "age": 29,
+   "personType": "balmoral-dancer",
+   "bio": "Glitter is PPE. Tips go to rent, records, and her cat's dental plan.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "madame-midnight",
+   "name": "Madame Midnight",
+   "role": "dancer / choreographer",
+   "age": 41,
+   "personType": "balmoral-dancer",
+   "bio": "Twenty years on stage. Teaches the new girls the two rules: get paid, get home safe.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "sugar-rush",
+   "name": "Sugar Rush",
+   "role": "dancer",
+   "age": 26,
+   "personType": "balmoral-dancer",
+   "bio": "Former gymnast. Believes every song is 20% too slow.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "ruby-rocket",
+   "name": "Ruby Rocket",
+   "role": "dancer",
+   "age": 31,
+   "personType": "balmoral-dancer",
+   "bio": "Collects house rules violations like trading cards.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "holly-wood",
+   "name": "Holly Wood",
+   "role": "dancer",
+   "age": 27,
+   "personType": "balmoral-dancer",
+   "bio": "Stage name spelled wrong on purpose. Branding, baby.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "big-dee",
+   "name": "Big Dee",
+   "role": "bouncer / door host",
+   "age": 38,
+   "personType": "balmoral-bouncer",
+   "bio": "Six foot four of consent enforcement. Hands where she can see them, opinions where she can't.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "marla-pour",
+   "name": "Marla Pour",
+   "role": "bartender",
+   "age": 45,
+   "personType": "balmoral-bartender",
+   "bio": "Pours honest, cuts off early, remembers your order and your alibi separately.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "dj-pantydrop",
+   "name": "DJ Pantydrop",
+   "role": "DJ",
+   "age": 33,
+   "personType": "balmoral-dj",
+   "bio": "Name is a joke, playlist is a thesis. Requests cost extra, Nickelback costs double.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "coats-mcgee",
+   "name": "Coats McGee",
+   "role": "coat check / house mom",
+   "age": 52,
+   "personType": "balmoral-coatcheck",
+   "bio": "Has your jacket, your secrets, and a phone charger. Two of three are returnable.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "regular-ron",
+   "name": "Regular Ron",
+   "role": "regular",
+   "age": 58,
+   "personType": "balmoral-regular",
+   "bio": "Same stool since the invention of stools. Tips like it's a religion, behaves like it's church.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "trixie-taxi",
+   "name": "Trixie Taxi",
+   "role": "regular / walk-home captain",
+   "age": 36,
+   "personType": "balmoral-regular",
+   "bio": "Organizes the 2am walk-home train. Nobody leaves alone who doesn't want to.",
+   "adult": true,
+   "fictional": true
+  }
+ ],
+ "jokes": [
+  "House rule one: look with your eyes, tip with your wallet, keep your hands in your own postal code.",
+  "I'm not expensive, darling. You're just budgeting like it's 1997.",
+  "The pole has seen things. The pole has a therapist. The pole is thriving.",
+  "Consent is sexy, cash is sexier, and both are mandatory.",
+  "He said he'd die for me. I said great, start by tipping like it.",
+  "Eat pussy or die trying is the motto, but around here we start with 'buy her a drink and ask nicely.'",
+  "My stage name has a pension plan. Does yours?",
+  "Glitter is just stripper shrapnel. You'll find it in your car in June.",
+  "No, you can't 'save' me. I have a mortgage and a group chat.",
+  "The DJ takes requests. The DJ also takes bribes. The DJ is incorruptible on Nickelback.",
+  "Big Dee doesn't bounce people. She relocates their attitude to the sidewalk.",
+  "Marla cut me off at two drinks and saved my marriage. Bartenders are clergy.",
+  "I do my own taxes and my own choreography. One of those scares men more.",
+  "Tip like the rent's due, because somebody's is.",
+  "Walk-home train leaves at two. Trixie has the flashlight and the gossip.",
+  "Coats McGee has held this jacket since 2019. It's basically a timeshare now.",
+  "Regular Ron's stool has a plaque. Ron wrote the plaque. Ron is the plaque committee.",
+  "We're not 'exotic dancers,' we're union-adjacent athletes with better shoes.",
+  "He brought flowers to the club. Flowers! Sir, this is a workplace, bring a twenty.",
+  "The Balmoral: come for the show, stay because Big Dee respects your manners.",
+  "My heels are six inches and my boundaries are higher.",
+  "Everybody wants a lap dance, nobody wants to fund the laundry. Glitter math.",
+  "Ask, don't grab. It's not a farmers market and I'm not a melon.",
+  "The motto's on the poster, the poster's on the wall, the wall's seen worse than you."
+ ],
+ "quests": [
+  {
+   "id": "balmoral-tip-economy",
+   "title": "Tip Like Rent's Due",
+   "giver": "velvet-val",
+   "summary": "Tip three dancers generously across one night. Cheap tipping tanks your Balmoral respect; generous tipping unlocks house gossip and the good booth.",
+   "objectives": [
+    "Tip Velvet Val",
+    "Tip Cherry Bomb",
+    "Tip Madame Midnight"
+   ],
+   "reward": {
+    "respect": 10,
+    "unlock": "house-gossip"
+   },
+   "fail": "Tip under the house minimum twice: Big Dee walks you to the door, kindly, forever."
+  },
+  {
+   "id": "balmoral-respect",
+   "title": "Hands In Your Own Postal Code",
+   "giver": "big-dee",
+   "summary": "A drunk tourist is getting handsy and loud. De-escalate without throwing a punch: buy him water, get Marla to cut him off, walk him to a cab.",
+   "objectives": [
+    "Talk the tourist down",
+    "Get Marla's cutoff",
+    "Cab him home"
+   ],
+   "reward": {
+    "respect": 15,
+    "unlock": "door-list"
+   },
+   "fail": "Start a fight: banned for a week, Ron shakes his head at you specifically."
+  },
+  {
+   "id": "balmoral-walk-home",
+   "title": "The 2AM Walk-Home Train",
+   "giver": "trixie-taxi",
+   "summary": "Escort the closing-time walk-home train through three zones. Keep the group together, flashlight on, creeps discouraged.",
+   "objectives": [
+    "Gather the train at close",
+    "Cross Hastings together",
+    "Drop everyone at their corners"
+   ],
+   "reward": {
+    "respect": 12,
+    "unlock": "walk-home-captain-badge"
+   },
+   "fail": "Lose someone: Trixie does it herself and you hear about it for a month."
+  },
+  {
+   "id": "balmoral-poster-run",
+   "title": "Poster Run: EAT PUSSY OR DIE (Ask Nicely)",
+   "giver": "dj-pantydrop",
+   "summary": "Paste the new theme-night posters on six walls before doors. Spray-paint zones count double if your tag's already up.",
+   "objectives": [
+    "Poster 6 walls",
+    "Beat the doors-open clock"
+   ],
+   "reward": {
+    "cash": 40,
+    "respect": 5
+   },
+   "fail": "Posters up crooked: Madame Midnight makes you redo them. Standards."
+  }
+ ],
+ "clothingSets": {
+  "stage-glitter": {
+   "models": [
+    "skin/nightlife",
+    "nightlife/nightlife_regular"
+   ],
+   "layers": [
+    "jacket_black",
+    "shorts_khaki",
+    "boots_brown",
+    "shades"
+   ],
+   "note": "Hue-rotate via proc-people palette; glitter = particle hook, not a layer."
+  },
+  "door-host": {
+   "models": [
+    "pedestrians/night_worker"
+   ],
+   "layers": [
+    "jacket_black",
+    "pants_black",
+    "boots_brown",
+    "shades"
+   ]
+  },
+  "bartender": {
+   "models": [
+    "skin/nightlife"
+   ],
+   "layers": [
+    "tee_logo",
+    "pants_black",
+    "shoes_black",
+    "specs"
+   ]
+  },
+  "regular": {
+   "models": [
+    "nightlife/nightlife_regular"
+   ],
+   "layers": [
+    "hoodie_rust",
+    "jeans",
+    "runners_white"
+   ]
+  }
+ },
+ "economy": {
+  "cover": 10,
+  "tipMinimum": 5,
+  "tipGenerous": 20,
+  "coatCheck": 2,
+  "respectRange": [
+   -50,
+   100
+  ],
+  "note": "Anchored to existing economy: soup $3, coffee $4, spray $8, start cash $40. One generous tip = half your starting cash. Choose wisely."
+ }
+}
