@@ -18,6 +18,8 @@ import { Dials } from './systems/dials.js';
 import { createDialogueEngine } from './systems/dialogue.js';
 import { gameBus } from './systems/bus.js';
 import { RealArt } from './real-art.js';
+import { createHerd, buildSpawnSpots } from './herd.js';
+import { ProcPeople } from './proc-people.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -183,6 +185,18 @@ let encounterRunner = null;
 let dialogue = null;
 let dialogueBody = null;
 let population = [];
+// HERD (2026-12-31): 674 vectored spawn spots, capacity 6969,
+// LOD near/mid/statistical. Entropy seed: real-random streets.
+let herd = null; let herdBodies = [];
+function updateHerd(dt) {
+  if (!herd) {
+    const spots = buildSpawnSpots(Map.streets, Map.crossStreets, ALL_ZONES);
+    herd = createHerd({ spots, entropy: true });
+  }
+  const hourFloat = clock.hourFloat !== undefined ? clock.hourFloat : clock.hour + clock.minute / 60;
+  herd.update(Math.min(dt, 0.1), { hourFloat, player: Player });
+  herdBodies = herd.bodiesNear(Player);
+}
 let barCrowdBodies = [];
 let stallCrowdBodies = [];
 let grandmotherBodies = [];
@@ -424,6 +438,7 @@ function populationBodies() {
     ...serviceDoorBodies.map((body) => stableBody(body, 'service-door')),
     ...congaBodies.map((body) => stableBody(body, 'conga-line')),
     ...streetLifeNow.bodies.map((body) => stableBody(body, 'streetlife')),
+    ...herdBodies.map((body) => stableBody(body, 'herd')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -738,7 +753,7 @@ function drawPopulation(ctx) {
     // the census (populationBodies) — counted, targetable,
     // summonable — but never in this list, so they stood
     // invisible (probe, receipts/PLAYTEST-NPC-DENSITY.md).
-    ...stallCrowdBodies, ...grandmotherBodies, ...courtBodies, ...tribeBodies,
+    ...stallCrowdBodies, ...grandmotherBodies, ...courtBodies, ...tribeBodies, ...herdBodies,
   ].sort((a, b) => a.y - b.y);
   for (const body of bodies) drawPopulationBody(ctx, body);
 }
@@ -773,6 +788,14 @@ function drawPopulationBody(ctx, body) {
     return;
   }
   RealArt.load();
+  // Proc-gen people (2026-12-31): every census body gets a
+  // seeded unique clothing composite from the real layer sets;
+  // falls through to godot role sprites until layers load.
+  ProcPeople.dressBody(body);
+  if (ProcPeople.drawProcPerson(ctx, body)) {
+    if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - 44, color);
+    return;
+  }
   if (RealArt.drawBody(ctx, body)) {
     if (body.signBack) { ctx.fillStyle = '#b08954'; ctx.fillRect(body.x - 17, body.y - 46, 34, 15); ctx.strokeStyle = '#6e5327'; ctx.strokeRect(body.x - 17, body.y - 46, 34, 15); ctx.fillStyle = '#2b1d08'; ctx.font = 'bold 6px monospace'; ctx.textAlign = 'center'; ctx.fillText('KEN SIM!', body.x, body.y - 39); ctx.fillText('PRZ HERP!', body.x, body.y - 33); }
     if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - (body.signBack ? 52 : 44), color);
@@ -1324,6 +1347,7 @@ function update(dt, state) {
   // weather.js throttles itself by its refreshMs dial (10-min floor).
   syncWeather();
   updatePopulation();
+  updateHerd(dt);
   updateTraffic(dt, state);
   updateServices(dt, state);
   updatePeople(dt, state);
@@ -2030,4 +2054,5 @@ export const Entities = {
   // vendor state a body deals (Lane B Unit 5.4's shape).
   startDialogue: (body, treeId) => dialogueInteract(body, treeId),
   vendorStateFor,
+  herdStats: () => (herd ? herd.stats(clock.hour) : null),
 };
