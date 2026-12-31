@@ -79,6 +79,12 @@ function buildRelief() {
           alpha = tint;
         }
       }
+      // 5 m contour lines: cells straddling a multiple of 5 m
+      // darken, so the bench/bluff read as surveyed ground.
+      const band = Math.abs(((h % 5) + 5) % 5);
+      if (Math.min(band, 5 - band) < 0.35 && alpha < 120) {
+        red = 20; green = 26; blue = 40; alpha = 120;
+      }
       img.data[i] = red;
       img.data[i + 1] = green;
       img.data[i + 2] = blue;

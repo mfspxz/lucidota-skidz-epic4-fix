@@ -19,6 +19,7 @@
 // sidewalk edge of Pender; the road band (y 3263..3327 in the
 // shipped geometry) passes through the sprite's open span.
 import { Sprites } from './assets.js';
+import { heightAt } from './elevation.js';
 
 export const MILLENNIUM_GATE = {
   id: 'millennium-gate',
@@ -32,6 +33,10 @@ export const MILLENNIUM_GATE = {
   basePx: 136, // the feet + lions strip, in drawn px
 };
 
+// Real ground elevation under the gate (DEM grid; 0 pre-load).
+export function gateGroundElevationM(gate = MILLENNIUM_GATE) {
+  return heightAt(gate.cx, gate.groundY);
+}
 export function gateRect(gate = MILLENNIUM_GATE) {
   return {
     x: gate.cx - gate.width / 2,

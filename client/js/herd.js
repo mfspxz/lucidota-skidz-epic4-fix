@@ -13,6 +13,8 @@
 // (crypto.getRandomValues) for real-random neighbourhoods.
 // Bodies carry type + artSeed so RealArt sprites/clothes apply.
 
+import { slopeSpeedFactor } from './elevation.js';
+
 export const HERD_DIALS = {
   spotCount: 674,
   capacity: 6969,
@@ -212,8 +214,11 @@ export function createHerd({ spots, seed = 20261231, entropy = false, dials = HE
     // destination, respawn keeps population ebbing/flowing).
     for (let i = agents.length - 1; i >= 0; i -= 1) {
       const a = agents[i];
-      a.x += a.vx * dt; a.y += a.vy * dt;
-      a.travelled += a.speed * dt;
+      // Real slope: uphill herd slows, downhill quickens
+      // (same physics as player/bike; factor 1 pre-grid).
+      const sf = slopeSpeedFactor(a.x, a.y, a.vx, a.vy);
+      a.x += a.vx * sf * dt; a.y += a.vy * sf * dt;
+      a.travelled += a.speed * sf * dt;
       if (a.travelled >= a.life) {
         agents.splice(i, 1); despawnedTotal += 1;
         if (agents.length < simTarget) {

@@ -35,9 +35,17 @@ t('wheel entries fists first + slots', () => {
 });
 t('map projection corners + zone pick', () => {
   const rect = { x: 0, y: 0, w: 640, h: 392 };
-  assert.deepEqual(projectToMap(49.289, -123.118, rect), { x: 0, y: 0 });
+  // True-metre letterbox (2026-12-31): uniform px/m both axes,
+  // NW corner inset by the letterbox margin, SE symmetric.
+  const nw = projectToMap(49.289, -123.118, rect);
   const se = projectToMap(49.269, -123.072, rect);
-  assert.ok(Math.abs(se.x - 640) < 0.01 && Math.abs(se.y - 392) < 0.01);
+  assert.ok(nw.x > 0 && nw.y === 0, `letterboxed NW ${JSON.stringify(nw)}`);
+  assert.ok(Math.abs((640 - se.x) - nw.x) < 0.01 && Math.abs(se.y - 392) < 0.01);
+  // 1000 m east == 1000 m south in panel px (no stretch).
+  const a = projectToMap(49.28, -123.10, rect);
+  const e = projectToMap(49.28, -123.10 + 1000 / (111320 * Math.cos(49.289 * Math.PI / 180)), rect);
+  const s2 = projectToMap(49.28 - 1000 / 111320, -123.10, rect);
+  assert.ok(Math.abs((e.x - a.x) - (s2.y - a.y)) < 0.01, 'east metre == south metre');
   const z = ZONES.zones[0];
   assert.equal(zoneAtPoint(ZONES.zones, z.center.lat, z.center.lon).id, z.id);
   assert.equal(zoneAtPoint(ZONES.zones, 49.0, -123.0), null);

@@ -51,12 +51,35 @@ export function wheelEntries(loadout) {
   (loadout?.slots || []).forEach((s, i) => entries.push({ weaponId: s.weaponId, slot: i, durability: s.durability }));
   return entries.map((e) => ({ ...e, weapon: WEAPONS[e.weaponId] })).filter((e) => e.weapon);
 }
-// Map projection: lat/lon -> panel px (equirect, cos-corrected).
+// Map projection: lat/lon -> panel px, TRUE METRES, uniform
+// scale letterboxed into rect (TOPOGRAPHY 2026-12-31: the old
+// form stretched x 8.3% — degrees are not metres, and rect
+// aspect != ground aspect; cos(lat) now actually applied).
 export const MAP_BOUNDS = { west: -123.118, east: -123.072, north: 49.289, south: 49.269 };
+const M_PER_DEG = 111320;
+export function mapScale(rect, bounds = MAP_BOUNDS) {
+  const wM = (bounds.east - bounds.west) * M_PER_DEG * Math.cos(bounds.north * Math.PI / 180);
+  const hM = (bounds.north - bounds.south) * M_PER_DEG;
+  return Math.min(rect.w / wM, rect.h / hM); // panel px per metre, both axes
+}
 export function projectToMap(lat, lon, rect, bounds = MAP_BOUNDS) {
+  const s = mapScale(rect, bounds);
+  const wM = (bounds.east - bounds.west) * M_PER_DEG * Math.cos(bounds.north * Math.PI / 180);
+  const hM = (bounds.north - bounds.south) * M_PER_DEG;
+  const ox = rect.x + (rect.w - wM * s) / 2;
+  const oy = rect.y + (rect.h - hM * s) / 2;
   return {
-    x: rect.x + ((lon - bounds.west) / (bounds.east - bounds.west)) * rect.w,
-    y: rect.y + ((bounds.north - lat) / (bounds.north - bounds.south)) * rect.h,
+    x: ox + (lon - bounds.west) * M_PER_DEG * Math.cos(bounds.north * Math.PI / 180) * s,
+    y: oy + (bounds.north - lat) * M_PER_DEG * s,
+  };
+}
+// World px -> lat/lon, inverse of map.js projection (origin
+// -123.170/49.320 at 32 px/m — NOT the pre-life-size frame the
+// old map code used, which displaced streets/player ~4.2 km).
+export function worldToLatLon(wx, wy, ppm = 32) {
+  return {
+    lon: -123.170 + wx / (ppm * M_PER_DEG * Math.cos(49.320 * Math.PI / 180)),
+    lat: 49.320 - wy / (ppm * M_PER_DEG),
   };
 }
 export function zoneAtPoint(zones, lat, lon) {
@@ -313,8 +336,7 @@ export function createMenus(deps) {
     ctx.fillStyle = '#101522'; ctx.fillRect(36, 74, 640, 392);
     // streets from real world geometry, scaled by lon/lat bounds
     const worldToMap = (wx, wy) => {
-      const lon = -123.112 + (wx / (Map.pixelsPerMeter * 73000));
-      const lat = 49.2845 - (wy / (Map.pixelsPerMeter * 111320));
+      const { lat, lon } = worldToLatLon(wx, wy, Map.pixelsPerMeter);
       return projectToMap(lat, lon, rect);
     };
     ctx.strokeStyle = '#3f3a4d'; ctx.lineWidth = Math.max(2, 5 * mapZoom);
@@ -330,7 +352,7 @@ export function createMenus(deps) {
     const hour = Math.floor(game.hour) % 24;
     for (const z of ZONES.zones) {
       const p = projectToMap(z.center.lat, z.center.lon, rect);
-      const r = Math.max(5, z.radiusM * (rect.w / 3350));
+      const r = Math.max(5, z.radiusM * mapScale(rect));
       const intensity = z.hourlyIntensity?.[hour] ?? 0.5;
       ctx.globalAlpha = 0.25 + intensity * 0.55;
       ctx.fillStyle = ZONE_COLORS[z.type] || C.paper;
@@ -339,8 +361,7 @@ export function createMenus(deps) {
       if (mapZone?.id === z.id) { ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.stroke(); }
     }
     // player marker (world -> lat/lon inverse of map.js projection)
-    const plon = -123.112 + (Player.x / (Map.pixelsPerMeter * 73000));
-    const plat = 49.2845 - (Player.y / (Map.pixelsPerMeter * 111320));
+    const { lat: plat, lon: plon } = worldToLatLon(Player.x, Player.y, Map.pixelsPerMeter);
     const pp = projectToMap(plat, plon, rect);
     const pulse = 6 + Math.sin(performance.now() / 220) * 2;
     ctx.fillStyle = C.pink; ctx.beginPath(); ctx.arc(pp.x, pp.y, pulse, 0, Math.PI * 2); ctx.fill();
