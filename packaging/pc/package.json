@@ -1,0 +1,1 @@
+{"name":"skidz-on-the-block","version":"20.0.0","main":"electron-main.js","scripts":{"start":"electron .","dist":"electron-builder"},"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"},"build":{"appId":"cc.cutecity.skidz","productName":"SKIDZ","files":["electron-main.js","client/**"],"win":{"target":"portable"},"linux":{"target":"AppImage"}}}
