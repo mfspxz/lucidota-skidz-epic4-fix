@@ -75,6 +75,7 @@ import { gateDepthCap } from './landmarks.js';
 import { createMenus } from './menus.js';
 import { createComplaints } from './complaints.js';
 import { createDuoCops } from './duo-cops.js';
+import { createCitywide } from './sparkle-pony-citywide.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -117,6 +118,21 @@ game.duoCops = createDuoCops({
   x: Player.x, y: Player.y,
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   onEvent: (e) => { if (e.text) UI.showPrompt(e.text); },
+});
+// SPARKLE PONY CITYWIDE: poster campaign, ticker, TRICYCLE app
+// (Y), Whinny Across The City quest, stick cutscene cards.
+game.citywide = createCitywide({
+  x: Player.x, y: Player.y,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
+});
+window.addEventListener('keydown', (ev) => {
+  if (ev.code !== 'KeyY') return;
+  if (game.citywide.dismissCard()) return;
+  if (game.citywide.open) game.citywide.closeApp();
+  else game.citywide.openApp((e) => {
+    if (e?.advance?.type === 'quest-done') game.hudToast(`🏆 +${e.advance.reward.cred} CRED · ${e.advance.reward.item}`);
+  });
 });
 const combatWorld = createCombatWorld({
   onHit: null,
@@ -1929,6 +1945,15 @@ function update(dt) {
       });
     }
   }
+  const posterSpot = game.citywide.nearSpot(Player.x, Player.y);
+  if (posterSpot && !game.complaints.near(Player.x, Player.y) && !duoNear) {
+    const pr = game.citywide.progress();
+    UI.showPrompt(`E — ${posterSpot.label.toUpperCase()} · ${pr.label} ${pr.have}/${pr.goal} · Y — TRICYCLE`);
+    if (Input.isPressed('interact')) {
+      const e = game.citywide.interact(posterSpot);
+      if (e?.type === 'quest-done') game.hudToast(`🏆 +${e.reward.cred} CRED · ${e.reward.item}`);
+    }
+  }
   combatWorld.update(dt, [{ actor: Player, loadout: game.weaponLoadout }], game.npcBodies || []);
   for (; seamEventCursor < combatWorld.events.length; seamEventCursor += 1) {
     const e = combatWorld.events[seamEventCursor];
@@ -2030,6 +2055,7 @@ function draw() {
   combatWorld.draw(ctx, camera, [{ actor: Player, loadout: game.weaponLoadout }]);
   game.complaints.draw(ctx, camera);
   game.duoCops.draw(ctx, camera, performance.now() / 1000);
+  game.citywide.draw(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
@@ -2051,6 +2077,8 @@ function draw() {
   if (game.state === 'play') {
     drawHud(ctx, { ...game, suspicion: V1.getDebugState().state?.suspicion },
       hudState, canvas.width, canvas.height, performance.now() / 1000);
+    game.citywide.drawTicker(ctx, canvas.width, canvas.height, performance.now() / 1000);
+    game.citywide.drawCard(ctx, canvas.width, canvas.height);
   }
   // WO-17: everything under the HUD stacks off the stack the
   // UI just drew — HUD + zone plate, measured this frame. The
