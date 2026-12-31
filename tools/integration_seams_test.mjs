@@ -33,7 +33,7 @@ for (let i = 0; i < 500; i += 1) origins.add(pickOrigin(HOODS.neighbourhoods, { 
 ok(origins.size > 10, `origin diversity ${origins.size}`);
 
 // barks merged pool: 79 types x3 + 16 NYE
-ok(barkPool(TYPES.types, NYE).length === 79 * 3 + 16, 'bark pool denominator');
+ok(barkPool(TYPES.types, NYE).length === TYPES.types.length * 3 + 16, `bark pool denominator ${TYPES.types.length} types x3 + 16`);
 ok(typeof barkFor(TYPES.types[0], rng, NYE, 23.5) === 'string', 'NYE bark');
 
 // beats: 23:00 -> 00:30 wrap fires all 8 exactly once

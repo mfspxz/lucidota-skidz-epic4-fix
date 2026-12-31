@@ -17,6 +17,8 @@ export const INTEGRATION_DIALS = Object.freeze({
   maxAttackers: 4,       // combat-feel group aggro cap
   staminaPerSwing: 12,
   hostileWindowS: 20,    // player counts hostile after attacking
+  heatBurstWindowS: 1.0, // one swing hitting N bodies = ONE heat/stamina event (dogfood: 4 hits = instant heat 5)
+  playerIFrameS: 0.45,   // min seconds between player damage events (dogfood: 3 melee = 27dps melt, 30/30 deaths)
 });
 
 const hourIn = (h, [a, b]) => (a <= b ? h >= a && h < b : h >= a || h < b);
@@ -109,7 +111,7 @@ export function createIntegration({
   const enemies = new Map(); // bodyId -> enemy actor
   const firedBeats = new Set();
   let heat = { level: 0, score: 0 };
-  let hostileUntil = -Infinity; let clockS = 0; let prevMin = null;
+  let hostileUntil = -Infinity; let clockS = 0; let prevMin = null; let lastBurstS = -Infinity; let lastPlayerHitS = -Infinity;
   const stats = { enemySteps: 0, enemyAttacks: 0, lootRolls: 0, beatsFired: 0, herdReactions: 0 };
 
   function decorateHerdBody(body, spot, hour = 12) {
@@ -131,10 +133,12 @@ export function createIntegration({
   // reaction, heat, loot-on-death. Returns summary for HUD.
   function handleDamage(e, bodies = []) {
     if (!e?.target) return null;
+    const burst = clockS - lastBurstS < INTEGRATION_DIALS.heatBurstWindowS;
     if (playerRef && e.attacker === playerRef) {
       hostileUntil = clockS + INTEGRATION_DIALS.hostileWindowS;
-      if (stamina) stamina.spend(INTEGRATION_DIALS.staminaPerSwing);
+      if (stamina && !burst) stamina.spend(INTEGRATION_DIALS.staminaPerSwing);
     }
+    if (!burst) lastBurstS = clockS;
     const actor = enemies.get(e.target.id);
     if (actor) enemies.set(e.target.id, damageEnemy(actor, e.damage || 0));
     const kind = e.dead ? 'death' : 'attack';
@@ -150,7 +154,7 @@ export function createIntegration({
       const body = bodies.find((b) => b.id === a.id);
       if (body && body !== playerRef) body.fleeing = true;
     }
-    heat = heatStep(heat, { witnesses: react.witnesses, kind });
+    if (!burst || kind === 'death') heat = heatStep(heat, { witnesses: react.witnesses, kind });
     let drops = null;
     if (e.dead && e.target !== playerRef) {
       drops = rollLoot({ role: e.target.lootTable || e.target.type || 'generic', rng });
@@ -182,8 +186,11 @@ export function createIntegration({
       body.x = next.x; body.y = next.y; body.aiState = next.state;
       if (action?.type === 'attack' && attackers < INTEGRATION_DIALS.maxAttackers) {
         attackers += 1; stats.enemyAttacks += 1;
-        if (rng() < action.hitChance && onPlayerDamage)
+        if (rng() < action.hitChance && onPlayerDamage &&
+            clockS - lastPlayerHitS >= INTEGRATION_DIALS.playerIFrameS) {
+          lastPlayerHitS = clockS;
           onPlayerDamage(action.damage, body);
+        }
       }
     }
     heat = heatStep(heat, null, dt * 1000);

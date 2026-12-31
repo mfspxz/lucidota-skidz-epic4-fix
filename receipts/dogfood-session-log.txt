@@ -1,0 +1,42 @@
+data person-types.json: top-level 8
+data neighbourhoods.json: top-level 10
+data city-flows.json: top-level 9
+data telemetry-zones.json: top-level 9
+data loot-tables.json: top-level 9
+data npc-ontology.json: top-level 12
+data balmoral-nightlife.json: top-level 10
+data newyear-event.json: top-level 7
+herd spots=674
+herd 4:00 intensity=0.15 simulated=1411 ms/frame=0.390
+herd 7:00 intensity=0.38 simulated=1761 ms/frame=0.427
+herd 12:00 intensity=0.78 simulated=1760 ms/frame=0.204
+herd 17:00 intensity=0.95 simulated=1760 ms/frame=0.838
+herd 19:00 intensity=1.00 simulated=1760 ms/frame=1.019
+herd 23:00 intensity=0.62 simulated=1760 ms/frame=1.768
+herd 23.9:00 intensity=0.37 simulated=1760 ms/frame=0.710
+herd 0.2:00 intensity=0.33 simulated=1760 ms/frame=0.345
+proc-people result={"spawns":6969,"people":11449,"uniqueKeys":11449,"duplicateKeys":0,"uniqueness":1,"byZone":{"rail-town":613,"alleyways":601,"hastings-core":539,"victory-square"
+proc-people space={"clothing":18144,"identity":30203228160,"total":548007371735040} pop=number 486ms
+combat grind 30 rounds: kills=360 playerDeaths=0 lootItems=682 cash=$5796.00
+spray completed=4 buffed=24/24 cansLeft=6 zones={"gastown":{"done":7,"total":7,"pct":100},"chinatown":{"done":7,"total":7,"pct":100},"dtes-core":{"done":7,"total":7,"pct":100},"strathcona":{"done":7,"total":7,"pct":100}}
+complaints 50 filed outcomes={"upheld":29,"ignored":16,"escalated":5} rep=137 queue=50
+radio pairate: {"song":36,"commercial":11,"laundry":8,"tay":5} first="Hastings Raincoat"
+radio talk: {"talk":60} first="Caller, you are on DTES Talk. The line is open and so is the alley."
+radio transit: {"scanner":60} first="Unit 14, R5 Hastings eastbound, two minutes late and proud of it."
+radio balmoral: {"song":40,"dj":20} first="Hastings Raincoat"
+radio nye: {"song":40,"dj":20} first="Hastings Raincoat"
+voices cast=26 sample={"id":"hustler","name":"hustler","pitch":0.95,"rate":0.91,"hint":[],"blip":520}
+audio sfx=32 scenes=9 scene(nye)=nye scene(chase)=chase
+duo hobo-cop: talk={"type":"quest-start","npc":"hobo-cop","text":"Evening. Officer Hobo. Yes, the horse part is also an officer. We share t
+duo sparkle-pony-cop: talk={"type":"quest-start","npc":"sparkle-pony-cop","text":"Hi hi. Officer Sparkle Pony. I give the best de-escalations on th
+rider signage="CUTESHITTY EAT PUSSY OR DIE BRO" methods=pony,trike,trail,RIDER,state,mounted,quest,questProgress,nearTrike,nearPony,bark,toggleMount,whinny,wheelie,callPony,markers,step,draw
+citywide slogans=8 ticker=7 profiles=6
+sage cultists=6 plaques=4 fictionalGangs=6
+nye event keys=id,title,source,window,buildings,eventBeats,barks
+beatsDue(1430)=[]
+beatsDue(1435)=[{"id":"01","title":"Brewed Awakening Countdown","trigger":"23:55, Main & Hastings plaza fills with pulse","reward":"Complimentary 'Countdown Cup' loyalty token
+beatsDue(0)=[{"id":"01","title":"Brewed Awakening Countdown","trigger":"23:55, Main & Hastings plaza fills with pulse","reward":"Complimentary 'Countdown Cup' loyalty token
+beatsDue(15)=[{"id":"05","title":"Rhythm Route Busker Finale","trigger":"00:15 last chord fades, crowd applauds gently","reward":"Busker's handwritten lyric keepsake","line"
+beatsDue(30)=[{"id":"08","title":"First Bus of the New Year","trigger":"00:30 inaugural route departs from terminal","reward":"New Year 'Fresh Start' transit pass","line":"N
+
+DOGFOOD DONE defects=0

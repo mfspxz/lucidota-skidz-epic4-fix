@@ -1,0 +1,177 @@
+{
+ "id": "dogfood-nim-content",
+ "source": "NIM nemotron-3.5-lightning-30b-a3b dogfood batch 2026-12-31, AI-generated fiction, curated",
+ "barks": [
+  "Umbrella's leaking, dignity's holding, rain taxes us all.",
+  "Wet cardboard smells richer, coins still jingle.",
+  "Rain makes the garden greyer, I prefer the puddles.",
+  "Sweeping wet leaves, thanking no one, just the street.",
+  "Leaning out window, yelling 'where's the sun?' rain laughs back.",
+  "Wet setlist, soggy notes, audience still tips generously.",
+  "Cheque day. Time to finally fix that leaking faucet.",
+  "Busking louder. Hoping cheque day tips are generous.",
+  "Grandma checks mail. Cheque day means fresh baking supplies.",
+  "Night cleaner nods. Cheque day means brighter streets ahead.",
+  "Binner smiles. Cash flow from bottles + direct deposit.",
+  "Resident sighs. Cheque day: rent is due, dignity intact.",
+  "Bus #2 late. Coffee cold, patience golden.",
+  "#2 delayed, busker loops a kinder riff. Streets listen.",
+  "Night cleaner sweeps the #2 wait. Clean streets, steady heart.",
+  "Grandma watches watch. Bus #2 late. Tea stays warm.",
+  "Binner sorts bottles. #2 MIA. Value in the wait.",
+  "We wait together. #2 delayed. City kindness flows.",
+  "Buskers note: pigeons prefer my chord progression.",
+  "Grandmother shooes, pigeons land politely anyway.",
+  "Night cleaner whispers: not even pigeons cross here.",
+  "Resident mutters: pigeons always win the sidewalk.",
+  "Binner chuckles: pigeons hide the best bottles.",
+  "Theme seed three: pigeons coordinate a flyby.",
+  "Another orbit around the sun, same potholes on my street.",
+  "Playing Auld Lang Syne badly, hoping the tip jar understands.",
+  "Midnight swept, litter gathered, another shift begins.",
+  "Same resolution: water the plants, ignore the traffic lights.",
+  "Found a glittery bottle, toasted the year, now it's recycling.",
+  "Cats yowl at fireworks, we yowl at rent, same old symphony.",
+  "Rent rises. My mixtape stays golden. Respect the flow.",
+  "Busking for bricks, not yachts. Keep the groove.",
+  "Sweeping up while rent climbs. Zen at 6 AM.",
+  "Rent's pricey. My cookies are cheap. Win-win.",
+  "Binner: cans fund dreams. Landlords fund yachts. Odd math.",
+  "Another day. Same rent chase. Stay dignified.",
+  "Soup line #6, I claim the chair, dignity ladled.",
+  "#6 taught me 'wait' is just 'now' with a timer.",
+  "Plink plink for #6, spare change believes in encores.",
+  "#6 crew mops the sidewalk's spilled hope.",
+  "Cart #6 holds cans that once held dinner dreams.",
+  "Line #6 is poetry, we're all just waiting verses.",
+  "Glitter #7 marks where I lost my keys again.",
+  "Buskers bow to the rhythm, glitter #7 on their case.",
+  "Night cleaner sweeps glitter #7, humming an old tune.",
+  "Grandma waves, says glitter #7 brings good luck tonight.",
+  "Binner collects bottles, spots glitter #7 as jackpot.",
+  "Resident mutters another day with glitter #7."
+ ],
+ "quests": [
+  {
+   "title": "The Flooded Inbox",
+   "giver": "A waterlogged pigeon with a tablet",
+   "objective": "Deliver a sealed, waterproof envelope to the 7th-floor laundromat before the street transforms into a shallow river.",
+   "reward": "A certificate of hydrophobia",
+   "twist": "The envelope contains a strongly worded resignation letter from the city's drainage committee."
+  },
+  {
+   "title": "Umbrella Escort Mission",
+   "giver": "A guilt-tripping GPS voice",
+   "objective": "Escort a delicate potted fern across the avenue to the plant-lady's porch without letting raindrop weight bend its fronds.",
+   "reward": "A badge that reads 'Fern Guardian'",
+   "twist": "The fern is actually a disguised tourist attraction for the city's subterranean moss scene."
+  },
+  {
+   "title": "Traffic Cone Diplomacy",
+   "giver": "A traffic cone with a therapy degree",
+   "objective": "De-escalate a heated argument between two scooter riders who both claimed the last dry patch of sidewalk.",
+   "reward": "A 'Peacekeeper' horn that plays lullabies instead of beeps",
+   "twist": "The lullabies are actually subliminal suggestions to buy extended warranty on rain gear."
+  }
+ ],
+ "complaints": [
+  {
+   "complaint": "My payday cheque never arrived, and the bank insists it was 'delivered to the wrong dimension'.",
+   "stamp": "RECEIVED",
+   "reply": "Your complaint has been filed in a folder labelled 'Maybe Later'.",
+   "resolution": "The cheque was intercepted by a rogue squirrel and is now serving as a nut storage unit in Canada."
+  },
+  {
+   "complaint": "The cheque I deposited was for exactly one cent less than my rent. I demand an explanation.",
+   "stamp": "UPHELD",
+   "reply": "Mathematics is subjective when the ink is smudged by bureaucratic tears.",
+   "resolution": "Your rent has been redefined as 'optional' and paid in compliments to the treasury."
+  },
+  {
+   "complaint": "I was told cheque day #1 falls on the first of the month, but my funds are on a permanent coffee break.",
+   "stamp": "ESCALATED",
+   "reply": "This has been escalated to the Department of Temporal Misplacements. Please queue for the year 2034.",
+   "resolution": "You now receive your pay in polished river stones, which the bank insists have 'strong liquidity'."
+  },
+  {
+   "complaint": "I submitted a cheque cancellation form three months ago, yet the same cheque keeps reappearing like a bad penny.",
+   "stamp": "RECEIVED",
+   "reply": "Your form is currently undergoing a mandatory nap in the basement archives.",
+   "resolution": "The cheque has been officially retired and now works as a bookmark in a dictionary, defining 'persistence'."
+  },
+  {
+   "complaint": "My New Year's Eve party was ruined because the fireworks were scheduled for 2 AM and kept the whole neighborhood awake",
+   "stamp": "ESCALATED",
+   "reply": "We have forwarded your timing complaint to the Department of Quiet Explosions",
+   "resolution": "The fireworks have been replaced with a silent laser light show that only activates when the cat jumps on the remote"
+  },
+  {
+   "complaint": "I paid 80 pounds for a New Year New You gym membership that opened on January 2nd, and the only machine available was a treadmill that runs on compliments",
+   "stamp": "UPHELD",
+   "reply": "Your complaint has been validated; the compliment-powered treadmill is currently offline",
+   "resolution": "You've been upgraded to a lifetime membership in a petting zoo, where the only cardio is chasing escaped rabbits"
+  },
+  {
+   "complaint": "My resolution to drink more water was accidentally fulfilled by an entire bottle of Champagne that exploded in my handbag on January first",
+   "stamp": "ESCALATED",
+   "reply": "We have forwarded this to our Department of Liquid Anomalies",
+   "resolution": "You've been sent a complimentary, non-explosive bottle of sparkling water that glows in the dark and tastes like regret-free champagne"
+  },
+  {
+   "complaint": "The countdown on my smartwatch said Happy New Year at 11:59 PM, but the actual ball drop happened at midnight, making me look silly celebrating too early",
+   "stamp": "RECEIVED",
+   "reply": "Time zones are a known scheduling hazard",
+   "resolution": "Your watch has been reprogrammed to celebrate the New Year at 2:00 PM every day, just in case"
+  },
+  {
+   "complaint": "Landlord charged me an information tax for breathing air in the apartment",
+   "stamp": "RECEIVED",
+   "reply": "Your tenancy is duly noted in our superior filing system",
+   "resolution": "I am now the official barometer for the building's humidity levels, complete with a tiny hat"
+  },
+  {
+   "complaint": "Rent was increased because the moon is in the seventh house and the agency needs more tea money",
+   "stamp": "UPHELD",
+   "reply": "After consulting the entrails of the previous tenant we find your complaint inconvenient",
+   "resolution": "Your rent is now paid in sourdough starters and existential dread prorated by astrological sign"
+  },
+  {
+   "complaint": "The pet-friendly policy did not mention my goldfish requires a visa",
+   "stamp": "ESCALATED",
+   "reply": "This has been forwarded to the Department of Aquatic Affairs where they also lost my stapler",
+   "resolution": "Your goldfish has been promoted to co-tenant and must now fill out Form 27-B in triplicate using only a quill pen"
+  },
+  {
+   "complaint": "I was evicted for failing to pay rent but I never received the notice because it was sent via carrier pigeon I did not know I owned",
+   "stamp": "RECEIVED",
+   "reply": "Notice delivered Pigeon confirmed Your lease has been historically archived",
+   "resolution": "You are now the proud owner of a pigeon-operated postal service complete with mandatory retroactive rent paid in glitter"
+  },
+  {
+   "complaint": "My new black shirt is now a biohazard zone after one wear; glitter spontaneously erupted across the fabric.",
+   "stamp": "UPHELD",
+   "reply": "Glitter adhesion is not covered under standard textile warranties.",
+   "resolution": "The shirt has been reclassified as high-fashion evening wear and valued at glitter-market prices."
+  },
+  {
+   "complaint": "I ordered a salad and received a dusting of glitter instead of croutons. My sinuses are now permanently shimmering.",
+   "stamp": "RECEIVED",
+   "reply": "All our greens are curated for visual appeal and caloric suspense.",
+   "resolution": "You've been enrolled in our 'Sparkle Salad' loyalty program, delivering a monthly tube of cosmetic glitter."
+  },
+  {
+   "complaint": "Your return label arrived covered in glitter. Opening it caused an avalanche of fine particles that has not settled in my living room.",
+   "stamp": "ESCALATED",
+   "reply": "Escalation ensures your complaint is passed to a supervisor who also cannot find the vacuum.",
+   "resolution": "A complimentary industrial-grade glitter vacuum, which currently only picks up glitter and ignores dust."
+  },
+  {
+   "complaint": "I was told glitter #7 was a limited edition scent. It smells like regret and synthetic mica.",
+   "stamp": "RECEIVED",
+   "reply": "Glitter #7 is an abstract concept, not a perfume. Please direct your disappointment to philosophy.",
+   "resolution": "You now own the copyright to the number 7, which you may use only for decorative purposes."
+  }
+ ],
+ "movements": [],
+ "radioAds": []
+}
