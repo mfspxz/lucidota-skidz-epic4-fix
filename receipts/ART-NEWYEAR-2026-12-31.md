@@ -1,0 +1,7 @@
+# ART New Year wiring — 2026-12-31
+Census: 639 images (client/assets 372, incoming/godot-extract 116 dup, godot-assets 94, incoming/v1 33 dup, godot 19, client root 4 screenshots).
+Already wired: buildings 188/191 registry (3 v13-lanczos variants unwired, superseded), parks 12 dynamic, sprites/tiles/benchmarks, hustler_down_0+delivery 4.
+Newly wired via client/js/real-art.js (187 files, 0 missing): godot SVG art copied to client/assets/art/godot (74: characters 54, buildings 8, player 8, roads 3, palette 1), sprite-skins 7, furniture 12 (drawn, deterministic street scatter in map.js), layers 55 (loaded, charactergen tables), landmarks 5, enemies official 3, parks official 12, mcp-proof 4, hustler 8 frames, bike/car_sedan/car_taxi (drawn in traffic), delivery 4.
+Draw paths: population bodies now godot character sprites by role (v1-entities drawPopulationBody, procedural fallback), traffic car/taxi/pedicab real sprites, furniture scatter on streets/cross-streets.
+Unwired with reasons: incoming/* duplicates of godot-assets (116+33, identical sets), godot-assets/benchmark+references (dup of client benchmark / reference only), client root screenshots (local/public-play, v1-dialogue/spawn — docs), 3 lanczos building variants (superseded), conspiracy contact sheet PNG (in godot-assets, not copied — verify sheet).
+Proof: node --check all touched; local serve 200s for index/real-art/svg/png; boot_test BOOT OK 180 frames (merch 404 pre-existing node-env). No headless browser on VM — screenshot UNKNOWN.

@@ -4,6 +4,7 @@ import { DTES_DATA } from './dtes-places.js';
 import { DTES_BUILDINGS, DTES_ALLEYS } from './dtes-geometry.js';
 import { PARKS, BLOOD_ALLEY } from './parks.js';
 import { Sprites } from './assets.js';
+import { RealArt } from './real-art.js';
 import {
   BUS_DEFAULT_HOUR,
   BUS_ROUTES,
@@ -1410,6 +1411,11 @@ function draw(ctx, view = camera) {
   for (const road of streets) drawRoad(ctx, road, activeView);
   for (const road of crossStreets) drawRoad(ctx, road, activeView);
   drawParkArt(ctx, activeView);
+  RealArt.load();
+  RealArt.drawFurniture(ctx, activeView, [
+    ...streets.map(s => ({ x1: s.x, y1: s.centerY, x2: s.x + s.width, y2: s.centerY })),
+    ...crossStreets.map(s => ({ x1: s.centerX, y1: s.y, x2: s.centerX, y2: s.y + s.height })),
+  ]);
   for (const building of buildings) if (isVisible(buildingSilhouette(building), activeView)) drawBuilding(ctx, building);
   drawStorefrontCards(ctx, activeView);
   drawMachine001(ctx, activeView);

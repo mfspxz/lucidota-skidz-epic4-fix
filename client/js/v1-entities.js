@@ -17,6 +17,7 @@ import { Factions } from './systems/factions.js';
 import { Dials } from './systems/dials.js';
 import { createDialogueEngine } from './systems/dialogue.js';
 import { gameBus } from './systems/bus.js';
+import { RealArt } from './real-art.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -769,6 +770,12 @@ function drawPopulationBody(ctx, body) {
     ctx.fillRect(body.x - 9, body.y - 8, 18, 16);
     ctx.fillStyle = '#d9a066';
     ctx.fillRect(body.x - 7, body.y - 20, 14, 12);
+    return;
+  }
+  RealArt.load();
+  if (RealArt.drawBody(ctx, body)) {
+    if (body.signBack) { ctx.fillStyle = '#b08954'; ctx.fillRect(body.x - 17, body.y - 46, 34, 15); ctx.strokeStyle = '#6e5327'; ctx.strokeRect(body.x - 17, body.y - 46, 34, 15); ctx.fillStyle = '#2b1d08'; ctx.font = 'bold 6px monospace'; ctx.textAlign = 'center'; ctx.fillText('KEN SIM!', body.x, body.y - 39); ctx.fillText('PRZ HERP!', body.x, body.y - 33); }
+    if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - (body.signBack ? 52 : 44), color);
     return;
   }
   // RENDERER-SPEC §4.2: the standard body — authored 64x96,
@@ -1892,6 +1899,8 @@ function drawTraffic(ctx, vehicle) {
   const type = vehicle.type;
   const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
   const { lengthPx: width, widthPx: height } = vehicleSize(type);
+  RealArt.load();
+  if (RealArt.drawVehicle(ctx, vehicle, width, height)) { if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - 17, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8'); return; }
   const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9' };
   ctx.fillStyle = colors[type] || '#596773';
   if (type === 'cybertruck') {
