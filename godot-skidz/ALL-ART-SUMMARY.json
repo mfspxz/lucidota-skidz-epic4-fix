@@ -1,0 +1,23 @@
+{
+ "imported_unique": 392,
+ "duplicates": 1349,
+ "failed": 0,
+ "svg_excluded": 286,
+ "total_source_items": 2027,
+ "categories": {
+  "benchmark": 8,
+  "buildings": 191,
+  "enemies": 3,
+  "furniture": 12,
+  "landmarks": 5,
+  "clothing-layers": 43,
+  "machine-001": 2,
+  "misc": 50,
+  "parks": 24,
+  "sprites": 40,
+  "tiles": 8,
+  "characters": 2,
+  "icons": 4
+ },
+ "dest_bytes": 9740155
+}

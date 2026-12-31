@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cr8su7aw3663m"
+
+[deps]
+
+files=["res://tools/ALL-ART-MANIFEST.rel.translation", "res://tools/ALL-ART-MANIFEST.sha256.translation", "res://tools/ALL-ART-MANIFEST.status.translation", "res://tools/ALL-ART-MANIFEST.dest.translation", "res://tools/ALL-ART-MANIFEST.orig.translation", "res://tools/ALL-ART-MANIFEST.game.translation"]
+
+source_file="res://tools/ALL-ART-MANIFEST.csv"
+dest_files=["res://tools/ALL-ART-MANIFEST.rel.translation", "res://tools/ALL-ART-MANIFEST.sha256.translation", "res://tools/ALL-ART-MANIFEST.status.translation", "res://tools/ALL-ART-MANIFEST.dest.translation", "res://tools/ALL-ART-MANIFEST.orig.translation", "res://tools/ALL-ART-MANIFEST.game.translation"]
+
+[params]
+
+compress=true
+delimiter=0
