@@ -1,13 +1,10 @@
+import { createSynthAudio, SFX_RECIPES, sceneFor } from './synth-audio.js';
 const ROOT = 'assets/audio/';
-// Music channel: REMOVED 2026-11-24 on Zack's order ("FUCK your
-// soundtrack") — the four generated loops (title/explore/night/
-// chase) and every wire that played them are out of the shipped
-// game; the files are archived, not deleted (see
-// receipts/SOUNDTRACK-REMOVAL.md). A replacement soundtrack is
-// sourced separately through a music MCP and gets its own lane.
-// What remains here is SFX and voice, which were never the
-// soundtrack. Until new music lands, the game ships silent on
-// the music channel by design, not by bug.
+// Music channel: old generated loops REMOVED 2026-11-24 on Zack's
+// order (archived, receipts/SOUNDTRACK-REMOVAL.md). NEW procedural
+// synth music + SFX ordered 2026-12-31 — synth-audio.js, zero
+// samples, zone/time scenes. That order supersedes the removal
+// for this new channel only.
 const SFX = {
   cash: 'soundtrack/cash.wav',
   success: 'soundtrack/success.wav',
@@ -28,19 +25,21 @@ let failed = false;
 const PREFS_KEY = 'skidz.audio.v1';
 const BASE_LEVELS = { sfx: 0.52, warning: 0.38, voice: 0.82 };
 let volume = 1;
+let musicOn = true;
 try {
   const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(PREFS_KEY) : null;
   const prefs = raw ? JSON.parse(raw) : null;
   if (prefs && typeof prefs === 'object') {
     muted = prefs.muted === true;
     if (Number.isFinite(prefs.volume)) volume = Math.max(0, Math.min(1, prefs.volume));
+    musicOn = prefs.musicOn !== false;
   }
 } catch { /* storage refused: session-only prefs, the game still sounds */ }
 
 function persistPrefs() {
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({ muted, volume }));
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ muted, volume, musicOn }));
     }
   } catch { /* same refusal rule: never let a prefs write break sound */ }
 }
@@ -53,13 +52,18 @@ function setVolume(value) {
   return volume;
 }
 
+const synth = createSynthAudio({ getVolume: () => volume, isMuted: () => muted });
 function unlock() {
   if (unlocked) return;
   unlocked = true;
+  synth.ensure();
+  if (musicOn && !muted) synth.startMusic();
 }
 
 function play(id) {
-  if (!SFX[id] || !unlocked) return false;
+  if (!unlocked) return false;
+  if (SFX_RECIPES[id]) return synth.play(id); // procedural first
+  if (!SFX[id]) return false;
   const sound = new Audio(ROOT + SFX[id]);
   sound.volume = (id === 'warning' ? BASE_LEVELS.warning : BASE_LEVELS.sfx) * volume;
   sound.muted = muted;
@@ -87,6 +91,7 @@ function toggleMute() {
   muted = !muted;
   persistPrefs();
   if (voice) voice.muted = muted;
+  if (muted) synth.stopMusic(); else if (musicOn) synth.startMusic();
   return muted;
 }
 
@@ -97,13 +102,23 @@ function status() {
     volume,
     failed,
     voicePlaying: Boolean(voice && !voice.paused),
+    musicOn, ...synth.status(),
   };
 }
 
 window.addEventListener('keydown', unlock, { passive: true });
 window.addEventListener('pointerdown', unlock, { passive: true });
 
+function setMusicOn(on) {
+  musicOn = !!on; persistPrefs();
+  if (musicOn && unlocked && !muted) synth.startMusic(); else synth.stopMusic();
+  return musicOn;
+}
 export const AudioSFX = {
   unlock, play, playVoice, toggleMute, status,
   setVolume, getVolume: () => volume, isMuted: () => muted,
+  setMusicOn, isMusicOn: () => musicOn,
+  setScene: (zone, hour, heat, nye) => synth.setScene(sceneFor({ zone, hour, heat, nye })),
+  startMusic: () => synth.startMusic(), stopMusic: () => synth.stopMusic(),
+  synth,
 };

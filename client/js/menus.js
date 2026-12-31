@@ -25,6 +25,7 @@ export function normalizeSettings(raw = {}) {
     shake: clamp01(raw.shake ?? 1),
     difficulty: DIFFICULTIES[raw.difficulty] ? raw.difficulty : 'block',
     tutorial: raw.tutorial !== false,
+    music: raw.music !== false,
   };
 }
 // Mutate combat BALANCE from a pristine base so re-applying never
@@ -105,6 +106,7 @@ export function createMenus(deps) {
   const balanceBase = JSON.parse(JSON.stringify(game.combat.balance));
   let settings = normalizeSettings(loadSlot(storage, SETTINGS_KEY)?.data || {});
   settings.volume = AudioSFX.getVolume();
+  settings.music = AudioSFX.isMusicOn ? AudioSFX.isMusicOn() : settings.music;
   let screen = 'none'; // none|pause|map|wheel|settings|save
   let cursor = 0; let toast = ''; let toastUntil = 0;
   let buttons = []; let wheelHover = 0; let wheelHeld = false;
@@ -115,6 +117,7 @@ export function createMenus(deps) {
   function persistSettings() {
     saveSlot(storage, SETTINGS_KEY, settings);
     AudioSFX.setVolume(settings.volume);
+    AudioSFX.setMusicOn?.(settings.music);
     Juice.setShakeScale?.(settings.shake);
     game.settings = settings; game.difficulty = settings.difficulty;
     applyDifficulty(game.combat.balance, balanceBase, settings.difficulty);
@@ -182,6 +185,7 @@ export function createMenus(deps) {
     { label: () => `DIFFICULTY  ${DIFFICULTIES[settings.difficulty].label}`, adjust: (d) => {
       const ids = Object.keys(DIFFICULTIES);
       settings.difficulty = ids[(ids.indexOf(settings.difficulty) + d + ids.length) % ids.length]; } },
+    { label: () => `MUSIC  ${settings.music ? 'ON' : 'OFF'}`, adjust: () => { settings.music = !settings.music; } },
     { label: () => `TUTORIAL PROMPTS  ${settings.tutorial ? 'ON' : 'OFF'}`, adjust: () => { settings.tutorial = !settings.tutorial; } },
     { label: () => 'BACK', adjust: null, activate: () => open('pause') },
   ];

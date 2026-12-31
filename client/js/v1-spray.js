@@ -72,7 +72,7 @@ function update(dt = 1 / 60) {
     if (!can.taken && Math.hypot(can.x - Player.x, can.y - Player.y) < 30) {
       can.taken = true; Core.addCan(state, 1);
       context?.notify(`Spray can picked up (${state.cans} cans). Hold G to paint, T design, C colour, B buff.`);
-      AudioSFX.play?.('click');
+      AudioSFX.play?.('tag_complete');
     }
   }
   painting = Input.isDown('spray');
@@ -84,7 +84,7 @@ function update(dt = 1 / 60) {
       const events = Core.paintTick(state, { x: p.x, y: p.y, dt, surface, zone });
       for (let i = 0; i < 3; i++) particles.push({ x: p.x + (Math.random() - .5) * 26,
         y: p.y + (Math.random() - .5) * 26, life: .45, color: state.buffMode ? Core.BUFF_COLOR : Core.PALETTE[state.colorIndex] });
-      if (Math.random() < dt * 6) AudioSFX.play?.('click'); // hiss hook (no spray wav yet)
+      if (Math.random() < dt * 6) AudioSFX.play?.('spray'); // procedural hiss
       for (const e of events) {
         if (e.type === 'tag-complete') {
           syncStrokes(); // main.js watcher turns this into heat + witness act
