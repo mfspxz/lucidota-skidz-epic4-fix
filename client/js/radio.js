@@ -6,7 +6,7 @@
 // Stations: OFF · pAIrate (Julie's rules) · DTES TALK ·
 // TRANSIT SCANNER · BALMORAL FM · NYE COUNTDOWN.
 // Keys: N next station · Shift+N prev · -/= volume ·
-// Shift+V DJ voice on/off. M mute (AudioSFX) also silences radio.
+// Shift+V DJ voice on/off. U mute (AudioSFX) also silences radio. N = station only.
 //
 // pAIrate rotation (Julie's rules, exact): "Laundry Day Riot"
 // after every 4 songs, Tay comments after every 7th song, a

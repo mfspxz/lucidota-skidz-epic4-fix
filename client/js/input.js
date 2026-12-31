@@ -29,9 +29,9 @@ const ACTION_KEYS = {
   KeyJ: 'journal',
   j: 'journal',
   J: 'journal',
-  KeyN: 'mute',
-  n: 'mute',
-  N: 'mute',
+  KeyU: 'mute', // U = mute toggle; N belongs to radio station-next
+  u: 'mute',
+  U: 'mute',
   ShiftLeft: 'sprint',
   ShiftRight: 'sprint',
   Escape: 'pause',

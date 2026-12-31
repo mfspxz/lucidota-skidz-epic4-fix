@@ -32,7 +32,7 @@ const origins = new Set();
 for (let i = 0; i < 500; i += 1) origins.add(pickOrigin(HOODS.neighbourhoods, { hour: 17, rng })?.id);
 ok(origins.size > 10, `origin diversity ${origins.size}`);
 
-// barks merged pool: 79 types x3 + 16 NYE
+// barks merged pool: dynamic denominator (types grow; never hardcode count)
 ok(barkPool(TYPES.types, NYE).length === TYPES.types.length * 3 + 16, `bark pool denominator ${TYPES.types.length} types x3 + 16`);
 ok(typeof barkFor(TYPES.types[0], rng, NYE, 23.5) === 'string', 'NYE bark');
 

@@ -8,7 +8,7 @@ const menus = read('../client/js/menus.js'), input = read('../client/js/input.js
 ok(!menus.includes("code === 'KeyB'"), 'menus: KeyB no longer opens map');
 ok(menus.includes("code === 'KeyM'") && menus.includes('MAP  (M)'), 'menus: M opens map + prompt updated');
 ok(input.includes("KeyB: 'spray-buff'"), 'input: B stays spray-buff');
-ok(!input.includes("KeyM: 'mute'") && input.includes("KeyN: 'mute'"), 'input: mute moved M->N, no conflict');
+ok(!input.includes("KeyM: 'mute'") && !input.includes("KeyN: 'mute'") && input.includes("KeyU: 'mute'"), 'input: mute on U, N is radio-only');
 ok(v1.includes('(7 + state.time / 45) % 24'), 'clock: float hour advances minutes');
 ok(main.includes('game.rider?.step') && main.includes('game.rider?.draw'), 'guards: rider optional-chained');
 ok(player.includes('bumpCount') && main.includes('Blocked — slide'), 'bump feedback wired');

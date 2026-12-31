@@ -9,7 +9,7 @@
 // Privacy: only latest point stored, KV TTL 900s, coarse enforced
 // server-side unless publisher explicitly sends mode:"precise"
 // (Zack's switch), audit log = events only, no coordinates, capped.
-const GRID_M = 250, TTL = 900, M_PER_DEG = 111320;
+const GRID_M = 250, TTL = 900, PRECISE_TTL = 300, COARSE_DELAY = 120, M_PER_DEG = 111320;
 function coarsen(lat, lon) {
   const latStep = GRID_M / M_PER_DEG;
   const lonStep = GRID_M / (M_PER_DEG * Math.cos(lat * Math.PI / 180));
@@ -28,28 +28,52 @@ async function audit(env, ev) {
 }
 function authed(req, env) {
   const h = req.headers.get('authorization') || '';
-  return env.SPARKLE_PUBLISH_TOKEN && h === `Bearer ${env.SPARKLE_PUBLISH_TOKEN}`;
+  const want = `Bearer ${env.SPARKLE_PUBLISH_TOKEN || ''}`;
+  if (!env.SPARKLE_PUBLISH_TOKEN || h.length !== want.length) return false;
+  let diff = 0; for (let i = 0; i < h.length; i++) diff |= h.charCodeAt(i) ^ want.charCodeAt(i);
+  return diff === 0;
 }
 export async function handleSparkle(req, env) {
   const url = new URL(req.url);
   if (url.pathname === '/api/sparkle-location' && req.method === 'GET') {
+    const now = Math.floor(Date.now() / 1000);
+    const pendRaw = await env.SPARKLE_KV.get('pending');
+    if (pendRaw) {
+      const pend = JSON.parse(pendRaw);
+      if (now >= pend.releaseAt) {
+        await env.SPARKLE_KV.put('point', JSON.stringify(pend.point), { expirationTtl: TTL });
+        await env.SPARKLE_KV.delete('pending');
+      }
+    }
     const raw = await env.SPARKLE_KV.get('point');
-    return json({ point: raw ? JSON.parse(raw) : null });
+    const point = raw ? JSON.parse(raw) : null;
+    if (point?.mode === 'precise' && point.expiresAt != null && now > point.expiresAt) {
+      await env.SPARKLE_KV.delete('point'); return json({ point: null, expired: 'precise' });
+    }
+    return json({ point });
   }
   if (url.pathname === '/api/sparkle-location' && req.method === 'POST') {
     if (!authed(req, env)) return json({ error: 'unauthorized' }, 401);
     const b = await req.json().catch(() => null);
     if (!b || !isFinite(b.lat) || !isFinite(b.lon) || Math.abs(b.lat) > 90 || Math.abs(b.lon) > 180)
       return json({ error: 'bad point' }, 400);
-    const mode = b.mode === 'precise' ? 'precise' : 'coarse'; // coarse is default, always
-    const base = mode === 'precise' ? { lat: b.lat, lon: b.lon, coarse: false } : coarsen(b.lat, b.lon);
-    const point = { ...base, ts: Math.floor(Date.now() / 1000), mode };
-    await env.SPARKLE_KV.put('point', JSON.stringify(point), { expirationTtl: TTL });
-    return json({ ok: true, mode, coarse: point.coarse });
+    const mode = b.mode === 'precise' ? 'precise' : 'coarse';
+    const now = Math.floor(Date.now() / 1000);
+    if (mode === 'precise') {
+      const point = { lat: b.lat, lon: b.lon, coarse: false, ts: now, mode, expiresAt: now + PRECISE_TTL };
+      await env.SPARKLE_KV.put('point', JSON.stringify(point), { expirationTtl: PRECISE_TTL });
+      await env.SPARKLE_KV.delete('pending');
+      return json({ ok: true, mode, coarse: false, expiresAt: point.expiresAt });
+    }
+    const point = { ...coarsen(b.lat, b.lon), ts: now, mode };
+    await env.SPARKLE_KV.put('pending', JSON.stringify({ point, releaseAt: now + COARSE_DELAY }),
+      { expirationTtl: TTL + COARSE_DELAY });
+    return json({ ok: true, mode, coarse: true, releaseAt: now + COARSE_DELAY });
   }
   if (url.pathname === '/api/sparkle-location/off' && req.method === 'POST') {
     if (!authed(req, env)) return json({ error: 'unauthorized' }, 401);
     await env.SPARKLE_KV.delete('point');
+    await env.SPARKLE_KV.delete('pending');
     await audit(env, 'off');
     return json({ ok: true, off: true });
   }
@@ -59,8 +83,7 @@ export async function handleSparkle(req, env) {
     if (await env.SPARKLE_KV.get(key)) return json({ error: 'rate limited, pony heard you' }, 429);
     await env.SPARKLE_KV.put(key, '1', { expirationTtl: 60 });
     const b = await req.json().catch(() => ({}));
-    const hail = { ts: Math.floor(Date.now() / 1000), note: String(b.note || '').slice(0, 140),
-                   lat: isFinite(b.lat) ? b.lat : null, lon: isFinite(b.lon) ? b.lon : null };
+    const hail = { ts: Math.floor(Date.now() / 1000), note: String(b.note || '').slice(0, 140) }; // coords dropped
     const raw = await env.SPARKLE_KV.get('hails');
     const hails = raw ? JSON.parse(raw) : [];
     hails.push(hail);

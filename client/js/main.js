@@ -82,6 +82,7 @@ import { createVoices, mountSubtitles } from './voices.js';
 import { createSageCult } from './sage-cult.js';
 import { createRadio } from './radio.js';
 import { createMultiplayer } from './multiplayer.js';
+import { createMerchShop } from './merch-shop.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -172,6 +173,20 @@ game.sageCult = createSageCult({
   x: Player.x, y: Player.y,
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
+});
+// MERCH WEAR: buy at stall -> inventory -> O cycles owned, worn drawn on player.
+game.merchShop = createMerchShop({
+  inventory: () => V1Economy.inventory,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+});
+window.addEventListener('keydown', (ev) => {
+  if (ev.code !== 'KeyO' || ev.repeat) return;
+  const owned = game.merchShop.owned();
+  if (!owned.length) { game.hudToast('👕 No merch owned — stall on Main'); return; }
+  const cur = Object.values(game.merchShop.worn());
+  const next = owned.find((i) => !cur.includes(i.id)) || owned[0];
+  const r = game.merchShop.wear(next.id);
+  game.hudToast(r.ok ? `👕 WEARING ${r.label}` : `👕 ${r.code}`);
 });
 // MULTIPLAYER: presence/rooms/chat/complaints sync/hail via
 // skidz-multi Worker DO. Offline = solo, auto-reconnect.
@@ -2157,6 +2172,7 @@ function draw() {
   for (const sleeper of sleeperStore.list(ZONE)) drawSleeper(ctx, sleeper, camera);
   game.rider?.draw(ctx, camera, performance.now() / 1000);
   Player.draw(ctx, camera);
+  game.merchShop?.drawWorn(ctx, Player.x - camera.x, Player.y - camera.y);
   game.multiplayer?.draw(ctx, camera);
   // Depth caps (RENDERER-SPEC §3.3): the far caps of tall
   // buildings — and any registered overhead structure — draw

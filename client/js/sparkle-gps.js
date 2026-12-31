@@ -118,7 +118,7 @@ export function createSparkleGps({ storage = null, fetchFn = null, onEvent = nul
         try {
           await fetchFn(SPARKLE_GPS.hailEndpoint, {
             method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ note: hail.note, lat: playerLatLon?.lat ?? null, lon: playerLatLon?.lon ?? null }),
+            body: JSON.stringify({ note: hail.note }), // coords never sent
           });
         } catch { /* hail still recorded locally; pony hears it in-game */ }
       }

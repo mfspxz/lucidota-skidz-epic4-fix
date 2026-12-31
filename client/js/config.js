@@ -64,7 +64,8 @@ export const SW_CACHE = {
   // namespace and retires every v4 cache on activate.
   // Version 10 (2026-12-31, DEPLOY-V20): real-art wiring + street-grid
   // correction + New Year event; live v19 shipped version 9.
-  version: 10,
+  // Version 11 (2026-12-31 redteam): precache voices/radio/multiplayer/GPS/merch modules.
+  version: 11,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

@@ -203,7 +203,7 @@ export function createMenus(deps) {
     if (code === 'Tab') { e.preventDefault(); e.stopImmediatePropagation();
       if (!e.repeat && screen === 'none') { wheelHeld = true; open('wheel'); } return; }
     if (screen === 'none') {
-      if (code === 'Escape' || code === 'KeyP') { e.preventDefault(); e.stopImmediatePropagation(); open('pause'); }
+      if (code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); open('pause'); } // KeyP = Sparkle GPS menu (main.js), NOT pause
       else if (code === 'KeyM') { e.preventDefault(); open('map'); }
       else if (code === 'KeyI') { e.preventDefault(); open('wheel'); }
       else if (/^Digit[1-8]$/.test(code)) {
@@ -215,7 +215,7 @@ export function createMenus(deps) {
     // a screen is open: swallow game keys
     e.preventDefault(); e.stopImmediatePropagation();
     const rows = screen === 'pause' ? PAUSE_ROWS.length : screen === 'settings' ? SETTING_ROWS.length : 0;
-    if (code === 'Escape' || code === 'KeyP' || (code === 'KeyM' && screen === 'map')) {
+    if (code === 'Escape' || (code === 'KeyM' && screen === 'map')) {
       if (screen === 'pause' || screen === 'map' || screen === 'wheel') close();
       else open('pause');
     } else if (code === 'ArrowDown' || code === 'KeyS') cursor = rows ? (cursor + 1) % rows : cursor;

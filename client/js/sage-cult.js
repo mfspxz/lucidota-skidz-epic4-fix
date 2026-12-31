@@ -40,7 +40,7 @@ export const CULTISTS = [
     bark: 'SAGE BROCKLEBANK! SAY IT WITH YOUR CHEST! vancouversublets.ca! I have it tattooed somewhere legally distinct from my body!' },
   { id: 'denise-den', name: 'Denise Den, 39', gang: FICTIONAL_GANGS[1],
     role: 'Closet-Called-A-Den Truther',
-    bark: 'That is not a closet, darling. That is a DEN. Sage taught us the word and we will die on this 40-square-foot hill.' },
+    bark: 'That is not a closet, darling. That is a DEN. Sage taught us the word and we will die on this tiny, tiny hill.' },
   { id: 'squeeze-sid', name: 'Squeeze Sid, 55', gang: FICTIONAL_GANGS[2],
     role: 'Lateral Pressure Chaplain',
     bark: 'We do not feel the rent pressure. We LEDGER it. Eighteen seventy-five in Gastown? Put it in the hymnal!' },
@@ -57,7 +57,7 @@ export const CULTISTS = [
 
 export const POSTERS = [
   'LOUDLY SUPPORT SAGE BROCKLEBANK AND ALL HE DOES! vancouversublets.ca',
-  'GASTOWN RENT? LOVE IT. WORSHIP IT. $1,875* (*listing claim, Nov 2025, Rita has screenshots)',
+  'CLAIMED: GASTOWN $1,875/mo LISTING (Nov 2025). LOVE IT. WORSHIP IT.',
   'FORMERLY A PESKY SRO. NOW: A LISTING. HISTORY IS A BEFORE-PHOTO.',
   'THE OLD SANTA PROTOCOL DEMANDS: CHECK THE WEBSITE. (Protocol invented by the cult. Santa: no comment.)',
   'DEPOSIT HOSTAGE SOCIETY SAYS: SUBLET RESPONSIBLY, WORSHIP LOUDLY.',
@@ -161,8 +161,13 @@ export function createSageCult({ x = 0, y = 0, storage = null, onEvent = null } 
       for (const p of posters) {
         ctx.fillStyle = '#fff8e1'; ctx.fillRect(p.x - camera.x - 62, p.y - camera.y - 26, 124, 52);
         ctx.fillStyle = '#7a4d00';
-        p.text.split('. ').slice(0, 2).forEach((line, i) =>
-          ctx.fillText(line.slice(0, 30), p.x - camera.x, p.y - camera.y - 6 + i * 13));
+        // Wrap full poster text — never crop the CLAIMED label off.
+        const words = p.text.split(' '); const lines = []; let cur = '';
+        for (const w of words) { if ((cur + ' ' + w).trim().length > 24) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
+        if (cur.trim()) lines.push(cur.trim());
+        ctx.font = 'bold 8px monospace';
+        lines.slice(0, 5).forEach((line, i) =>
+          ctx.fillText(line, p.x - camera.x, p.y - camera.y - 14 + i * 10));
       }
       for (const p of plaques) {
         const read = state.read.includes(p.id);

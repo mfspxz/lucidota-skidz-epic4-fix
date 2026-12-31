@@ -6,7 +6,7 @@ check('6 fictional cultists', CULTISTS.length===6 && c.cultists.length===6);
 check('all gangs fictionalized', FICTIONAL_GANGS.length===6 && CULTISTS.every(x=>FICTIONAL_GANGS.includes(x.gang)));
 check('verified site only', VERIFIED_SITE==='vancouversublets.ca' && POSTERS.join(' ').includes('vancouversublets.ca') && !POSTERS.join(' ').includes('subletsinvancouver'));
 check('loud worship poster', POSTERS[0].includes('LOUDLY SUPPORT SAGE BROCKLEBANK'));
-check('rent love labelled claim', POSTERS.join(' ').includes('$1,875') && POSTERS.join(' ').includes('listing claim'));
+check('rent love labelled claim', POSTERS.join(' ').includes('$1,875') && POSTERS.some(p=>p.startsWith('CLAIMED:')&&p.includes('$1,875')));
 check('old santa labelled invented', POSTERS.join(' ').includes('invented by the cult'));
 check('barks >=12 anonymized patterns', BARKS.length>=12);
 check('4 sourced plaques', PLAQUES.length===4 && PLAQUES.every(p=>p.source.length>5 && /PROVEN|CLAIMED/.test(p.text)));
