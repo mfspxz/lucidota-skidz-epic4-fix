@@ -77,8 +77,10 @@ function pick(list) {
 
 // --- triggers ---------------------------------------------------------------
 
+let shakeScale = 1; // settings screen dial (menus.js), 0..1
+function setShakeScale(v) { shakeScale = Math.max(0, Math.min(1, Number.isFinite(v) ? v : 1)); return shakeScale; }
 function shake(amount) {
-  trauma = Math.min(1, trauma + amount * FX_SCALE);
+  trauma = Math.min(1, trauma + amount * FX_SCALE * shakeScale);
 }
 
 function hitstop(seconds) {
@@ -330,6 +332,7 @@ function status() {
 export const Juice = {
   PALETTE,
   shake,
+  setShakeScale,
   hitstop,
   timeScale,
   flash,
