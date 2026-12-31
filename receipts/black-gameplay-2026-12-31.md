@@ -73,3 +73,10 @@ byte-compare /, /sw.js, /js/config.js, browser play check.
 - External services (governor/weather/translink/multi WS)
   unreachable from VM headless via proxy; multiplayer server
   itself proven live by its lane.
+
+## Update 23:33Z
+Concurrent lane bumped SW_CACHE 12->13 (`404c6cf7` "Deploy
+v20.2") — live still v20.1 / multiplayer.js 404 at last check.
+Whoever deploys: bundle from HEAD >= 8e66ef40 (proc fix) with
+SW 13, run bundle_link_test.mjs against the exact dist dir
+first. dist-v202 here is SW12 and superseded on that axis.
