@@ -62,6 +62,7 @@ import { DIALOGUE_EVENTS } from './systems/dialogue.js';
 import { Entities } from './v1-entities.js';
 import NEWYEAR_EVENT from '../data/newyear-event.json' with { type: 'json' };
 import { Loot } from './loot.js';
+import { createHudState, drawHud, pushFeed, pushToast, noteDamage } from './hud.js';
 import { createZoneStatusFeed, zoneAtAll, zoneById } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
 import {
@@ -70,6 +71,7 @@ import {
 } from './player.js';
 import * as Manuals from './systems/manuals.js';
 import { gateDepthCap } from './landmarks.js';
+import { createMenus } from './menus.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -99,9 +101,22 @@ const game = {
   },
 };
 window.__eastVanGame = game;
+const hudState = createHudState();
+game.hud = hudState;
+game.hudFeed = (t) => pushFeed(hudState, t, performance.now() / 1000);
+game.hudToast = (t) => pushToast(hudState, t, performance.now() / 1000);
 const combatWorld = createCombatWorld({
   onHit: null,
-  onDamage: (e) => { if (game.combat?.onHit) game.combat.onHit(e); },
+  onDamage: (e) => {
+    if (game.combat?.onHit) game.combat.onHit(e);
+    if (e.target === Player && e.attacker) {
+      noteDamage(hudState, Math.atan2(e.attacker.y - Player.y, e.attacker.x - Player.x), performance.now() / 1000);
+    }
+  },
+  onEvent: (e) => {
+    if (e.type === 'pickup') game.hudFeed(`PICKED UP ${e.weaponId.replaceAll('_', ' ').toUpperCase()}`);
+    if (e.type === 'break') game.hudFeed(`${e.weaponId.replaceAll('_', ' ').toUpperCase()} BROKE`);
+  },
 });
 game.weaponLoadout = createLoadout(['pipe', 'throwing_knife', 'bottle']);
 game.combatWorld = combatWorld;
@@ -294,6 +309,14 @@ function savePlayerNow() {
     inventory: { cash: character.cash, items: [] },
   }));
 }
+
+// UX MENUS/MAP: pause/map/wheel/settings/save/death/tutorial HUD.
+const menus = createMenus({
+  game, Player, Map, UI, AudioSFX, Juice, storage, character,
+  snapshotPlayerState, applyPlayerState,
+  onRespawn: (kind) => setState(kind === 'load' ? 'play' : 'menu'),
+});
+game.menus = menus;
 
 // The night the loop is currently living, folded at dawn:
 // stains laid and dig reports since the last settlement.
@@ -1816,6 +1839,7 @@ function update(dt) {
     UI.showPrompt(muted ? 'Sound muted' : 'Sound enabled');
   }
   UI.update(dt, game);
+  menus.update();
   if (game.paused) return;
 
   V1.beforeUpdate(dt, game);
@@ -1855,6 +1879,7 @@ function update(dt) {
   if (Input.isPressed('swap-weapon')) UI.showPrompt(swapWeapon(game.weaponLoadout).name);
   if (Input.isPressed('drop-weapon')) combatWorld.dropWeapon(Player, game.weaponLoadout);
   if (Input.isPressed('attack')) {
+    game.combat.tutorial.record('swings');
     if (!combatWorld.pickup(Player, game.weaponLoadout)) {
       const w = equippedWeapon(game.weaponLoadout);
       if (w.kind === 'melee') combatWorld.swing(Player, game.weaponLoadout, game.npcBodies || []);
@@ -1974,6 +1999,10 @@ function draw() {
   ctx.restore();
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
+  if (game.state === 'play') {
+    drawHud(ctx, { ...game, suspicion: V1.getDebugState().state?.suspicion },
+      hudState, canvas.width, canvas.height, performance.now() / 1000);
+  }
   // WO-17: everything under the HUD stacks off the stack the
   // UI just drew — HUD + zone plate, measured this frame. The
   // fixed y's these lines used to sit at (70/90/130) were
@@ -2079,6 +2108,7 @@ function draw() {
     setState('win');
   }
   V1.drawOverlay(ctx);
+  menus.draw(ctx);
 }
 
 // FRAME-HARDENING (the DEPLOY-V15 receipt's named remainder):
@@ -2135,6 +2165,7 @@ function boot() {
   canvas.width = 960;
   canvas.height = 540;
   ctx = canvas.getContext('2d');
+  menus.attach(canvas);
 
   V1.init(game);
   Rag.init(game);

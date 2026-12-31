@@ -189,45 +189,51 @@ button { font: inherit; }
   background: rgba(255, 46, 154, 0.8);
   box-shadow: 0 0 14px rgba(255, 46, 154, 0.55);
 }
-/* The full action set, labelled in words (phone playtest fix,
-   2026-11-24): every keyboard action has a button here, and the
-   button SAYS what it does — a player learns the controls by
-   looking at them. Three rows: board/sound/pause, the spray
-   set, then the movement row (USE · RUN · ACT). The container
-   itself is pointer-events:none — only the buttons take taps,
-   so the gaps between buttons stop swallowing canvas taps
-   (the dialogue rows render underneath this corner). */
+/* NYE controller: floating stick left, thumb cluster right.
+   Big HIT under the thumb, USE/ACT in reach, SWAP/THROW/RUN/
+   SPRAY around them; utility pills top-right out of the fight.
+   Container pointer-events none — only buttons take taps. */
+#touch-utility {
+  position: absolute; top: max(14px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: none; gap: 6px; pointer-events: none;
+}
+#touch-utility button {
+  min-width: 48px; height: 34px; padding: 0 8px; border-radius: 17px;
+  border: 1.5px solid rgba(70,255,125,.7); background: rgba(18,16,28,.78);
+  color: var(--text); font-size: 10px; font-weight: bold; pointer-events: auto;
+}
 #touch-buttons {
   position: absolute;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: repeat(3, 62px);
-  gap: 10px;
-  justify-items: center;
-  align-items: end;
-  pointer-events: none;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 248px; height: 248px; pointer-events: none;
 }
 #touch-buttons button {
-  width: 58px;
-  height: 58px;
-  border: 2px solid var(--green);
-  border-radius: 50%;
-  background: rgba(18, 16, 28, 0.85);
-  color: var(--text);
-  box-shadow: 3px 3px 0 var(--pink);
-  font-family: ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  pointer-events: auto;
+  position: absolute; border-radius: 50%;
+  border: 2px solid var(--green); background: rgba(18,16,28,.82);
+  color: var(--text); box-shadow: 3px 3px 0 var(--pink);
+  font-family: ui-monospace, monospace; font-weight: bold;
+  letter-spacing: .03em; pointer-events: auto; touch-action: none;
 }
-#touch-buttons .primary { width: 68px; height: 68px; font-size: 14px; color: var(--pink-hot); border-color: var(--pink); box-shadow: 3px 3px 0 var(--green); }
-#action-sprint { border-color: var(--pink); color: var(--pink-hot); }
+#touch-buttons button:active { transform: scale(.92); background: rgba(255,46,154,.55); }
+#action-attack { width: 92px; height: 92px; right: 0; bottom: 0; font-size: 20px;
+  color: var(--pink-hot); border-color: var(--pink); box-shadow: 3px 3px 0 var(--green); }
+#action-interact { width: 68px; height: 68px; right: 104px; bottom: 6px; font-size: 14px; }
+#action-action { width: 68px; height: 68px; right: 96px; bottom: 86px; font-size: 14px; }
+#action-sprint { width: 64px; height: 64px; right: 8px; bottom: 104px; font-size: 13px;
+  border-color: var(--pink); color: var(--pink-hot); }
+#action-swap { width: 58px; height: 58px; right: 176px; bottom: 66px; font-size: 11px; }
+#action-throw { width: 58px; height: 58px; right: 168px; bottom: 134px; font-size: 10px; }
+#action-spray { width: 58px; height: 58px; right: 84px; bottom: 166px; font-size: 10px; }
+#joystick { transition: opacity .15s; opacity: .55; }
+#joystick.live { opacity: 1; }
+#joystick-knob { transition: none; }
 .hidden { display: none !important; }
 
 @media (pointer: coarse), (max-width: 800px) {
   #touch-controls { display: block; }
+  #touch-utility { display: flex; }
   #prompt { bottom: 190px; }
 }
 
