@@ -67,7 +67,7 @@ console.log('style engine');
   // Superseded by CLOSURE-STORY (laneE): the story wave
   // authored dlg-044..dlg-158 (the courts, the waves,
   // the tribes, the Night Depot, the barks) — 158 lines.
-  ok(audit.lineCount === 158, 'the bank carries 158 lines (43 shipped + 115 story-wave lines)');
+  ok(audit.lineCount === 182, 'the bank carries 182 lines (158 + 24 New Year lines dlg-159..182)');
 
   const root0 = style.styled('dlg-039', 'T0');
   ok(root0.text === 'Hey, you need a fix?' && root0.via === 'exact',
