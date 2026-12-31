@@ -11,11 +11,11 @@
      "speaker": "both, overlapping"
     },
     {
-     "line": "— and the story is the bench guy. It was always going to be the bench guy.",
+     "line": "\u2014 and the story is the bench guy. It was always going to be the bench guy.",
      "speaker": "the other one, finishing it"
     }
    ],
-   "note": "U-033: the uni kids share one dialogue group — their lines overlap by construction (dialogue-street.json#uni-group). lineIds point at the uni_kid lines already on the sheet; lines are the pair's shared pool.",
+   "note": "U-033: the uni kids share one dialogue group \u2014 their lines overlap by construction (dialogue-street.json#uni-group). lineIds point at the uni_kid lines already on the sheet; lines are the pair's shared pool.",
    "roles": [
     "student"
    ],
@@ -95,7 +95,7 @@
   },
   {
    "id": "dlg-011",
-   "line": "You look like a cop. No offence to cops — the ones here dress better than you and they'd still get made in that jacket.",
+   "line": "You look like a cop. No offence to cops \u2014 the ones here dress better than you and they'd still get made in that jacket.",
    "role": "dealer",
    "time": "night",
    "zone": "merch_block_south"
@@ -144,14 +144,14 @@
   },
   {
    "id": "dlg-018",
-   "line": "SODA! SODA! …False alarm, it's a raccoon. A glamorous raccoon. We salute her and we move on.",
+   "line": "SODA! SODA! \u2026False alarm, it's a raccoon. A glamorous raccoon. We salute her and we move on.",
    "role": "cop_pig_radio",
    "time": "night",
    "zone": "merch_block_south"
   },
   {
    "id": "dlg-019",
-   "line": "Evening, darling. You're under arrest, and before you ask — yes, the lashes are standard issue, and no, you may not touch the boa.",
+   "line": "Evening, darling. You're under arrest, and before you ask \u2014 yes, the lashes are standard issue, and no, you may not touch the boa.",
    "role": "cop_pig",
    "time": "night",
    "zone": "benches_south"
@@ -214,14 +214,14 @@
   },
   {
    "id": "dlg-028",
-   "line": "A Cybertruck swerved at me so hard the driver waved an apology. I score them like diving now. That one was a 4.2 — deducted for cowardice.",
+   "line": "A Cybertruck swerved at me so hard the driver waved an apology. I score them like diving now. That one was a 4.2 \u2014 deducted for cowardice.",
    "role": "trike_rider",
    "time": "any",
    "zone": "merch_block_south"
   },
   {
    "id": "dlg-029",
-   "line": "Excuse me. EXCUSE me. Do you people know this sidewalk is a — is that officer wearing FISHNETS? I pay taxes in a city with sidewalks AND fishnets?!",
+   "line": "Excuse me. EXCUSE me. Do you people know this sidewalk is a \u2014 is that officer wearing FISHNETS? I pay taxes in a city with sidewalks AND fishnets?!",
    "response": "Bench, in unison: 'And she looks better than you, Point Grey.'",
    "role": "suburban_bigot",
    "time": "day",
@@ -252,7 +252,7 @@
   },
   {
    "id": "dlg-033",
-   "line": "Fire truck jackknifed across Cordova again. Whole street just… watched it like television. Somebody sold popcorn. The block provides.",
+   "line": "Fire truck jackknifed across Cordova again. Whole street just\u2026 watched it like television. Somebody sold popcorn. The block provides.",
    "role": "busker",
    "time": "day",
    "zone": "merch_block_main_east"
@@ -280,7 +280,7 @@
   },
   {
    "id": "dlg-037",
-   "line": "Funky Winker Beans is a living room that sells beer. Mind the regulars' stools — the stools have seniority, pensions, and grudges.",
+   "line": "Funky Winker Beans is a living room that sells beer. Mind the regulars' stools \u2014 the stools have seniority, pensions, and grudges.",
    "role": "sro_resident",
    "time": "night",
    "zone": "benches_south"
@@ -306,7 +306,7 @@
     "T0": "Hey, you need a fix?",
     "T1": "Back again. You need a fix?",
     "T2": "{name}. You holding, or buying?",
-    "T3": "Boss. Holding, if you need — your price, not the corner's.",
+    "T3": "Boss. Holding, if you need \u2014 your price, not the corner's.",
     "T4": "The block's holding for you. Say the word."
    },
    "zones": {
@@ -321,8 +321,8 @@
    "id": "dlg-040",
    "line": "Green label, black market. Prices are on the blanket, and the blanket doesn't haggle with strangers.",
    "registers": {
-    "T2": "For you? Green label, black market — blanket price, not the tourist price.",
-    "T3": "Your pick of the blanket, boss. The good stuff never touches it — I hold that back for names I know."
+    "T2": "For you? Green label, black market \u2014 blanket price, not the tourist price.",
+    "T3": "Your pick of the blanket, boss. The good stuff never touches it \u2014 I hold that back for names I know."
    },
    "role": "dealer",
    "time": "any",
@@ -372,7 +372,7 @@
    "factions": {
     "DEALERS": {
      "solid": "You sit at my table now. That is not a metaphor, that is furniture I paid for.",
-     "known": "Dusty says your name without spitting. That buys you the chair. Not the table — the chair.",
+     "known": "Dusty says your name without spitting. That buys you the chair. Not the table \u2014 the chair.",
      "rookie": "You walk into my court smelling like a question. Ask it fast."
     }
    },
@@ -410,7 +410,7 @@
   },
   {
    "id": "dlg-049",
-   "line": "The tribes think they are three. Rock, down, side — three flags, one blanket, one tax. I am the tax.",
+   "line": "The tribes think they are three. Rock, down, side \u2014 three flags, one blanket, one tax. I am the tax.",
    "role": "the_connection",
    "time": "night",
    "zone": "merch_block_main_east"
@@ -459,7 +459,7 @@
   },
   {
    "id": "dlg-055",
-   "line": "I have buried more of this block than the city has housed. Eat first. Argue with me after — I will still be here, that is the whole job.",
+   "line": "I have buried more of this block than the city has housed. Eat first. Argue with me after \u2014 I will still be here, that is the whole job.",
    "role": "outreach_worker",
    "time": "any",
    "zone": "carnegie_sw"
@@ -536,7 +536,7 @@
   },
   {
    "id": "dlg-064",
-   "line": "Walk. And kid — the corner forgives slower than I do, but it forgives longer. Spend accordingly.",
+   "line": "Walk. And kid \u2014 the corner forgives slower than I do, but it forgives longer. Spend accordingly.",
    "role": "law",
    "time": "night",
    "zone": "benches_south"
@@ -550,7 +550,7 @@
   },
   {
    "id": "dlg-066",
-   "line": "Confiscated: cash, food, and that look on your face. The weapons stay with you. I am not stupid — an armed block polices itself, and my report writes itself either way.",
+   "line": "Confiscated: cash, food, and that look on your face. The weapons stay with you. I am not stupid \u2014 an armed block polices itself, and my report writes itself either way.",
    "role": "law",
    "time": "any",
    "zone": "merch_block_south"
@@ -571,7 +571,7 @@
   },
   {
    "id": "dlg-069",
-   "line": "Come here. No — closer. Grandmother does not shout across a blanket like a common dealer. Grandmother summons.",
+   "line": "Come here. No \u2014 closer. Grandmother does not shout across a blanket like a common dealer. Grandmother summons.",
    "factions": {
     "DEALERS": {
      "solid": "The dealers say your name like a prayer they are not sure works. I say it like a bill coming due. Sit.",
@@ -640,7 +640,7 @@
    "id": "dlg-077",
    "line": "Stay out of the light, stay out of the van. The beam does not chase adults. The beam is looking for a kid selling on a corner, and tonight the corner is full of one.",
    "zones": {
-    "merch-blanket": "On the blanket ground the beam sweeps slow — the vendors pack in rhythm with it, like a tide they have memorized.",
+    "merch-blanket": "On the blanket ground the beam sweeps slow \u2014 the vendors pack in rhythm with it, like a tide they have memorized.",
     "native_block": "The beam does not sweep the Native Block. Even the ministry knows whose ground that is. Even the ministry knocks first."
    },
    "role": "corner_local",
@@ -663,14 +663,14 @@
   },
   {
    "id": "dlg-080",
-   "line": "Run, then. They always budget for the running. What they never budget for is a block that closes ranks — so pray your block loves you more than it fears the paperwork.",
+   "line": "Run, then. They always budget for the running. What they never budget for is a block that closes ranks \u2014 so pray your block loves you more than it fears the paperwork.",
    "role": "cps_worker",
    "time": "night",
    "zone": "merch_block_south"
   },
   {
    "id": "dlg-081",
-   "line": "The beam took him Tuesday. Not arrested — TAKEN. Different building, different paperwork, same kid-shaped hole on the corner. The blanket kept his spot warm for a week out of spite.",
+   "line": "The beam took him Tuesday. Not arrested \u2014 TAKEN. Different building, different paperwork, same kid-shaped hole on the corner. The blanket kept his spot warm for a week out of spite.",
    "role": "bench_regular",
    "time": "night",
    "zone": "benches_south"
@@ -691,7 +691,7 @@
   },
   {
    "id": "dlg-084",
-   "line": "If the city forgets you, knock twice. That is the whole password. The city forgets everybody here eventually — the Depot is what forgetting built.",
+   "line": "If the city forgets you, knock twice. That is the whole password. The city forgets everybody here eventually \u2014 the Depot is what forgetting built.",
    "zones": {
     "native_block": "On the Native Block the phrase is older than the ministry's forms. Knock twice. Somebody's grandmother is always awake to hear it."
    },
@@ -708,7 +708,7 @@
   },
   {
    "id": "dlg-086",
-   "line": "No boss, no cabal, and absolutely no adequately labelled stationery. You climbed the whole ladder, kid — the top rung is a soup kitchen with a stamp collection.",
+   "line": "No boss, no cabal, and absolutely no adequately labelled stationery. You climbed the whole ladder, kid \u2014 the top rung is a soup kitchen with a stamp collection.",
    "role": "night_depot_host",
    "time": "night",
    "zone": "merch_block_main_east"
@@ -722,7 +722,7 @@
   },
   {
    "id": "dlg-088",
-   "line": "Then leave the light on and go back to your corner. No title, no pin — and the door will still know your knock. That is the other kind of power, and it does not come with paperwork.",
+   "line": "Then leave the light on and go back to your corner. No title, no pin \u2014 and the door will still know your knock. That is the other kind of power, and it does not come with paperwork.",
    "role": "night_depot_host",
    "time": "night",
    "zone": "merch_block_main_east"
@@ -848,7 +848,7 @@
   },
   {
    "id": "dlg-106",
-   "line": "Eli eats when the train eats. No train, no stock, no snacks — the man runs on a timetable the city publishes and his stomach obeys like a union shop.",
+   "line": "Eli eats when the train eats. No train, no stock, no snacks \u2014 the man runs on a timetable the city publishes and his stomach obeys like a union shop.",
    "role": "corner_local",
    "time": "day",
    "zone": "benches_south"
@@ -883,7 +883,7 @@
   },
   {
    "id": "dlg-111",
-   "line": "A hot shot is a murder wearing a baggie. On down and rock it happens — old stock, bad cut, a cook with a grudge. On side it does not, because side is chemistry, not roulette. Anyone tells you different is selling you the funeral.",
+   "line": "A hot shot is a murder wearing a baggie. On down and rock it happens \u2014 old stock, bad cut, a cook with a grudge. On side it does not, because side is chemistry, not roulette. Anyone tells you different is selling you the funeral.",
    "role": "tribe_down",
    "time": "night",
    "zone": "benches_south"
@@ -942,7 +942,7 @@
   },
   {
    "id": "dlg-119",
-   "line": "PHONE: A batch on the east blanket is sitting wrong — light bags, heavy promises. Whoever sells it buys a funeral with the profit. You did not hear it from a telephone.",
+   "line": "PHONE: A batch on the east blanket is sitting wrong \u2014 light bags, heavy promises. Whoever sells it buys a funeral with the profit. You did not hear it from a telephone.",
    "role": "fairy_phone",
    "time": "night",
    "zone": "merch_block_main_east"
@@ -977,14 +977,14 @@
   },
   {
    "id": "dlg-124",
-   "line": "He offers a room, a shower, a meal, a phone charger — the whole liturgy of rescue, priced at exactly everything you are. The block has a word for the offer and the word is BAIT.",
+   "line": "He offers a room, a shower, a meal, a phone charger \u2014 the whole liturgy of rescue, priced at exactly everything you are. The block has a word for the offer and the word is BAIT.",
    "role": "bench_regular",
    "time": "night",
    "zone": "benches_south"
   },
   {
    "id": "dlg-125",
-   "line": "If a man's kindness needs a car door closed to work, it is not kindness, it is transport. Run toward people. Run toward Grandmother. Run toward the LAW if you must — Park at least writes things down.",
+   "line": "If a man's kindness needs a car door closed to work, it is not kindness, it is transport. Run toward people. Run toward Grandmother. Run toward the LAW if you must \u2014 Park at least writes things down.",
    "role": "outreach_worker",
    "time": "night",
    "zone": "carnegie_sw"
@@ -1201,7 +1201,7 @@
   },
   {
    "id": "dlg-156",
-   "line": "Hot food, no charge, no sermon — the freefood crew runs the only foreign policy this block has ever ratified.",
+   "line": "Hot food, no charge, no sermon \u2014 the freefood crew runs the only foreign policy this block has ever ratified.",
    "role": "outreach_worker",
    "time": "day",
    "zone": "carnegie_sw"
@@ -1219,6 +1219,222 @@
    "role": "grandmother",
    "time": "night",
    "zone": "benches_south"
+  },
+  {
+   "id": "dlg-159",
+   "line": "Happy New Year, sweetheart. My resolution is soup, socks, and minding everybody's business kindly.",
+   "role": "grandmother",
+   "time": "night",
+   "zone": "benches_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-160",
+   "line": "Midnight's coming. If that bus is late again, I'm counting down with the pigeons.",
+   "role": "grandmother",
+   "time": "night",
+   "zone": "carnegie_sw",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-161",
+   "line": "This bench has seen forty New Years. Tonight it gets a blanket and bragging rights.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-162",
+   "line": "I saved you the warm spot. Well, less cold. Luxury, Hastings style.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-163",
+   "line": "Hot coffee, dry gloves, no lectures. That's my whole midnight agenda, friend.",
+   "role": "outreach_worker",
+   "time": "night",
+   "zone": "nw_corner",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-164",
+   "line": "Check on your neighbour before the fireworks. Kindness travels faster than the SkyTrain.",
+   "role": "outreach_worker",
+   "time": "night",
+   "zone": "carnegie_sw",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-165",
+   "line": "One more song before midnight! Tips accepted, requests tolerated, dancing strongly encouraged.",
+   "role": "busker",
+   "time": "night",
+   "zone": "merch_block_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-166",
+   "line": "My guitar survived another year. Frankly, we're both a little out of tune.",
+   "role": "busker",
+   "time": "night",
+   "zone": "nw_corner",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-167",
+   "line": "Window's cracked, kettle's on, city looks almost gentle from up here tonight.",
+   "role": "sro_resident",
+   "time": "night",
+   "zone": "merch_block_main_east",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-168",
+   "line": "New year, same creaky stairs. I call that reliable architecture, thank you.",
+   "role": "sro_resident",
+   "time": "night",
+   "zone": "carnegie_sw",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-169",
+   "line": "Two blankets left! Warm enough for midnight, stylish enough for your ex to notice.",
+   "role": "blanket_vendor",
+   "time": "night",
+   "zone": "merch_block_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-170",
+   "line": "That one's not for sale, it's keeping the neighbour's cat employed as a heater.",
+   "role": "blanket_vendor",
+   "time": "night",
+   "zone": "merch_block_main_east",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-171",
+   "line": "Main and Hastings at midnight? Best people-watching in Canada, no ticket required.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "nw_corner",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-172",
+   "line": "Some tourist called us sketchy, then asked me for directions and a hug.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "nw_corner",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-173",
+   "line": "Evening, folks. Keep the doorway clear, keep each other warm, happy New Year.",
+   "role": "security",
+   "time": "night",
+   "zone": "merch_block_main_east",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-174",
+   "line": "My flashlight battery died, so tonight I'm powered entirely by politeness.",
+   "role": "security",
+   "time": "night",
+   "zone": "carnegie_sw",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-175",
+   "line": "I came for a documentary and stayed because someone shared their fries.",
+   "role": "uni_kid",
+   "time": "night",
+   "zone": "benches_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-176",
+   "line": "My professor said observe. Grandma over there said help carry. Grandma wins.",
+   "role": "uni_kid",
+   "time": "night",
+   "zone": "merch_block_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-177",
+   "line": "Trike's decorated, bell's working, dignity fully operational. Happy New Year, Hastings!",
+   "role": "trike_rider",
+   "time": "night",
+   "zone": "nw_corner",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-178",
+   "line": "Three wheels, zero hurry. Midnight can catch up to me for once.",
+   "role": "trike_rider",
+   "time": "night",
+   "zone": "merch_block_main_east",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-179",
+   "line": "Last paper of the year! Tomorrow's headlines, tonight's excellent hat material!",
+   "role": "paper_hawker",
+   "time": "night",
+   "zone": "carnegie_sw",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-180",
+   "line": "Read all about it: local man still charming, experts baffled, neighbours unsurprised.",
+   "role": "paper_hawker",
+   "time": "night",
+   "zone": "merch_block_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-181",
+   "line": "Lighters, mints, and unsolicited life advice. Only the first two cost money.",
+   "role": "smoke_vendor",
+   "time": "night",
+   "zone": "merch_block_main_east",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-182",
+   "line": "Midnight smoke break? Step over here, mind the puddle shaped like Saskatchewan.",
+   "role": "smoke_vendor",
+   "time": "night",
+   "zone": "benches_south",
+   "event": "newyear",
+   "origin": "agent-generated-2026-12-31"
   }
  ],
  "factionBands": [
@@ -1287,12 +1503,12 @@
   "offline": true,
   "status": "original-fiction-on-modeled-map"
  },
- "title": "Street Dialogue — Main & Hastings",
+ "title": "Street Dialogue \u2014 Main & Hastings",
  "attribution": {
   "licence": "ODbL",
-  "note": "U-045: the dialogue box (client/js/ui.js) renders this credit as its footer whenever a conversation is on screen. The words stand on OSM-derived ground — zone ids and street names resolve against the compiled twin (client/data/corners.json, U-001/U-007) — so the attribution travels with the conversation, not just the map.",
+  "note": "U-045: the dialogue box (client/js/ui.js) renders this credit as its footer whenever a conversation is on screen. The words stand on OSM-derived ground \u2014 zone ids and street names resolve against the compiled twin (client/data/corners.json, U-001/U-007) \u2014 so the attribution travels with the conversation, not just the map.",
   "source": "OpenStreetMap",
-  "text": "The block is modeled on OpenStreetMap — street names and place data © OpenStreetMap contributors, ODbL · openstreetmap.org/copyright"
+  "text": "The block is modeled on OpenStreetMap \u2014 street names and place data \u00a9 OpenStreetMap contributors, ODbL \u00b7 openstreetmap.org/copyright"
  },
  "trees": {
   "dealer-approach": {
@@ -1303,7 +1519,7 @@
      "options": [
       {
        "id": "holding",
-       "label": "Yeah — what are you holding?",
+       "label": "Yeah \u2014 what are you holding?",
        "next": "wares"
       },
       {

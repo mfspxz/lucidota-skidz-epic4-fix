@@ -1,0 +1,192 @@
+{
+ "id": "newyear-dtes-2026",
+ "title": "New Year's Eve on the Block \u2014 Dec 31 night event content",
+ "source": {
+  "label": "AI-generated content (NVIDIA NIM nemotron-3.5-lightning-30b-a3b, 2026-12-31), fictional archetypes on modeled Main & Hastings map; parody brands only; no real person depicted. Buildings/event/barks NIM-generated; dialogue see dialogue-street.json dlg-159+ with per-line origin.",
+  "status": "ai-generated-fiction",
+  "offline": true
+ },
+ "window": {
+  "date": "12-31",
+  "start": "23:00",
+  "end": "00:30"
+ },
+ "buildings": [
+  {
+   "place": "SRO hotel lobby",
+   "name": "The Velvet Anchor",
+   "flavour": "Lobby smells of old coffee and polished wood, residents share New Year's wishes under flickering lights, a quiet hum of hope persists."
+  },
+  {
+   "place": "SRO hotel lobby",
+   "name": "Midnight Eaves",
+   "flavour": "Worn rugs cushion weary steps, a chalkboard counts down to midnight, strangers exchange smiles, time feels both heavy and tender here."
+  },
+  {
+   "place": "corner store",
+   "name": "Saffron Deli",
+   "flavour": "Glass jars hold spices and stories, the clerk remembers regulars' orders, a warm bulb glows over tangled scarves and New Year's hope."
+  },
+  {
+   "place": "corner store",
+   "name": "Everett's Nook",
+   "flavour": "Bell chimes welcome everyone, shelves packed with instant meals and handwritten notes, community pulses in every aisle."
+  },
+  {
+   "place": "community centre",
+   "name": "The Gathering Loft",
+   "flavour": "Painted murals depict local history, dominoes clatter on tables, laughter mixes with accordion songs as midnight approaches."
+  },
+  {
+   "place": "community centre",
+   "name": "Heartbeat Hall",
+   "flavour": "Free soup simmers in a kettle, kids draw fireworks on butcher paper, elders nod to old songs, unity glows in every corner."
+  },
+  {
+   "place": "library branch",
+   "name": "Quiet Quay",
+   "flavour": "Shelves creak with well-loved books, a toddler points at dinosaur pictures, patrons sip tea while studying city maps."
+  },
+  {
+   "place": "library branch",
+   "name": "Open Stacks",
+   "flavour": "Warm lighting illuminates poetry spines, a quiet game of chess unfolds, New Year's resolutions flicker in marginalia."
+  },
+  {
+   "place": "diner",
+   "name": "Sunrise Spoon",
+   "flavour": "Formica counters glow, coffee cups clink, the cook jokes about fireworks while serving pancakes to late-night wanderers."
+  },
+  {
+   "place": "diner",
+   "name": "Night Owl Diner",
+   "flavour": "Neon sign flickers, booths hold stories of missed buses and found hope, syrup drizzles over pancakes like slow rain."
+  },
+  {
+   "place": "pawn shop",
+   "name": "Golden Chance",
+   "flavour": "Display cases sparkle with watches and dreams, the pawnbroker greets each visitor with a nod, stories collateral."
+  },
+  {
+   "place": "pawn shop",
+   "name": "Lender's Loft",
+   "flavour": "Polished brass and worn leather, a place where treasures pause, patrons share New Year's goals over steaming tea."
+  },
+  {
+   "place": "church hall",
+   "name": "Graceful Gathering",
+   "flavour": "Wooden pews face a modest stage, carolers pause, a potluck spreads colours, strangers become friends as clocks near midnight."
+  },
+  {
+   "place": "church hall",
+   "name": "Ember Hall",
+   "flavour": "Candlelight dances on brick walls, hymns blend with laughter, a free warm meal awaits anyone drawn by the night's chill."
+  },
+  {
+   "place": "clinic waiting room",
+   "name": "Healing Porch",
+   "flavour": "Magazines stack on chipped tables, a nurse whispers names, patients breathe slowly, hope flickers in quiet glances."
+  },
+  {
+   "place": "clinic waiting room",
+   "name": "Steady Space",
+   "flavour": "String lights soften harsh fluorescents, a child draws on a clipboard, bodies rest, minds wander to fireworks and fresh starts."
+  },
+  {
+   "place": "laundromat",
+   "name": "Spin Cycle",
+   "flavour": "Dryers hum in rhythm, residents chat while clothes tumble, a shared lint tray becomes a temporary altar of everyday miracles."
+  },
+  {
+   "place": "laundromat",
+   "name": "Fresh Air",
+   "flavour": "Ventilators whisper, socks pair up mysteriously, a bulletin board ads free hot soup, community warmth rises with steam."
+  },
+  {
+   "place": "bus shelter",
+   "name": "Wait & Wave",
+   "flavour": "Rain collects on glass, commuters share umbrellas, a handwritten countdown to midnight taped above the bench."
+  },
+  {
+   "place": "bus shelter",
+   "name": "Midnight Shelter",
+   "flavour": "Wind chimes jingle faintly, a sleeping cat curls on the seat, passersby exchange New Year's wishes before the bus arrives."
+  }
+ ],
+ "eventBeats": [
+  {
+   "id": "01",
+   "title": "Brewed Awakening Countdown",
+   "trigger": "23:55, Main & Hastings plaza fills with pulse",
+   "reward": "Complimentary 'Countdown Cup' loyalty token",
+   "line": "Five for the future, one for the now."
+  },
+  {
+   "id": "02",
+   "title": "Harbour Hail Fireworks Spectacular",
+   "trigger": "23:59 sky lights dim, fireworks rise over False Creek",
+   "reward": "Digital 'Harbour Glow' filter code for phones",
+   "line": "Harbour dreams, new year beams."
+  },
+  {
+   "id": "03",
+   "title": "Congarita Conga Line",
+   "trigger": "23:58 rhythm drops, chain reaction through the block",
+   "reward": "Free Congarita mocktail + rhythm badge",
+   "line": "One DTES beat, one heart beat."
+  },
+  {
+   "id": "04",
+   "title": "Urban Stitch Midnight Blanket Market",
+   "trigger": "00:00 blankets unfurl across the street, warm glow",
+   "reward": "Urban Stitch blanket + hot cocoa voucher",
+   "line": "Cozy new year, warm heart."
+  },
+  {
+   "id": "05",
+   "title": "Rhythm Route Busker Finale",
+   "trigger": "00:15 last chord fades, crowd applauds gently",
+   "reward": "Busker's handwritten lyric keepsake",
+   "line": "Play on, player, year round."
+  },
+  {
+   "id": "06",
+   "title": "Warmth on the Walk Outreach",
+   "trigger": "00:20 volunteers circulate with thermoses",
+   "reward": "Signature 'Brewed Awakening' hot chocolate",
+   "line": "Something warm for the night ahead."
+  },
+  {
+   "id": "07",
+   "title": "Tourist Triage & Escort",
+   "trigger": "00:10 confused visitor flagged by game hosts",
+   "reward": "Free 'City Limits' map + 'I\u2665DTES' sticker",
+   "line": "Not lost. Just discovering."
+  },
+  {
+   "id": "08",
+   "title": "First Bus of the New Year",
+   "trigger": "00:30 inaugural route departs from terminal",
+   "reward": "New Year 'Fresh Start' transit pass",
+   "line": "Next stop: fresh starts."
+  }
+ ],
+ "barks": [
+  "Starbarks latte paws cozy Main NYE whisper",
+  "Amazin' paws delivered to Hastings curbside joy",
+  "Paws the run just do it Main Hastings chill",
+  "McBarklds bone fries warm New Year glow",
+  "Wagflix streaming woofs by fireplace dreams",
+  "IKEA-Bones flat-pack squeaky bones easy",
+  "Coca-Bones fizz happiness Main Hastings tonight",
+  "Barkle where woofs go viral",
+  "Apple-Bone smooth sleek bone for every pup",
+  "Barkney magical holiday specials snow",
+  "Fur-Rd cruising Main Hastings bone-mobile",
+  "Bwitter trending every happy bark tweet",
+  "Barkstagram filters ears til midnight fun",
+  "Pay-Paw treats tossed coin-free NYE joy",
+  "UberBone ride Main Hastings bone pickup",
+  "Lulubones stretch woofs Main NYE cheer"
+ ]
+}

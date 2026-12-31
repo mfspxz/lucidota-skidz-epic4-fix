@@ -58,6 +58,7 @@ import { transitionFromReceipt } from './systems/adapter.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { DIALOGUE_EVENTS } from './systems/dialogue.js';
 import { Entities } from './v1-entities.js';
+import NEWYEAR_EVENT from '../data/newyear-event.json' with { type: 'json' };
 import { createZoneStatusFeed, zoneAtAll, zoneById } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
 import {
@@ -1101,6 +1102,9 @@ const waves = {
   cps: null, greyCar: null, takings: 0, blockProtected: false, lastGreyCarDay: -10,
 };
 game.waves = waves;
+// New Year's Eve content pack (client/data/newyear-event.json):
+// NIM-generated buildings/eventBeats/barks, Dec 31 23:00-00:30 window.
+game.newyear = NEWYEAR_EVENT;
 
 function courtAnchor() {
   const bench = zonesByKind('benches')[0];
