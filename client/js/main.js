@@ -12,6 +12,7 @@ import { darknessAt } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
+import { createCombatWorld, createLoadout, equippedWeapon, swapWeapon } from './systems/weapons.js';
 import { Rag } from './rag.js';
 import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
 import {
@@ -96,6 +97,11 @@ const game = {
   },
 };
 window.__eastVanGame = game;
+const combatWorld = createCombatWorld({
+  onDamage: (e) => { if (game.combat?.onHit) game.combat.onHit(e); },
+});
+game.weaponLoadout = createLoadout(['pipe', 'throwing_knife', 'bottle']);
+game.combatWorld = combatWorld;
 
 let canvas;
 let ctx;
@@ -1829,6 +1835,19 @@ function update(dt) {
   prevPlayerY = Player.y;
   V1.update(dt, game);
   stepIntegration(dt);
+  // COMBAT WAVE weapons: F swing/throw-equipped-melee, R throw,
+  // Q swap, X drop, E-adjacent pickup checked on attack press.
+  if (Input.isPressed('swap-weapon')) UI.showPrompt(swapWeapon(game.weaponLoadout).name);
+  if (Input.isPressed('drop-weapon')) combatWorld.dropWeapon(Player, game.weaponLoadout);
+  if (Input.isPressed('attack')) {
+    if (!combatWorld.pickup(Player, game.weaponLoadout)) {
+      const w = equippedWeapon(game.weaponLoadout);
+      if (w.kind === 'melee') combatWorld.swing(Player, game.weaponLoadout, game.npcBodies || []);
+      else combatWorld.throwWeapon(Player, game.weaponLoadout);
+    }
+  }
+  if (Input.isPressed('throw-weapon')) combatWorld.throwWeapon(Player, game.weaponLoadout);
+  combatWorld.update(dt, [{ actor: Player, loadout: game.weaponLoadout }], game.npcBodies || []);
   for (const visual of stainVisuals) {
     if (visual.player.ended) visual.player.restart();
     visual.player.step(dt);
@@ -1920,6 +1939,7 @@ function draw() {
   // WO-5: the cranes go OVER things — bridges, hooks, and
   // whatever pile is currently airborne.
   drawPortCranes(ctx, camera, portState);
+  combatWorld.draw(ctx, camera, [{ actor: Player, loadout: game.weaponLoadout }]);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass

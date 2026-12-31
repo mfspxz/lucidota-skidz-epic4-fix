@@ -36,6 +36,10 @@ const ACTION_KEYS = {
   ShiftRight: 'sprint',
   Escape: 'pause',
   KeyG: 'spray',
+  KeyF: 'attack',
+  KeyQ: 'swap-weapon',
+  KeyX: 'drop-weapon',
+  KeyR: 'throw-weapon',
   KeyC: 'color',
   Enter: 'finish',
   // U-045: dialogue option keys — the number row (and the
@@ -52,7 +56,7 @@ const ACTION_KEYS = {
   Numpad4: 'choice4'
 };
 
-const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'finish', 'choice1', 'choice2', 'choice3', 'choice4'];
+const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'attack', 'swap-weapon', 'drop-weapon', 'throw-weapon', 'finish', 'choice1', 'choice2', 'choice3', 'choice4'];
 
 // Accessibility dials (WO-X04; G3 — config, not buried constants).
 // touchTargetMinPx is the single touch-target dial for the whole

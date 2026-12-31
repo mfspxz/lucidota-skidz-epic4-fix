@@ -1,0 +1,1014 @@
+{
+ "schema": "skidz-npc-ontology/1",
+ "generated": "2026-12-31",
+ "percyphon": {
+  "engine": "~/workspace/longtail/rust/percyphon",
+  "persona": "128-slot vector from (master seed,index,env), 18 roles, ternary valence",
+  "game_consumer": "client/js/systems/charactergen.js",
+  "note": "Percyphon generates identities, not sprites; ontology maps trait vector -> role/clothing/behaviour"
+ },
+ "nvidia_auto_ontology": {
+  "repo": "github.com/NVIDIA/auto-ontology",
+  "licence": "Apache-2.0",
+  "pattern": "discover->ground->validate->expose->learn",
+  "stack_deployed": false,
+  "reason": "Docker/Postgres/pgvector semantic-SQL stack is wrong weight for a game client; pattern + NIM model adopted, stack not",
+  "default_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+ },
+ "axes": {
+  "GO-50": "general role/behaviour vocabulary",
+  "D-25": "DTES domain zones/roles",
+  "CO-25": "client/player-facing relationship tags"
+ },
+ "zones": [
+  "market",
+  "transit",
+  "alley",
+  "park",
+  "bar",
+  "clinic",
+  "residential",
+  "waterfront"
+ ],
+ "roles": [
+  {
+   "id": "vendor",
+   "kind": "role",
+   "zones": [
+    "market",
+    "transit"
+   ],
+   "weight": 8,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "grandmother",
+   "kind": "role",
+   "zones": [
+    "residential",
+    "park",
+    "market"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "elder",
+   "kind": "role",
+   "zones": [
+    "park",
+    "residential",
+    "clinic"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "musician",
+   "kind": "role",
+   "zones": [
+    "transit",
+    "park",
+    "bar"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "delivery-worker",
+   "kind": "role",
+   "zones": [
+    "market",
+    "transit",
+    "residential"
+   ],
+   "weight": 7,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "transit-passenger",
+   "kind": "role",
+   "zones": [
+    "transit"
+   ],
+   "weight": 9,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "hustler",
+   "kind": "role",
+   "zones": [
+    "alley",
+    "bar",
+    "market"
+   ],
+   "weight": 4,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "nightlife",
+   "kind": "role",
+   "zones": [
+    "bar",
+    "alley"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "conspiracy-uncle",
+   "kind": "role",
+   "zones": [
+    "alley",
+    "park"
+   ],
+   "weight": 2,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "pedestrian",
+   "kind": "role",
+   "zones": [
+    "market",
+    "transit",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 10,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "cop",
+   "kind": "role",
+   "zones": [
+    "transit",
+    "market"
+   ],
+   "weight": 2,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "clinic-staff",
+   "kind": "role",
+   "zones": [
+    "clinic"
+   ],
+   "weight": 4,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "shelter-staff",
+   "kind": "role",
+   "zones": [
+    "clinic",
+    "residential"
+   ],
+   "weight": 4,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "binner",
+   "kind": "role",
+   "zones": [
+    "alley",
+    "residential",
+    "market"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "pedicab-driver",
+   "kind": "role",
+   "zones": [
+    "waterfront",
+    "market",
+    "bar"
+   ],
+   "weight": 3,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "bus-driver",
+   "kind": "role",
+   "zones": [
+    "transit"
+   ],
+   "weight": 3,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "morning-coffee-run",
+   "kind": "role",
+   "zones": [
+    "market",
+    "bar"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "dog-walker-strolling",
+   "kind": "role",
+   "zones": [
+    "residential",
+    "park"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "artist-sketches-portrait",
+   "kind": "role",
+   "zones": [
+    "park",
+    "waterfront"
+   ],
+   "weight": 3,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "food-trust-volunteer",
+   "kind": "role",
+   "zones": [
+    "market",
+    "clinic"
+   ],
+   "weight": 7,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "clinic-nurse-checking",
+   "kind": "role",
+   "zones": [
+    "clinic"
+   ],
+   "weight": 6,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "corner-library-exchanger",
+   "kind": "role",
+   "zones": [
+    "residential",
+    "park"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "young-artist-painting",
+   "kind": "role",
+   "zones": [
+    "waterfront",
+    "park"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "street-artist-displaying",
+   "kind": "role",
+   "zones": [
+    "market",
+    "waterfront"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "community-garden-watering",
+   "kind": "role",
+   "zones": [
+    "residential",
+    "park"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "street-library-maintainer",
+   "kind": "role",
+   "zones": [
+    "residential",
+    "alley"
+   ],
+   "weight": 3,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "workshop-assistant-handing-out-tools",
+   "kind": "role",
+   "zones": [
+    "alley",
+    "residential"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  }
+ ],
+ "behaviours": [
+  {
+   "id": "commute",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 10,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "linger",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 9,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "queue",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 8,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "browse",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 7,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "hurry",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "wander",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 10,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "sit-watch",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 9,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "chat-cluster",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 8,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "dog-walk",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 7,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "busk",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "line-up-food",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 10,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "smoke-break",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 9,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "phone-scroll",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 8,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "carry-groceries",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 7,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "push-cart",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "sleep-rough-respectful",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 10,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "wait-bus",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 9,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "cross-street",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 8,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "enter-building",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 7,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "exit-building",
+   "kind": "behaviour",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 6,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "busker-playing-violin",
+   "kind": "behaviour",
+   "zones": [
+    "waterfront",
+    "park"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "transit-rider-reading",
+   "kind": "behaviour",
+   "zones": [
+    "transit"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "park-yoga-session",
+   "kind": "behaviour",
+   "zones": [
+    "park"
+   ],
+   "weight": 3,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "busker-with-harmonica",
+   "kind": "behaviour",
+   "zones": [
+    "transit",
+    "alley"
+   ],
+   "weight": 3,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "bike-commuter-riding",
+   "kind": "behaviour",
+   "zones": [
+    "transit",
+    "residential"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "music-listener-on-bench",
+   "kind": "behaviour",
+   "zones": [
+    "park",
+    "waterfront"
+   ],
+   "weight": 3,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "pair-walking",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "cluster-chat",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "queue-neighbours",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "vendor-customer",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "peer-support",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "elder-youth",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "couple",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "crew",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "solo",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "dog-companion",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "transit",
+    "alley",
+    "park",
+    "bar",
+    "clinic",
+    "residential",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "deterministic:estate"
+  },
+  {
+   "id": "peer-support-chat",
+   "kind": "relationship",
+   "zones": [
+    "park",
+    "residential"
+   ],
+   "weight": 6,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "elder-sharing-stories",
+   "kind": "relationship",
+   "zones": [
+    "park",
+    "residential"
+   ],
+   "weight": 6,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "couple-walking-discussing",
+   "kind": "relationship",
+   "zones": [
+    "residential",
+    "park"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "local-history-sharer",
+   "kind": "relationship",
+   "zones": [
+    "park",
+    "waterfront"
+   ],
+   "weight": 5,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "pop-up-food-share",
+   "kind": "relationship",
+   "zones": [
+    "market",
+    "alley"
+   ],
+   "weight": 6,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "pet-sharing-smile",
+   "kind": "relationship",
+   "zones": [
+    "park",
+    "residential"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  },
+  {
+   "id": "transit-shelter-chatter",
+   "kind": "relationship",
+   "zones": [
+    "transit",
+    "alley"
+   ],
+   "weight": 4,
+   "origin": "nim:nemotron-3.5-lightning-30b-a3b:2026-12-31"
+  }
+ ],
+ "clothing": [
+  {
+   "id": "hustler-set",
+   "art": "assets/art/characters/hustler/hustler_{dir}_{frame}.svg",
+   "frames": 8,
+   "origin": "estate-art"
+  },
+  {
+   "id": "delivery-cedar",
+   "art": "assets/art/characters/delivery_transit/delivery_worker_cedar.svg",
+   "frames": 1,
+   "origin": "estate-art"
+  },
+  {
+   "id": "delivery-rush",
+   "art": "assets/art/characters/delivery_transit/delivery_worker_rush.svg",
+   "frames": 1,
+   "origin": "estate-art"
+  },
+  {
+   "id": "transit-commercial",
+   "art": "assets/art/characters/delivery_transit/transit_passenger_commercial.svg",
+   "frames": 1,
+   "origin": "estate-art"
+  },
+  {
+   "id": "transit-rain",
+   "art": "assets/art/characters/delivery_transit/transit_passenger_rain.svg",
+   "frames": 1,
+   "origin": "estate-art"
+  },
+  {
+   "id": "grandma-sprite",
+   "art": "assets/sprites/grandma_{dir}_0.png",
+   "frames": 4,
+   "origin": "estate-art"
+  },
+  {
+   "id": "cop-sprite",
+   "art": "assets/sprites/cop_{dir}_0.png",
+   "frames": 4,
+   "origin": "estate-art"
+  },
+  {
+   "id": "rock-sprite",
+   "art": "assets/sprites/rock_{dir}_0.png",
+   "frames": 4,
+   "origin": "estate-art"
+  },
+  {
+   "id": "down-sprite",
+   "art": "assets/sprites/down_{dir}_0.png",
+   "frames": 4,
+   "origin": "estate-art"
+  },
+  {
+   "id": "side-sprite",
+   "art": "assets/sprites/side_{dir}_0.png",
+   "frames": 4,
+   "origin": "estate-art"
+  }
+ ],
+ "entropy_breadbasket": {
+  "spec": "seed = sha256(worldSeed|zoneId|spawnIndex|dayBucket); PRNG xoshiro256** seeded from digest; every draw logged in receipt",
+  "sources": [
+   "world seed",
+   "zone id + telemetry weight",
+   "spawn index 0..6968",
+   "day/time bucket",
+   "Percyphon persona fingerprint"
+  ],
+  "rule": "real entropy in seed choice, deterministic replay from seed; no Math.random in population gen",
+  "group_size": {
+   "min": 1,
+   "max": 3,
+   "weights": [
+    0.55,
+    0.3,
+    0.15
+   ]
+  }
+ },
+ "validation": {
+  "nim_items": 24,
+  "checks": [
+   "schema",
+   "zone vocabulary",
+   "weight 1..10",
+   "dedupe by id",
+   "clothing art paths exist in repo census"
+  ]
+ }
+}
