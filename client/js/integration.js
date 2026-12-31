@@ -200,6 +200,13 @@ export function createIntegration({
 
   return {
     decorateHerdBody, handleDamage, step,
+    // Duo cops (Sparkle Pony aura / Hobo alley tip) shed heat.
+    deescalate(amount = 1) {
+      const before = heat.level;
+      heat = { score: Math.max(0, heat.score - amount), level: 0 };
+      heat.level = Math.min(5, Math.floor(heat.score));
+      return before - heat.level;
+    },
     herdScale: (hour, month = 11) => herdFlowScale(flows, hour, month),
     flowAt: (zoneId, hour, month = 11) => flowMultiplier(flows, zoneId, hour, month),
     stats: () => ({ ...stats, heat: heat.level, firedBeats: [...firedBeats] }),

@@ -74,6 +74,7 @@ import * as Manuals from './systems/manuals.js';
 import { gateDepthCap } from './landmarks.js';
 import { createMenus } from './menus.js';
 import { createComplaints } from './complaints.js';
+import { createDuoCops } from './duo-cops.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -109,6 +110,14 @@ game.hudFeed = (t) => pushFeed(hudState, t, performance.now() / 1000);
 game.hudToast = (t) => pushToast(hudState, t, performance.now() / 1000);
 // Complaints Department: Miss Information Boots, desk east of spawn.
 game.complaints = createComplaints({ x: Player.x + 220, y: Player.y + 60, storage: typeof localStorage !== 'undefined' ? localStorage : null });
+// The Duo: Hobo Cop (half man half horse, knows every alley) +
+// Sparkle Pony Cop (best de-escalations on the block). Patrol,
+// barks, quests; sparkle aura sheds heat via seams.deescalate.
+game.duoCops = createDuoCops({
+  x: Player.x, y: Player.y,
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  onEvent: (e) => { if (e.text) UI.showPrompt(e.text); },
+});
 const combatWorld = createCombatWorld({
   onHit: null,
   onDamage: (e) => {
@@ -1906,6 +1915,20 @@ function update(dt) {
       game.complaints.openUI((entry) => game.hudToast(`${entry.id} ${entry.stamp} · REP +${entry.repDelta}`));
     }
   }
+  // Duo patrol + sparkle de-escalation aura + quest markers.
+  for (const e of game.duoCops.step(dt, Player, game.seams.stats().heat)) {
+    if (e.type === 'heat-shed') game.seams.deescalate(e.shed);
+  }
+  const duoNear = game.duoCops.near(Player.x, Player.y);
+  if (duoNear && !game.complaints.near(Player.x, Player.y)) {
+    UI.showPrompt(`E — TALK TO ${duoNear.name}`);
+    if (Input.isPressed('interact') && !duoNear.open) {
+      game.duoCops.openUI(duoNear, (e) => {
+        if (e.type === 'heat-shed') game.seams.deescalate(e.shed);
+        if (e.type === 'quest-done') game.hudToast(`${e.reward.item} · CRED +${e.reward.cred}`);
+      });
+    }
+  }
   combatWorld.update(dt, [{ actor: Player, loadout: game.weaponLoadout }], game.npcBodies || []);
   for (; seamEventCursor < combatWorld.events.length; seamEventCursor += 1) {
     const e = combatWorld.events[seamEventCursor];
@@ -2006,6 +2029,7 @@ function draw() {
   drawPortCranes(ctx, camera, portState);
   combatWorld.draw(ctx, camera, [{ actor: Player, loadout: game.weaponLoadout }]);
   game.complaints.draw(ctx, camera);
+  game.duoCops.draw(ctx, camera, performance.now() / 1000);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
