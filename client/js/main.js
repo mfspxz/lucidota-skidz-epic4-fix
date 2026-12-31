@@ -2023,8 +2023,10 @@ function update(dt) {
     if (Input.isPressed('interact') && !game.complaints.open) {
       game.complaints.openUI((entry) => {
         game.hudToast(`${entry.id} ${entry.stamp} · REP +${entry.repDelta}`);
+        if (entry.quest) game.hudToast(`🏆 ${entry.quest.title} +${entry.reward.cred} CRED · ${entry.reward.item}`);
+        game.multiplayer?.complaint(entry.category, entry.text);
         game.voices.speak(`Complaint ${entry.id}. ${entry.stamp}. Entered into the record, darling.`, { speaker: 'boots', priority: true });
-      });
+      }, game.multiplayer?.board || []);
     }
   }
   // Duo patrol + sparkle de-escalation aura + quest markers.
