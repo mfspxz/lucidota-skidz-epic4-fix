@@ -1,0 +1,1917 @@
+{
+ "model": "skidz-neighbourhoods",
+ "version": 1,
+ "generated": "2026-12-31",
+ "purpose": "Origin layer for NPC generation: every Vancouver neighbourhood + DTES sub-areas + regional origins, who shows up on the DTES block, when, wearing/doing what. Companion to telemetry-zones.json (flow shape), population-density.json (magnitude), npc-ontology.json (roles), proc-people (bodies/clothing).",
+ "method": "Recursive pivot: official 22 local areas -> DTES Plan 7 sub-areas -> named districts (Commercial Drive, Punjabi Market, Davie, Yaletown, Granville, Coal Harbour, False Creek, CRAB) -> regional origins (SkyTrain cities, UBC, rest-of-BC/Canada migration, international). Stats PROVEN from City 2025 Social Indicators profiles (2021 Census) via N01 table; character/who/clothing/activity DERIVED from cited district sources + role ontology; flow strength is a DERIVED model weight (distance x transit directness x service/event draw), NOT a measured migration rate. spawnOriginWeight = strength/sum(strengths), for origin sampling only.",
+ "invariants": [
+  "Anonymized types only; no real people.",
+  "Ethnic/cultural history is neighbourhood character, never a criminal class or behaviour modifier.",
+  "Clothing/activity markers are observable street markers, not identity assignment.",
+  "UNKNOWN stays UNKNOWN: no per-neighbourhood DTES arrival counts exist publicly."
+ ],
+ "coverage": {
+  "officialLocalAreas": 22,
+  "districtSubareas": 14,
+  "regionalOrigins": 7,
+  "totalEntries": 43,
+  "populationSum2021Official": 663905,
+  "gaps": [
+   "No public origin-destination matrix into DTES by neighbourhood (UNKNOWN).",
+   "District populations mostly unpublished (UNKNOWN, null).",
+   "2021 census vintage; 2026 census refresh pending."
+  ]
+ },
+ "migrationEvidence": [
+  {
+   "claim": "Homeless mentally-ill cohort living in DTES rose 17%->52% over 10 years; migration associated with financial assistance",
+   "label": "PROVEN",
+   "source": "N05"
+  },
+  {
+   "claim": "DTES residence trajectories: 47.8% consistent, 21.5% early out (median 5.3mo), 20.1% late out (38mo), 10.6% frequent revisit",
+   "label": "PROVEN",
+   "source": "N06"
+  },
+  {
+   "claim": "SRO tenants 93% born in Canada, 13% born in Vancouver (2013); annual turnover 15-20% (VCH)",
+   "label": "DERIVED (secondary reporting)",
+   "source": "N07"
+  },
+  {
+   "claim": "Indigenous people ~10% of greater DTES vs ~2% citywide (2011); 28% of SRO tenants (2013 survey)",
+   "label": "DERIVED (secondary reporting)",
+   "source": "N07"
+  },
+  {
+   "claim": "Per-neighbourhood arrival shares into DTES",
+   "label": "UNKNOWN",
+   "source": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "N01",
+   "name": "22 local areas table: population/change/density/renters/home, City 2025 Social Indicators (2021 Census)",
+   "url": "https://securemoving.ca/blog/best-neighborhoods-in-vancouver/",
+   "label": "PROVEN (secondary table of city data)"
+  },
+  {
+   "id": "N02",
+   "name": "City census local area profiles 2021, 22 local areas definition",
+   "url": "https://opendata.vancouver.ca/explore/assets/census-local-area-profiles-2021/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N03",
+   "name": "Strathcona 2025 Social Indicators profile: DTES spans Downtown+Strathcona, 13,235 pop",
+   "url": "https://Vancouver.Ca/files/cov/social-indicators-profile-strathcona.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N04",
+   "name": "DTES Plan 7 sub-areas: Chinatown, Gastown, Industrial, Oppenheimer, Strathcona, Thornton Park, Victory Square; DTES jobs 21,105 (2016)",
+   "url": "https://vancouver.ca/files/cov/jobs-and-economy-snapshot-dtes.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N05",
+   "name": "Somers et al BMJ Open 2016 migration to DTES cohort n=433",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4716157/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N06",
+   "name": "Longitudinal migration patterns from DTES, J Subst Abuse Treat 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892597/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N07",
+   "name": "DTES secondary synthesis: SRO birthplace, turnover, Indigenous share",
+   "url": "https://yourspacehamilton.ca/wiki/neighbourhoods/downtown-eastside/",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N08",
+   "name": "Punjabi Market history/decline; City 2024: 75 businesses, 40% South Asian-oriented",
+   "url": "https://vancouver.ca/files/cov/pm-commercial-area-capacity-building-work-executive-summary-english.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "N09",
+   "name": "Commercial Drive/Little Italy history, designated 2016",
+   "url": "https://en.wikipedia.org/wiki/Little_Italy,_Vancouver",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N10",
+   "name": "Hastings-Sunrise character/demographics",
+   "url": "https://en.wikipedia.org/wiki/Hastings%E2%80%93Sunrise",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N11",
+   "name": "Mount Pleasant transformation: artists, breweries, murals",
+   "url": "https://vancity.me/articles/neighbourhoods/mount-pleasant-then-and-now",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N12",
+   "name": "Kitsilano counterculture->wellness character",
+   "url": "https://www.destinationvancouver.com/inspirations/city/vancouver-neighbourhoods-kitsilano",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N13",
+   "name": "Gastown day/night character, Water St crowds",
+   "url": "https://www.nomadotravel.app/en/places/gastown",
+   "label": "DERIVED"
+  },
+  {
+   "id": "N14",
+   "name": "Chinatown boundaries/history, 1,821 residents 2016 census area",
+   "url": "https://thedonumgroup.ca/neighbourhoods/chinatown",
+   "label": "DERIVED"
+  }
+ ],
+ "neighbourhoods": [
+  {
+   "id": "downtown",
+   "name": "Downtown",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 69705,
+   "stats2021": {
+    "change2016to2021Pct": 12,
+    "densityPerHa": 188,
+    "rentersPct": 61,
+    "mostCommonHome": "tower apartment"
+   },
+   "character": "CBD + entertainment + towers; 7% children; six SkyTrain stations",
+   "whoShowsUpOnTheBlock": [
+    "office commuter",
+    "condo resident",
+    "hotel guest",
+    "arena/stadium fan",
+    "library user",
+    "cruise passenger"
+   ],
+   "clothingMarkers": [
+    "blazer+backpack",
+    "team jersey",
+    "rolling suitcase",
+    "lanyard"
+   ],
+   "activityMarkers": [
+    "hurry",
+    "queue",
+    "phone-scroll",
+    "enter-building"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.95,
+    "label": "DERIVED",
+    "routesAndReasons": "walk/SkyTrain 5min; Granville nightlife spill, arena crowds, services, library",
+    "peakArrivalHours": [
+     6,
+     9,
+     12,
+     17,
+     22
+    ],
+    "spawnOriginWeight": 0.0375
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "renfrew-collingwood",
+   "name": "Renfrew-Collingwood",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 52980,
+   "stats2021": {
+    "change2016to2021Pct": 3,
+    "densityPerHa": 66,
+    "rentersPct": 43,
+    "mostCommonHome": "duplex"
+   },
+   "character": "east-side family duplex belt, Kingsway spine, four Expo stations",
+   "whoShowsUpOnTheBlock": [
+    "multigenerational family",
+    "Kingsway shopper",
+    "SkyTrain commuter",
+    "school-run parent"
+   ],
+   "clothingMarkers": [
+    "grocery tote",
+    "school backpack",
+    "work boots"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "commute",
+    "wait-bus"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.45,
+    "label": "DERIVED",
+    "routesAndReasons": "Expo Line to Stadium-Chinatown/Waterfront; Kingsway bus; work/service trips",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0178
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "kensington-cedar-cottage",
+   "name": "Kensington-Cedar Cottage",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 50855,
+   "stats2021": {
+    "change2016to2021Pct": 3,
+    "densityPerHa": 70,
+    "rentersPct": 45,
+    "mostCommonHome": "duplex"
+   },
+   "character": "Victoria Drive shops, Trout Lake, duplex streets",
+   "whoShowsUpOnTheBlock": [
+    "market shopper",
+    "lake picnicker",
+    "cyclist",
+    "family elder"
+   ],
+   "clothingMarkers": [
+    "reusable bags",
+    "bike helmet",
+    "sun hat"
+   ],
+   "activityMarkers": [
+    "browse",
+    "carry-groceries",
+    "dog-walk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.5,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 20 Victoria/Commercial-Broadway SkyTrain; market + services",
+    "peakArrivalHours": [
+     8,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0198
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "west-end",
+   "name": "West End",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 47750,
+   "stats2021": {
+    "change2016to2021Pct": 1,
+    "densityPerHa": 242,
+    "rentersPct": 81,
+    "mostCommonHome": "tower apartment"
+   },
+   "character": "densest in city, 1.5-person households, Davie Village, English Bay/Stanley Park edge, no SkyTrain",
+   "whoShowsUpOnTheBlock": [
+    "renter neighbour",
+    "beachgoer",
+    "Davie nightlife-goer",
+    "dog walker",
+    "seawall runner"
+   ],
+   "clothingMarkers": [
+    "running kit",
+    "beach towel",
+    "small dog leash",
+    "evening outfit"
+   ],
+   "activityMarkers": [
+    "dog-walk",
+    "linger",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.7,
+    "label": "DERIVED",
+    "routesAndReasons": "walk/bus via downtown; nightlife cross-traffic, beach-to-Gastown tourists",
+    "peakArrivalHours": [
+     9,
+     13,
+     19,
+     23
+    ],
+    "spawnOriginWeight": 0.0277
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "kitsilano",
+   "name": "Kitsilano",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 44480,
+   "stats2021": {
+    "change2016to2021Pct": 3,
+    "densityPerHa": 81,
+    "rentersPct": 58,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "beach/yoga/West 4th; 60s counterculture -> affluent wellness; lululemon origin",
+   "whoShowsUpOnTheBlock": [
+    "beach volleyball player",
+    "yoga-goer",
+    "cafe laptop worker",
+    "young family",
+    "dog owner"
+   ],
+   "clothingMarkers": [
+    "athleisure",
+    "yoga mat",
+    "sunglasses",
+    "paddleboard"
+   ],
+   "activityMarkers": [
+    "sit-watch",
+    "browse",
+    "dog-walk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.35,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 4/7/44 to downtown then walk east; Kits Beach<->Gastown day trips, nightlife",
+    "peakArrivalHours": [
+     10,
+     14,
+     19
+    ],
+    "spawnOriginWeight": 0.0138
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "mount-pleasant",
+   "name": "Mount Pleasant",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 37485,
+   "stats2021": {
+    "change2016to2021Pct": 14,
+    "densityPerHa": 103,
+    "rentersPct": 60,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "Main St spine, breweries, murals, artists/tech, East Van Cross",
+   "whoShowsUpOnTheBlock": [
+    "artist",
+    "brewery taproom group",
+    "vintage shopper",
+    "cyclist",
+    "young family"
+   ],
+   "clothingMarkers": [
+    "tote bag",
+    "thrifted jacket",
+    "bike lock",
+    "sketchbook"
+   ],
+   "activityMarkers": [
+    "browse",
+    "chat-cluster",
+    "bike-commuter"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.75,
+    "label": "DERIVED",
+    "routesAndReasons": "Main St bus 3 / walk north straight into DTES; brewery-to-bar nights, Culture Crawl",
+    "peakArrivalHours": [
+     9,
+     13,
+     18,
+     21
+    ],
+    "spawnOriginWeight": 0.0296
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 37170,
+   "stats2021": {
+    "change2016to2021Pct": 2,
+    "densityPerHa": 59,
+    "rentersPct": 49,
+    "mostCommonHome": "duplex"
+   },
+   "character": "largest households 2.9, Fraser/Main, Langara, Punjabi Market inside it",
+   "whoShowsUpOnTheBlock": [
+    "multigenerational family",
+    "Langara student",
+    "market shopper",
+    "elder"
+   ],
+   "clothingMarkers": [
+    "shopping bags",
+    "student backpack",
+    "walking shoes"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "commute",
+    "queue"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.4,
+    "label": "DERIVED",
+    "routesAndReasons": "Main St bus 3 north; family shopping, services, Vaisakhi season",
+    "peakArrivalHours": [
+     8,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0158
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "hastings-sunrise",
+   "name": "Hastings-Sunrise",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 35405,
+   "stats2021": {
+    "change2016to2021Pct": 2,
+    "densityPerHa": 45,
+    "rentersPct": 43,
+    "mostCommonHome": "duplex"
+   },
+   "character": "working-class immigrant east, Italian+Chinese+Filipino layers, PNE/Hastings Park, port edge, 19% 65+",
+   "whoShowsUpOnTheBlock": [
+    "PNE fairgoer",
+    "port/industrial worker",
+    "Italian deli regular",
+    "multigenerational family"
+   ],
+   "clothingMarkers": [
+    "fair wristband",
+    "hi-vis vest",
+    "grocery bags"
+   ],
+   "activityMarkers": [
+    "queue",
+    "carry-groceries",
+    "commute"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.65,
+    "label": "DERIVED",
+    "routesAndReasons": "Hastings bus R5/14/16 straight west into DTES; PNE/event surges, port shifts",
+    "peakArrivalHours": [
+     6,
+     12,
+     17,
+     20
+    ],
+    "spawnOriginWeight": 0.0257
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "fairview",
+   "name": "Fairview",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 33970,
+   "stats2021": {
+    "change2016to2021Pct": 1,
+    "densityPerHa": 104,
+    "rentersPct": 59,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "South Granville, Broadway, False Creek, VGH; fifth 65+",
+   "whoShowsUpOnTheBlock": [
+    "hospital staff/visitor",
+    "gallery browser",
+    "seawall walker",
+    "senior resident"
+   ],
+   "clothingMarkers": [
+    "scrubs under coat",
+    "gallery tote",
+    "walking poles"
+   ],
+   "activityMarkers": [
+    "hurry",
+    "linger",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.55,
+    "label": "DERIVED",
+    "routesAndReasons": "Broadway buses/Canada Line; VGH<->DTES clinic flows, Granville Island tourists east",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0217
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "killarney",
+   "name": "Killarney",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 32990,
+   "stats2021": {
+    "change2016to2021Pct": 12,
+    "densityPerHa": 50,
+    "rentersPct": 43,
+    "mostCommonHome": "row house"
+   },
+   "character": "quiet southeast, Champlain Heights townhouses 30% row house",
+   "whoShowsUpOnTheBlock": [
+    "family resident",
+    "community-centre user",
+    "school parent"
+   ],
+   "clothingMarkers": [
+    "school backpack",
+    "stroller",
+    "sports kit"
+   ],
+   "activityMarkers": [
+    "dog-walk",
+    "carry-groceries"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.25,
+    "label": "DERIVED",
+    "routesAndReasons": "bus to Joyce/29th Ave SkyTrain; occasional downtown/service trips",
+    "peakArrivalHours": [
+     8,
+     15,
+     17
+    ],
+    "spawnOriginWeight": 0.0099
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "victoria-fraserview",
+   "name": "Victoria-Fraserview",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 30755,
+   "stats2021": {
+    "change2016to2021Pct": -1,
+    "densityPerHa": 58,
+    "rentersPct": 41,
+    "mostCommonHome": "duplex"
+   },
+   "character": "quiet southeast duplex streets, Fraser River edge",
+   "whoShowsUpOnTheBlock": [
+    "family resident",
+    "elder gardener",
+    "bus commuter"
+   ],
+   "clothingMarkers": [
+    "garden gloves",
+    "grocery cart"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "wait-bus"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.3,
+    "label": "DERIVED",
+    "routesAndReasons": "Victoria Dr bus 20 north to Commercial-Broadway/DTES",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0119
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "grandview-woodland",
+   "name": "Grandview-Woodland",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 28780,
+   "stats2021": {
+    "change2016to2021Pct": -1,
+    "densityPerHa": 65,
+    "rentersPct": 63,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "Commercial Drive/Little Italy, counterculture high street, renters, ~1 in 10 Indigenous (secondary claim)",
+   "whoShowsUpOnTheBlock": [
+    "cafe regular",
+    "record-shop browser",
+    "activist",
+    "Italian deli elder",
+    "artist"
+   ],
+   "clothingMarkers": [
+    "thrifted layers",
+    "canvas tote",
+    "espresso cup",
+    "protest sign (event days)"
+   ],
+   "activityMarkers": [
+    "linger",
+    "chat-cluster",
+    "browse",
+    "busk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.8,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 20 / walk Powell; Drive<->DTES arts, markets, services, Italian Day spill",
+    "peakArrivalHours": [
+     9,
+     13,
+     18,
+     22
+    ],
+    "spawnOriginWeight": 0.0316
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "marpole",
+   "name": "Marpole",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 27810,
+   "stats2021": {
+    "change2016to2021Pct": 14,
+    "densityPerHa": 50,
+    "rentersPct": 59,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "south gateway, cheapest rent zone, Marine Drive Canada Line, airport route",
+   "whoShowsUpOnTheBlock": [
+    "newcomer family",
+    "Canada Line commuter",
+    "airport worker"
+   ],
+   "clothingMarkers": [
+    "rolling suitcase",
+    "work uniform",
+    "grocery bags"
+   ],
+   "activityMarkers": [
+    "commute",
+    "wait-bus",
+    "carry-groceries"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.4,
+    "label": "DERIVED",
+    "routesAndReasons": "Canada Line to Waterfront; housing-search + service trips north",
+    "peakArrivalHours": [
+     6,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0158
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "riley-park",
+   "name": "Riley Park",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 23680,
+   "stats2021": {
+    "change2016to2021Pct": 5,
+    "densityPerHa": 48,
+    "rentersPct": 43,
+    "mostCommonHome": "duplex"
+   },
+   "character": "Queen Elizabeth Park, Hillcrest, Main St south stretch",
+   "whoShowsUpOnTheBlock": [
+    "park visitor",
+    "Main St shopper",
+    "family resident"
+   ],
+   "clothingMarkers": [
+    "picnic blanket",
+    "running kit"
+   ],
+   "activityMarkers": [
+    "sit-watch",
+    "dog-walk",
+    "browse"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.5,
+    "label": "DERIVED",
+    "routesAndReasons": "Main St bus 3; park<->downtown day flow",
+    "peakArrivalHours": [
+     9,
+     13,
+     17
+    ],
+    "spawnOriginWeight": 0.0198
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "dunbar-southlands",
+   "name": "Dunbar-Southlands",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 21970,
+   "stats2021": {
+    "change2016to2021Pct": 3,
+    "densityPerHa": 26,
+    "rentersPct": 27,
+    "mostCommonHome": "detached house"
+   },
+   "character": "affluent west, 63% detached, Dunbar village, no SkyTrain",
+   "whoShowsUpOnTheBlock": [
+    "homeowner family",
+    "village shopper",
+    "school parent",
+    "golfer"
+   ],
+   "clothingMarkers": [
+    "golf polo",
+    "school uniform",
+    "rain jacket"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "dog-walk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.15,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 7/25 downtown; rare DTES appearance: events, jury/court, charity work",
+    "peakArrivalHours": [
+     8,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0059
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "arbutus-ridge",
+   "name": "Arbutus-Ridge",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 15305,
+   "stats2021": {
+    "change2016to2021Pct": 0,
+    "densityPerHa": 41,
+    "rentersPct": 41,
+    "mostCommonHome": "detached house"
+   },
+   "character": "oldest by 65+ share 25%, quiet west-side, Arbutus Greenway",
+   "whoShowsUpOnTheBlock": [
+    "senior resident",
+    "greenway cyclist",
+    "village shopper"
+   ],
+   "clothingMarkers": [
+    "walking poles",
+    "bike helmet",
+    "sun hat"
+   ],
+   "activityMarkers": [
+    "dog-walk",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.15,
+    "label": "DERIVED",
+    "routesAndReasons": "bus downtown; medical/service trips",
+    "peakArrivalHours": [
+     9,
+     13
+    ],
+    "spawnOriginWeight": 0.0059
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "kerrisdale",
+   "name": "Kerrisdale",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 14885,
+   "stats2021": {
+    "change2016to2021Pct": 7,
+    "densityPerHa": 24,
+    "rentersPct": 40,
+    "mostCommonHome": "detached house"
+   },
+   "character": "village high street West Boulevard, fifth 65+, leafy",
+   "whoShowsUpOnTheBlock": [
+    "senior shopper",
+    "family resident",
+    "cafe regular"
+   ],
+   "clothingMarkers": [
+    "cardigan",
+    "shopping trolley",
+    "umbrella"
+   ],
+   "activityMarkers": [
+    "browse",
+    "carry-groceries",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.2,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 41/43 to Oakridge/Canada Line; downtown day trips",
+    "peakArrivalHours": [
+     9,
+     13,
+     16
+    ],
+    "spawnOriginWeight": 0.0079
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "oakridge",
+   "name": "Oakridge",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 13755,
+   "stats2021": {
+    "change2016to2021Pct": 6,
+    "densityPerHa": 34,
+    "rentersPct": 43,
+    "mostCommonHome": "detached house"
+   },
+   "character": "mall/station rebuild zone, Cambie corridor transition",
+   "whoShowsUpOnTheBlock": [
+    "mall shopper",
+    "construction worker",
+    "Canada Line commuter"
+   ],
+   "clothingMarkers": [
+    "hi-vis vest",
+    "shopping bags"
+   ],
+   "activityMarkers": [
+    "queue",
+    "commute",
+    "hurry"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.35,
+    "label": "DERIVED",
+    "routesAndReasons": "Canada Line to Waterfront/Stadium; construction crews",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0138
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "strathcona",
+   "name": "Strathcona",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 13235,
+   "stats2021": {
+    "change2016to2021Pct": 5,
+    "densityPerHa": 34,
+    "rentersPct": 78,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "oldest residential, contains most of DTES, 78% renters, lowest canopy 9%, median HH income ~$43k (2020, secondary)",
+   "whoShowsUpOnTheBlock": [
+    "SRO resident",
+    "heritage-house neighbour",
+    "community gardener",
+    "senior",
+    "artist",
+    "service user"
+   ],
+   "clothingMarkers": [
+    "layered weather gear",
+    "garden tools",
+    "tote",
+    "cart"
+   ],
+   "activityMarkers": [
+    "linger",
+    "queue-neighbours",
+    "community-garden",
+    "push-cart"
+   ],
+   "dtesFlow": {
+    "strength0to1": 1.0,
+    "label": "DERIVED",
+    "routesAndReasons": "IS the block: residents, services, market, Oppenheimer",
+    "peakArrivalHours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "spawnOriginWeight": 0.0395
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "west-point-grey",
+   "name": "West Point Grey",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 12885,
+   "stats2021": {
+    "change2016to2021Pct": -1,
+    "densityPerHa": 29,
+    "rentersPct": 40,
+    "mostCommonHome": "detached house"
+   },
+   "character": "Point Grey Village W10th, Jericho/Locarno beaches, UBC-adjacent (campus not in city)",
+   "whoShowsUpOnTheBlock": [
+    "beachgoer",
+    "UBC student/staff",
+    "village shopper"
+   ],
+   "clothingMarkers": [
+    "beach towel",
+    "student backpack",
+    "bike"
+   ],
+   "activityMarkers": [
+    "sit-watch",
+    "browse",
+    "commute"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.2,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 4/14/99 east; students to downtown nightlife/Gastown",
+    "peakArrivalHours": [
+     8,
+     13,
+     20
+    ],
+    "spawnOriginWeight": 0.0079
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "south-cambie",
+   "name": "South Cambie",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 9850,
+   "stats2021": {
+    "change2016to2021Pct": 24,
+    "densityPerHa": 45,
+    "rentersPct": 42,
+    "mostCommonHome": "low-rise apartment"
+   },
+   "character": "fastest growth +24%, Cambie Corridor towers, hospital-adjacent",
+   "whoShowsUpOnTheBlock": [
+    "new condo resident",
+    "health worker",
+    "Canada Line commuter"
+   ],
+   "clothingMarkers": [
+    "scrubs",
+    "gym bag",
+    "coffee cup"
+   ],
+   "activityMarkers": [
+    "commute",
+    "hurry",
+    "phone-scroll"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.45,
+    "label": "DERIVED",
+    "routesAndReasons": "Canada Line; VGH/BC Children's<->DTES health flows",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0178
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "shaughnessy",
+   "name": "Shaughnessy",
+   "kind": "official-local-area",
+   "parentArea": null,
+   "population2021": 8205,
+   "stats2021": {
+    "change2016to2021Pct": -3,
+    "densityPerHa": 18,
+    "rentersPct": 28,
+    "mostCommonHome": "detached house"
+   },
+   "character": "extreme low density 18/ha, 65% detached, 41% canopy, no shopping street/library/community centre",
+   "whoShowsUpOnTheBlock": [
+    "homeowner",
+    "gardener/landscaper crew",
+    "dog walker (hired)",
+    "school parent"
+   ],
+   "clothingMarkers": [
+    "garden tools",
+    "dog leash cluster",
+    "school uniform"
+   ],
+   "activityMarkers": [
+    "dog-walk",
+    "enter-building"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.1,
+    "label": "DERIVED",
+    "routesAndReasons": "car/bus downtown; DTES appearance rare: events, philanthropy, court",
+    "peakArrivalHours": [
+     8,
+     15
+    ],
+    "spawnOriginWeight": 0.004
+   },
+   "label": "PROVEN stats (N01); character DERIVED"
+  },
+  {
+   "id": "gastown",
+   "name": "Gastown",
+   "kind": "district-subarea",
+   "parentArea": "downtown/strathcona edge",
+   "population2021": null,
+   "stats2021": null,
+   "character": "oldest townsite, Water St cobblestones, Steam Clock, tourists 11-19, restaurants/bars after 18, tech/design lofts, 39% aged 20-34 (secondary)",
+   "whoShowsUpOnTheBlock": [
+    "tourist with camera",
+    "tour group",
+    "office lunch crowd",
+    "bartender",
+    "loft resident",
+    "delivery driver"
+   ],
+   "clothingMarkers": [
+    "camera strap",
+    "souvenir bag",
+    "apron",
+    "laptop bag"
+   ],
+   "activityMarkers": [
+    "browse",
+    "queue",
+    "chat-cluster",
+    "hurry"
+   ],
+   "dtesFlow": {
+    "strength0to1": 1.0,
+    "label": "DERIVED",
+    "routesAndReasons": "adjacent: Water St footfall 31,700/day busiest block (telemetry T01); spill east past Main",
+    "peakArrivalHours": [
+     9,
+     12,
+     15,
+     19,
+     23
+    ],
+    "spawnOriginWeight": 0.0395
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "chinatown",
+   "name": "Chinatown",
+   "kind": "district-subarea",
+   "parentArea": "strathcona/downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "Pender/Keefer heritage, Millennium Gate, Cantonese seniors, clan associations, Dr Sun Yat-Sen Garden, 1,821 residents in city census area 2016",
+   "whoShowsUpOnTheBlock": [
+    "senior grocery shopper",
+    "garden visitor",
+    "bakery queue",
+    "association elder",
+    "new cafe-goer"
+   ],
+   "clothingMarkers": [
+    "grocery trolley",
+    "bakery box",
+    "sun hat",
+    "tai chi shoes"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "queue",
+    "sit-watch",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 1.0,
+    "label": "DERIVED",
+    "routesAndReasons": "inside DTES plan; seniors' daily circuits, festival surges (Lunar New Year)",
+    "peakArrivalHours": [
+     8,
+     11,
+     15,
+     18
+    ],
+    "spawnOriginWeight": 0.0395
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "oppenheimer-japantown",
+   "name": "Oppenheimer District / former Japantown",
+   "kind": "district-subarea",
+   "parentArea": "strathcona",
+   "population2021": null,
+   "stats2021": null,
+   "character": "Powell St, Oppenheimer Park, Japanese Canadian history + internment displacement, SROs, services",
+   "whoShowsUpOnTheBlock": [
+    "park regular",
+    "SRO resident",
+    "outreach worker",
+    "baseball/softball player",
+    "festival visitor (Powell St Fest)"
+   ],
+   "clothingMarkers": [
+    "ball glove",
+    "layered gear",
+    "outreach vest",
+    "festival happi (event)"
+   ],
+   "activityMarkers": [
+    "linger",
+    "sit-watch",
+    "queue-neighbours",
+    "peer-support"
+   ],
+   "dtesFlow": {
+    "strength0to1": 1.0,
+    "label": "DERIVED",
+    "routesAndReasons": "core block itself",
+    "peakArrivalHours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "spawnOriginWeight": 0.0395
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "victory-square",
+   "name": "Victory Square",
+   "kind": "district-subarea",
+   "parentArea": "downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "Cenotaph, courts nearby, office/hotel edge, protest/march assembly point",
+   "whoShowsUpOnTheBlock": [
+    "office worker",
+    "court attendee",
+    "marcher",
+    "hotel guest",
+    "busker audience"
+   ],
+   "clothingMarkers": [
+    "suit",
+    "protest sign",
+    "suitcase"
+   ],
+   "activityMarkers": [
+    "hurry",
+    "chat-cluster",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.9,
+    "label": "DERIVED",
+    "routesAndReasons": "west gateway: marches, court, transit transfers into Hastings",
+    "peakArrivalHours": [
+     8,
+     12,
+     17,
+     19
+    ],
+    "spawnOriginWeight": 0.0356
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "thornton-park",
+   "name": "Thornton Park / Main St station edge",
+   "kind": "district-subarea",
+   "parentArea": "strathcona/downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "Main St south of viaducts, Pacific Central Station, Science World edge",
+   "whoShowsUpOnTheBlock": [
+    "train/bus traveller",
+    "Science World family",
+    "commuter"
+   ],
+   "clothingMarkers": [
+    "rolling suitcase",
+    "kids' backpacks",
+    "ticket in hand"
+   ],
+   "activityMarkers": [
+    "queue",
+    "hurry",
+    "wait-bus"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.85,
+    "label": "DERIVED",
+    "routesAndReasons": "arrivals gateway: intercity bus/train newcomers walk north into DTES",
+    "peakArrivalHours": [
+     7,
+     12,
+     17,
+     21
+    ],
+    "spawnOriginWeight": 0.0336
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "industrial-lands",
+   "name": "Industrial Lands / port edge",
+   "kind": "district-subarea",
+   "parentArea": "strathcona/hastings-sunrise",
+   "population2021": null,
+   "stats2021": null,
+   "character": "rail yards, port, warehouses toward Clark; DTES jobs 21,105 total 2016, industrial 3,100",
+   "whoShowsUpOnTheBlock": [
+    "longshore/port worker",
+    "truck driver",
+    "warehouse crew",
+    "rail worker"
+   ],
+   "clothingMarkers": [
+    "hi-vis",
+    "steel toes",
+    "hard hat",
+    "lunch kit"
+   ],
+   "activityMarkers": [
+    "commute",
+    "smoke-break",
+    "hurry"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.8,
+    "label": "DERIVED",
+    "routesAndReasons": "shift-change flows through Hastings/Powell; truck routes",
+    "peakArrivalHours": [
+     5,
+     7,
+     15,
+     23
+    ],
+    "spawnOriginWeight": 0.0316
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "commercial-drive",
+   "name": "Commercial Drive / Little Italy",
+   "kind": "district-subarea",
+   "parentArea": "grandview-woodland",
+   "population2021": null,
+   "stats2021": null,
+   "character": "8-block Little Italy designated 2016, espresso bars, delis, record shops, Grandview Park, Italian Day hundreds of thousands (organizers)",
+   "whoShowsUpOnTheBlock": [
+    "espresso regular",
+    "deli elder",
+    "busker",
+    "activist",
+    "festival crowd"
+   ],
+   "clothingMarkers": [
+    "espresso cup",
+    "deli bag",
+    "guitar case"
+   ],
+   "activityMarkers": [
+    "linger",
+    "busk",
+    "chat-cluster",
+    "browse"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.8,
+    "label": "DERIVED",
+    "routesAndReasons": "bus 20 south-north; arts/service kinship with DTES",
+    "peakArrivalHours": [
+     9,
+     13,
+     18,
+     22
+    ],
+    "spawnOriginWeight": 0.0316
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "punjabi-market",
+   "name": "Punjabi Market",
+   "kind": "district-subarea",
+   "parentArea": "sunset",
+   "population2021": null,
+   "stats2021": null,
+   "character": "Main 48th-51st, since 1970, bilingual signs 1993, 75 businesses 40% South Asian-oriented 2023, wedding shopping, Vaisakhi/Nagar Kirtan",
+   "whoShowsUpOnTheBlock": [
+    "wedding-clothes shopper family",
+    "sweets-shop regular",
+    "elder",
+    "festival crowd"
+   ],
+   "clothingMarkers": [
+    "shopping bags",
+    "formal outfit garment bag",
+    "sweets box"
+   ],
+   "activityMarkers": [
+    "browse",
+    "carry-groceries",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.4,
+    "label": "DERIVED",
+    "routesAndReasons": "Main bus 3 north; family/service trips; festival season",
+    "peakArrivalHours": [
+     10,
+     13,
+     17
+    ],
+    "spawnOriginWeight": 0.0158
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "davie-village",
+   "name": "Davie Village",
+   "kind": "district-subarea",
+   "parentArea": "west-end",
+   "population2021": null,
+   "stats2021": null,
+   "character": "LGBTQ village, rainbow crosswalks, nightlife, dense renters",
+   "whoShowsUpOnTheBlock": [
+    "nightlife-goer",
+    "cafe regular",
+    "renter neighbour"
+   ],
+   "clothingMarkers": [
+    "evening outfit",
+    "coffee cup",
+    "small dog"
+   ],
+   "activityMarkers": [
+    "linger",
+    "chat-cluster",
+    "dog-walk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.6,
+    "label": "DERIVED",
+    "routesAndReasons": "nightlife cross-traffic to Gastown/Granville; walk/bus",
+    "peakArrivalHours": [
+     11,
+     17,
+     22,
+     1
+    ],
+    "spawnOriginWeight": 0.0237
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "yaletown",
+   "name": "Yaletown",
+   "kind": "district-subarea",
+   "parentArea": "downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "warehouse lofts -> condo/dining, seawall, dog-heavy",
+   "whoShowsUpOnTheBlock": [
+    "condo resident",
+    "patio diner",
+    "dog walker",
+    "seawall jogger"
+   ],
+   "clothingMarkers": [
+    "dog leash",
+    "patio sunglasses",
+    "running kit"
+   ],
+   "activityMarkers": [
+    "dog-walk",
+    "linger",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.6,
+    "label": "DERIVED",
+    "routesAndReasons": "seawall walk east to Science World/DTES edge; dining nights",
+    "peakArrivalHours": [
+     8,
+     13,
+     19
+    ],
+    "spawnOriginWeight": 0.0237
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "granville-entertainment",
+   "name": "Granville Entertainment District",
+   "kind": "district-subarea",
+   "parentArea": "downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "theatre row, bars/clubs, transit mall, late-night crowds",
+   "whoShowsUpOnTheBlock": [
+    "club-goer",
+    "theatre audience",
+    "transit rider",
+    "street performer"
+   ],
+   "clothingMarkers": [
+    "evening outfit",
+    "transit card",
+    "instrument case"
+   ],
+   "activityMarkers": [
+    "queue",
+    "chat-cluster",
+    "busk"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.85,
+    "label": "DERIVED",
+    "routesAndReasons": "night bus/SkyTrain; after-hours drift east along Hastings/Cordova",
+    "peakArrivalHours": [
+     17,
+     21,
+     23,
+     2
+    ],
+    "spawnOriginWeight": 0.0336
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "coal-harbour",
+   "name": "Coal Harbour / Canada Place",
+   "kind": "district-subarea",
+   "parentArea": "downtown",
+   "population2021": null,
+   "stats2021": null,
+   "character": "cruise terminal, convention centre, seawall, floatplanes",
+   "whoShowsUpOnTheBlock": [
+    "cruise passenger",
+    "conventioneer",
+    "seawall cyclist",
+    "hotel guest"
+   ],
+   "clothingMarkers": [
+    "lanyard badge",
+    "suitcase",
+    "camera"
+   ],
+   "activityMarkers": [
+    "hurry",
+    "browse",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.7,
+    "label": "DERIVED",
+    "routesAndReasons": "tourist walk Water St -> Gastown -> DTES edge; cruise days surge",
+    "peakArrivalHours": [
+     8,
+     11,
+     15,
+     18
+    ],
+    "spawnOriginWeight": 0.0277
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "false-creek-olympic-village",
+   "name": "False Creek / Olympic Village",
+   "kind": "district-subarea",
+   "parentArea": "mount-pleasant/fairview",
+   "population2021": null,
+   "stats2021": null,
+   "character": "seawall, Science World, condos, dragon boats, farmers market",
+   "whoShowsUpOnTheBlock": [
+    "seawall cyclist",
+    "market shopper",
+    "family resident",
+    "paddler"
+   ],
+   "clothingMarkers": [
+    "bike helmet",
+    "market tote",
+    "life jacket (event)"
+   ],
+   "activityMarkers": [
+    "browse",
+    "dog-walk",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.65,
+    "label": "DERIVED",
+    "routesAndReasons": "seawall/Main St north into DTES; event crowds",
+    "peakArrivalHours": [
+     9,
+     13,
+     17
+    ],
+    "spawnOriginWeight": 0.0257
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "crab-park-waterfront",
+   "name": "CRAB Park / waterfront",
+   "kind": "district-subarea",
+   "parentArea": "downtown/strathcona",
+   "population2021": null,
+   "stats2021": null,
+   "character": "portside lawn/beach, working port view, encampment history, community gatherings",
+   "whoShowsUpOnTheBlock": [
+    "picnicker",
+    "fisher",
+    "community gatherer",
+    "port watcher"
+   ],
+   "clothingMarkers": [
+    "fishing rod",
+    "picnic blanket",
+    "layered gear"
+   ],
+   "activityMarkers": [
+    "sit-watch",
+    "linger",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.95,
+    "label": "DERIVED",
+    "routesAndReasons": "north edge of block; daytime gathering, port shifts",
+    "peakArrivalHours": [
+     9,
+     13,
+     17
+    ],
+    "spawnOriginWeight": 0.0375
+   },
+   "label": "DERIVED; cited facts in character"
+  },
+  {
+   "id": "burnaby",
+   "name": "Burnaby (regional)",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "Expo/Millennium SkyTrain city; Metrotown, SFU",
+   "whoShowsUpOnTheBlock": [
+    "SkyTrain commuter",
+    "student",
+    "mall worker"
+   ],
+   "clothingMarkers": [
+    "backpack",
+    "transit card"
+   ],
+   "activityMarkers": [
+    "commute",
+    "hurry"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.6,
+    "label": "DERIVED",
+    "routesAndReasons": "Expo Line to Stadium-Chinatown/Waterfront daily",
+    "peakArrivalHours": [
+     7,
+     12,
+     17,
+     22
+    ],
+    "spawnOriginWeight": 0.0237
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "surrey-delta",
+   "name": "Surrey/Delta (regional)",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "largest South Asian population shift destination since 1980s; SkyTrain terminus",
+   "whoShowsUpOnTheBlock": [
+    "commuter",
+    "family visitor",
+    "Vaisakhi traveller"
+   ],
+   "clothingMarkers": [
+    "transit card",
+    "shopping bags"
+   ],
+   "activityMarkers": [
+    "commute",
+    "queue"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.55,
+    "label": "DERIVED",
+    "routesAndReasons": "Expo Line; Punjabi Market kinship, services, events",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0217
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond (regional)",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "satellite Chinatown since 1970s, Canada Line, airport",
+   "whoShowsUpOnTheBlock": [
+    "Canada Line commuter",
+    "elder visiting Chinatown",
+    "airport worker"
+   ],
+   "clothingMarkers": [
+    "grocery trolley",
+    "suitcase"
+   ],
+   "activityMarkers": [
+    "carry-groceries",
+    "commute"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.5,
+    "label": "DERIVED",
+    "routesAndReasons": "Canada Line + walk; Chinatown family/association circuits",
+    "peakArrivalHours": [
+     8,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0198
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "north-shore",
+   "name": "North Vancouver/West Vancouver (regional)",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "SeaBus to Waterfront, mountains",
+   "whoShowsUpOnTheBlock": [
+    "SeaBus commuter",
+    "hiker",
+    "tourist"
+   ],
+   "clothingMarkers": [
+    "hiking boots",
+    "transit card"
+   ],
+   "activityMarkers": [
+    "commute",
+    "browse"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.45,
+    "label": "DERIVED",
+    "routesAndReasons": "SeaBus->Waterfront->Gastown walk",
+    "peakArrivalHours": [
+     7,
+     12,
+     17
+    ],
+    "spawnOriginWeight": 0.0178
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "ubc-point-grey-campus",
+   "name": "UBC / University Endowment Lands",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "campus not in city; 99 B-Line busiest bus route in North America claim (secondary)",
+   "whoShowsUpOnTheBlock": [
+    "student",
+    "faculty",
+    "visitor"
+   ],
+   "clothingMarkers": [
+    "student backpack",
+    "bike"
+   ],
+   "activityMarkers": [
+    "commute",
+    "chat-cluster"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.4,
+    "label": "DERIVED",
+    "routesAndReasons": "99/14/4 buses; nightlife, research/service placements in DTES",
+    "peakArrivalHours": [
+     8,
+     13,
+     20
+    ],
+    "spawnOriginWeight": 0.0158
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "rest-of-bc-canada",
+   "name": "Rest of BC / Canada (migration origin)",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "documented DTES in-migration: cohort in DTES rose 17%->52% over 10y (BMJ Open 2016, n=433); SRO tenants 93% born Canada, 13% born Vancouver (2013, secondary); turnover 15-20%/yr (VCH, secondary)",
+   "whoShowsUpOnTheBlock": [
+    "new arrival with bags",
+    "service-seeker",
+    "returning resident",
+    "seasonal worker"
+   ],
+   "clothingMarkers": [
+    "duffel/backpack",
+    "layered weather gear",
+    "paperwork folder"
+   ],
+   "activityMarkers": [
+    "queue",
+    "linger",
+    "wait-bus",
+    "peer-support"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.9,
+    "label": "DERIVED",
+    "routesAndReasons": "concentrated services + SRO housing draw; trajectories: 47.8% stay, 21.5% early out, 20.1% late out, 10.6% frequent revisit (2019 cohorts)",
+    "peakArrivalHours": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "spawnOriginWeight": 0.0356
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  },
+  {
+   "id": "visitors-international",
+   "name": "International visitors",
+   "kind": "regional-origin",
+   "parentArea": null,
+   "population2021": null,
+   "stats2021": null,
+   "character": "cruise, conventions, Gastown/Chinatown tourism",
+   "whoShowsUpOnTheBlock": [
+    "tourist",
+    "tour group",
+    "conventioneer"
+   ],
+   "clothingMarkers": [
+    "camera",
+    "souvenir bag",
+    "lanyard"
+   ],
+   "activityMarkers": [
+    "browse",
+    "queue",
+    "sit-watch"
+   ],
+   "dtesFlow": {
+    "strength0to1": 0.65,
+    "label": "DERIVED",
+    "routesAndReasons": "Canada Place/Gastown/Chinatown circuits spill onto Hastings",
+    "peakArrivalHours": [
+     9,
+     13,
+     17,
+     20
+    ],
+    "spawnOriginWeight": 0.0257
+   },
+   "label": "DERIVED; cited facts in character/flow"
+  }
+ ]
+}
