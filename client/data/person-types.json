@@ -1,0 +1,4315 @@
+{
+ "schema": "skidz-person-types/1",
+ "generated": "2026-12-31",
+ "extends": "client/data/npc-ontology.json (27 roles/26 behaviours/8 zones) + telemetry-zones.json (30 zones) + proc-people.js (20 proc roles, 27 models, layer clothing) + loot-tables.json (22 role tables) + combat-feel/enemy-ai roles",
+ "dignity": "Archetypes are roles/situations anyone can be in, never ethnicity/nationality/gender classes. Residents, shelter/SRO/youth/elder types are civilians: flee/aid/protected, never enemy spawns. Hostile mapping only for existing game antagonist roles (law/security/bouncer/hustler/dealer). Barks written with the person, not at them.",
+ "sources": [
+  "City of Vancouver DTES Local Area Plan boards (older population, 22% seniors, immigrant + artist communities, ~20k jobs)",
+  "City of Vancouver Downtown East study area factsheet 2020 (15,105 jobs 2016, informal economy: binning/street vending)",
+  "DTES Plan newsletter Dec 2019 (21,105 jobs; Gastown 5,035; Victory Square 4,680)",
+  "Pivot Legal street-vending (survival vending, Street Market Society)",
+  "UBC Learning Exchange DTES overview (Chinatown/Gastown/Victory Square/Strathcona/Oppenheimer)",
+  "telemetry-zones.json receipts (transit/market/nightlife counts)"
+ ],
+ "count": 79,
+ "categories": {
+  "resident": 14,
+  "outreach": 5,
+  "health": 3,
+  "faith": 2,
+  "transit": 5,
+  "visitor": 6,
+  "student": 3,
+  "family": 4,
+  "worker": 10,
+  "market": 5,
+  "artist": 3,
+  "nightlife": 6,
+  "active": 5,
+  "youth": 2,
+  "authority": 3,
+  "street": 3
+ },
+ "types": [
+  {
+   "id": "sro-longtimer",
+   "label": "SRO long-timer",
+   "category": "resident",
+   "ontologyRole": "elder",
+   "procRole": "elder",
+   "zones": [
+    "cordova-sro",
+    "hastings-100block",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     23
+    ],
+    "peakHours": [
+     9,
+     12,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "elder/elder",
+     "sprite/grandma"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "boots_brown",
+     "toque_red"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "sit-watch",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Thirty years in that room. Rent's rent.",
+    "Elevator's down again. Stairs it is.",
+    "You get used to the hallway opera."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "sro_resident"
+   },
+   "weight": 9
+  },
+  {
+   "id": "sro-new-tenant",
+   "label": "SRO new tenant",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "cordova-sro",
+    "hastings-jackson-heatley"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     22
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor",
+     "sprite/side"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "carry-groceries",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Still learning which key is which.",
+    "Room's small. Mine though.",
+    "Where's the laundry that actually works?"
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "sro_resident"
+   },
+   "weight": 6
+  },
+  {
+   "id": "shelter-regular",
+   "label": "Shelter regular",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "shelter-thornton",
+    "main-hastings",
+    "hastings-100block"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     23
+    ],
+    "peakHours": [
+     6,
+     17,
+     21
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian",
+     "sprite/down"
+    ],
+    "layers": [
+     "parka_green",
+     "track_grey",
+     "boots_brown",
+     "hood_grey"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "linger",
+    "sit-watch"
+   ],
+   "barks": [
+    "Bed list opens when it opens.",
+    "Keep your stuff close, keep your head up.",
+    "Coffee line moves faster than it looks."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "queue-anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 7
+  },
+  {
+   "id": "shelter-first-night",
+   "label": "Shelter first-nighter",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "shelter-thornton",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     15,
+     23
+    ],
+    "peakHours": [
+     17,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/rain_commuter"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "shoes_black",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "wander",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Is this the right door?",
+    "Just need one night to think.",
+    "Thanks. Really."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1",
+    "lane": "sidewalk",
+    "vector": "hesitant"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 3
+  },
+  {
+   "id": "bench-regular",
+   "label": "Bench regular",
+   "category": "resident",
+   "ontologyRole": "elder",
+   "procRole": "regular",
+   "zones": [
+    "powell-oppenheimer",
+    "main-hastings",
+    "crab-park"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     21
+    ],
+    "peakHours": [
+     11,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "elder/elder"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "boots_brown",
+     "hair_bun_grey"
+    ]
+   },
+   "behaviours": [
+    "sit-watch",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "This bench has seniority. So do I.",
+    "Pigeons run a tight ship here.",
+    "Sit. World comes to you."
+   ],
+   "herd": {
+    "speedMps": 0.7,
+    "groupSize": "1-3",
+    "lane": "park",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "bench_regular"
+   },
+   "weight": 7
+  },
+  {
+   "id": "corner-local",
+   "label": "Corner local",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "main-hastings",
+    "hastings-100block",
+    "hastings-market-0-300"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     24
+    ],
+    "peakHours": [
+     12,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor",
+     "pedestrians/punk"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "cross-street"
+   ],
+   "barks": [
+    "Corner's been quiet. Suspiciously quiet.",
+    "Everyone's cousin today.",
+    "Mind the puddle, it's load-bearing."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "2-4",
+    "lane": "sidewalk",
+    "vector": "cluster"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "corner_local"
+   },
+   "weight": 8
+  },
+  {
+   "id": "strathcona-neighbour",
+   "label": "Strathcona neighbour",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "union-strathcona",
+    "hastings-campbell-clark"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     22
+    ],
+    "peakHours": [
+     8,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor",
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "runners_white",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "dog-walk",
+    "carry-groceries",
+    "commute"
+   ],
+   "barks": [
+    "Garden's winning against the slugs. Barely.",
+    "Heritage house, modern plumbing dreams.",
+    "Block party planning starts in February."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 8
+  },
+  {
+   "id": "chinatown-grandmother",
+   "label": "Chinatown grandmother",
+   "category": "resident",
+   "ontologyRole": "grandmother",
+   "procRole": "grandmother",
+   "zones": [
+    "pender-chinatown",
+    "keefer-main",
+    "union-strathcona"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     19
+    ],
+    "peakHours": [
+     8,
+     11,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "church/eileen",
+     "sprite/grandma"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "shoes_black",
+     "hair_bun_grey",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "browse",
+    "carry-groceries",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Greens first, then everything else.",
+    "That price was better last week.",
+    "Eat. You look like a coat rack."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "shop-loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "grandmother"
+   },
+   "weight": 8
+  },
+  {
+   "id": "rooming-house-elder",
+   "label": "Rooming-house elder",
+   "category": "resident",
+   "ontologyRole": "elder",
+   "procRole": "elder",
+   "zones": [
+    "hastings-jackson-heatley",
+    "powell-japan-town"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     20
+    ],
+    "peakHours": [
+     9,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "elder/elder"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "specs"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "sit-watch",
+    "wander"
+   ],
+   "barks": [
+    "Building's older than both of us.",
+    "Tea at four. Non-negotiable.",
+    "I remember when this was all fish shops."
+   ],
+   "herd": {
+    "speedMps": 0.8,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "sro_resident"
+   },
+   "weight": 5
+  },
+  {
+   "id": "co-op-parent",
+   "label": "Co-op parent",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "union-strathcona",
+    "crab-park"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     21
+    ],
+    "peakHours": [
+     8,
+     15,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper",
+     "skin/neighbor"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "carry-groceries",
+    "hurry",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Snack economy runs this household.",
+    "Park, then homework, then collapse.",
+    "Someone traded a shoe at school again."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "2-4",
+    "lane": "sidewalk",
+    "vector": "school-run"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 6
+  },
+  {
+   "id": "alley-cat-feeder",
+   "label": "Alley cat feeder",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "hastings-jackson-heatley",
+    "cordova-sro"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     8
+    ],
+    "peakHours": [
+     6
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "track_grey",
+     "boots_brown",
+     "toque_red"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "linger"
+   ],
+   "barks": [
+    "Cats keep a schedule. I keep theirs.",
+    "Not mine. Everyone's.",
+    "Shh. Breakfast diplomacy."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "1",
+    "lane": "alley",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "corner_local"
+   },
+   "weight": 2
+  },
+  {
+   "id": "newcomer-settling",
+   "label": "Newcomer settling in",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "pender-chinatown",
+    "union-strathcona",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     21
+    ],
+    "peakHours": [
+     10,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/rain_commuter",
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "browse",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Still translating the bus map in my head.",
+    "Found the good bakery. Day improved.",
+    "Home is a work in progress."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "explore"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "outreach-worker",
+   "label": "Outreach worker",
+   "category": "outreach",
+   "ontologyRole": "shelter-staff",
+   "procRole": "outreach",
+   "zones": [
+    "main-hastings",
+    "hastings-100block",
+    "gore-pender-services"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     23
+    ],
+    "peakHours": [
+     10,
+     16,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "church/eileen",
+     "skin/church"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "Water? Socks? No lecture attached.",
+    "You good? Actually good?",
+    "Clinic's open till late tonight."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "patrol-loop"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 6
+  },
+  {
+   "id": "peer-outreach",
+   "label": "Peer outreach worker",
+   "category": "outreach",
+   "ontologyRole": "shelter-staff",
+   "procRole": "outreach",
+   "zones": [
+    "main-hastings",
+    "hastings-market-0-300",
+    "powell-oppenheimer"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     24
+    ],
+    "peakHours": [
+     12,
+     19
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor",
+     "pedestrians/punk"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "wander"
+   ],
+   "barks": [
+    "Been there. No judgment, just supplies.",
+    "Narcan's in the kit if anyone needs.",
+    "Check on your people, yeah?"
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "patrol-loop"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 6
+  },
+  {
+   "id": "clinic-nurse",
+   "label": "Clinic nurse",
+   "category": "health",
+   "ontologyRole": "clinic-staff",
+   "procRole": "outreach",
+   "zones": [
+    "gore-pender-services",
+    "heatley-services"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     19
+    ],
+    "peakHours": [
+     9,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/church"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black",
+     "specs"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "commute",
+    "smoke-break"
+   ],
+   "barks": [
+    "Flu shots, no appointment, five minutes.",
+    "Hydrate. Yes, you too.",
+    "Shift change in twenty."
+   ],
+   "herd": {
+    "speedMps": 1.5,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "shift"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 4
+  },
+  {
+   "id": "harm-reduction-staff",
+   "label": "Harm-reduction site staff",
+   "category": "health",
+   "ontologyRole": "clinic-staff",
+   "procRole": "outreach",
+   "zones": [
+    "gore-pender-services",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     24
+    ],
+    "peakHours": [
+     12,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian",
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "pants_black",
+     "runners_white",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "queue"
+   ],
+   "barks": [
+    "Clean supplies, zero sermons.",
+    "Washroom's that way, take your time.",
+    "You matter. Next question."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-2",
+    "lane": "doorway",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 4
+  },
+  {
+   "id": "shelter-staff",
+   "label": "Shelter staff",
+   "category": "outreach",
+   "ontologyRole": "shelter-staff",
+   "procRole": "outreach",
+   "zones": [
+    "shelter-thornton",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     24
+    ],
+    "peakHours": [
+     7,
+     17,
+     22
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/church",
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "boots_brown"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "linger",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Dinner's at six, beds after.",
+    "Lost and found has your jacket, probably.",
+    "One rule: everybody eats."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-3",
+    "lane": "doorway",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 4
+  },
+  {
+   "id": "food-line-volunteer",
+   "label": "Food-line volunteer",
+   "category": "outreach",
+   "ontologyRole": "food-trust-volunteer",
+   "procRole": "outreach",
+   "zones": [
+    "hastings-100block",
+    "powell-oppenheimer",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     20
+    ],
+    "peakHours": [
+     11,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "church/eileen"
+    ],
+    "layers": [
+     "tee_white",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Seconds if there's seconds.",
+    "Soup's actually good today.",
+    "No forms. Just food."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "queue-anchor"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "faith-volunteer",
+   "label": "Faith-community volunteer",
+   "category": "faith",
+   "ontologyRole": "food-trust-volunteer",
+   "procRole": "outreach",
+   "zones": [
+    "powell-japan-town",
+    "hastings-jackson-heatley",
+    "pender-chinatown"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     20
+    ],
+    "peakHours": [
+     10,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "church/eileen",
+     "skin/church"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "carry-groceries"
+   ],
+   "barks": [
+    "Coffee's hot, chairs are free.",
+    "No pitch. Just breakfast.",
+    "Temple garden's open to sit in."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "2-4",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "temple-keeper",
+   "label": "Temple / shrine keeper",
+   "category": "faith",
+   "ontologyRole": "elder",
+   "procRole": "elder",
+   "zones": [
+    "pender-chinatown",
+    "powell-japan-town"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     18
+    ],
+    "peakHours": [
+     8,
+     12
+    ]
+   },
+   "clothing": {
+    "models": [
+     "elder/elder",
+     "church/eileen"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "sit-watch"
+   ],
+   "barks": [
+    "Incense first, errands after.",
+    "Quiet is also a service.",
+    "Mind the step, it's older than the city."
+   ],
+   "herd": {
+    "speedMps": 0.8,
+    "groupSize": "1-2",
+    "lane": "doorway",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "grandmother"
+   },
+   "weight": 2
+  },
+  {
+   "id": "street-nurse-runner",
+   "label": "Street nurse / medic runner",
+   "category": "health",
+   "ontologyRole": "clinic-staff",
+   "procRole": "outreach",
+   "zones": [
+    "hastings-bus-corridor",
+    "main-hastings",
+    "gore-pender-services"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     24
+    ],
+    "peakHours": [
+     14,
+     21
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "pants_black",
+     "runners_white",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "wander",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Coming through \u2014 medic.",
+    "Sit down, let me look.",
+    "Ambulance is already called, breathe with me."
+   ],
+   "herd": {
+    "speedMps": 1.6,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "response"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "outreach_worker"
+   },
+   "weight": 3
+  },
+  {
+   "id": "library-outreach",
+   "label": "Library / learning-exchange tutor",
+   "category": "outreach",
+   "ontologyRole": "corner-library-exchanger",
+   "procRole": "student",
+   "zones": [
+    "main-hastings",
+    "abbott-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     20
+    ],
+    "peakHours": [
+     13,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white",
+     "specs",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Resume clinic Thursday, bring the messy draft.",
+    "That book changed my whole year.",
+    "Wifi password's on the board."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "uni_kid"
+   },
+   "weight": 3
+  },
+  {
+   "id": "bus-commuter",
+   "label": "Bus commuter (Hastings corridor)",
+   "category": "transit",
+   "ontologyRole": "transit-passenger",
+   "procRole": "commuter",
+   "zones": [
+    "hastings-bus-corridor",
+    "cambie-hastings",
+    "clark-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     24
+    ],
+    "peakHours": [
+     7,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/transit_passenger_rain",
+     "pedestrians/rain_commuter"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "pants_black",
+     "shoes_black",
+     "hood_grey"
+    ]
+   },
+   "behaviours": [
+    "wait-bus",
+    "phone-scroll",
+    "hurry"
+   ],
+   "barks": [
+    "Ninety-second headways, my foot.",
+    "Tap in, zone out.",
+    "This bus knows my whole biography."
+   ],
+   "herd": {
+    "speedMps": 1.5,
+    "groupSize": "1-3",
+    "lane": "transit",
+    "vector": "corridor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 10
+  },
+  {
+   "id": "skytrain-commuter",
+   "label": "SkyTrain commuter",
+   "category": "transit",
+   "ontologyRole": "transit-passenger",
+   "procRole": "commuter",
+   "zones": [
+    "waterfront-station",
+    "stadium-chinatown-station",
+    "main-science-world"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     24
+    ],
+    "peakHours": [
+     7,
+     8,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/transit_passenger_commercial"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "wait-bus",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Train's in two. Sprint math engaged.",
+    "Escalator etiquette is a contact sport.",
+    "Coffee's doing the heavy lifting."
+   ],
+   "herd": {
+    "speedMps": 1.6,
+    "groupSize": "1-4",
+    "lane": "transit",
+    "vector": "pulse"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 10
+  },
+  {
+   "id": "bus-driver-offduty",
+   "label": "Bus driver (off duty)",
+   "category": "transit",
+   "ontologyRole": "bus-driver",
+   "procRole": "worker",
+   "zones": [
+    "hastings-bus-corridor",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     23
+    ],
+    "peakHours": [
+     6,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/delivery_worker_cedar"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "wait-bus",
+    "smoke-break",
+    "chat-cluster"
+   ],
+   "barks": [
+    "I drive it, I don't have to like the schedule.",
+    "Wave at the operator. We notice.",
+    "Rain plus Hastings equals poetry. Bad poetry."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-2",
+    "lane": "transit",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 2
+  },
+  {
+   "id": "seabus-traveller",
+   "label": "SeaBus / ferry traveller",
+   "category": "transit",
+   "ontologyRole": "transit-passenger",
+   "procRole": "commuter",
+   "zones": [
+    "waterfront-station",
+    "alexander-waterfront"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     23
+    ],
+    "peakHours": [
+     8,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/rain_commuter"
+    ],
+    "layers": [
+     "parka_green",
+     "jeans",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "linger",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Missed it by a coffee sip.",
+    "Harbour view tax: worth it.",
+    "North Shore weather is a rumour until you land."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "1-3",
+    "lane": "waterfront",
+    "vector": "pulse"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "night-bus-rider",
+   "label": "Night-bus rider",
+   "category": "transit",
+   "ontologyRole": "transit-passenger",
+   "procRole": "nightlife",
+   "zones": [
+    "hastings-bus-corridor",
+    "georgia-main",
+    "cambie-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     0,
+     5
+    ],
+    "peakHours": [
+     1,
+     3
+    ]
+   },
+   "clothing": {
+    "models": [
+     "nightlife/nightlife_regular",
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "boots_brown",
+     "toque_red"
+    ]
+   },
+   "behaviours": [
+    "wait-bus",
+    "linger",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Night bus is a rolling confession booth.",
+    "Almost home. Almost counts.",
+    "Driver's seen everything twice."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-3",
+    "lane": "transit",
+    "vector": "corridor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "suburban-visitor",
+   "label": "Suburban visitor (SkyTrain in)",
+   "category": "visitor",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "stadium-chinatown-station",
+    "gastown-water-st",
+    "main-science-world"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     23
+    ],
+    "peakHours": [
+     12,
+     19
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "browse",
+    "wander",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Parking downtown is a scam, train wins.",
+    "Game first, noodles after.",
+    "Wait, this street turns into what?"
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "explore"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 6
+  },
+  {
+   "id": "event-crowd-fan",
+   "label": "Event crowd fan",
+   "category": "visitor",
+   "ontologyRole": "nightlife",
+   "procRole": "crew",
+   "zones": [
+    "stadium-chinatown-station",
+    "georgia-main",
+    "nightlife-chinatown"
+   ],
+   "schedule": {
+    "activeHours": [
+     16,
+     24
+    ],
+    "peakHours": [
+     18,
+     22
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/nightlife",
+     "pedestrians/skater"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "hurry",
+    "linger"
+   ],
+   "barks": [
+    "Section 112 energy, let's go.",
+    "Win or lose, dumplings after.",
+    "That ref owes me money emotionally."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "3-8",
+    "lane": "sidewalk",
+    "vector": "surge"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "concert-goer",
+   "label": "Concert / theatre goer",
+   "category": "visitor",
+   "ontologyRole": "nightlife",
+   "procRole": "nightlife",
+   "zones": [
+    "nightlife-gastown",
+    "gastown-water-st",
+    "abbott-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     17,
+     24
+    ],
+    "peakHours": [
+     19,
+     23
+    ]
+   },
+   "clothing": {
+    "models": [
+     "nightlife/nightlife_regular"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "queue"
+   ],
+   "barks": [
+    "Encore better be the good song.",
+    "Coat check line is the real show.",
+    "Heard it here first, telling everyone."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "2-4",
+    "lane": "sidewalk",
+    "vector": "surge"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "gastown-tourist",
+   "label": "Gastown tourist",
+   "category": "visitor",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "gastown-steam-clock",
+    "gastown-water-st",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     22
+    ],
+    "peakHours": [
+     11,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "tee_white",
+     "shorts_khaki",
+     "runners_white",
+     "shades",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "browse",
+    "wander",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Steam clock o'clock!",
+    "Cobblestones: charming, ankle-hostile.",
+    "Souvenir budget already deceased."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "photo-loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 8
+  },
+  {
+   "id": "cruise-passenger",
+   "label": "Cruise passenger ashore",
+   "category": "visitor",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "waterfront-station",
+    "alexander-waterfront",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     20
+    ],
+    "peakHours": [
+     10,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_logo",
+     "shorts_khaki",
+     "runners_white",
+     "shades"
+    ]
+   },
+   "behaviours": [
+    "browse",
+    "wander",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Ship leaves at five, panic at four.",
+    "Everything here is uphill from the dock.",
+    "Bought a toque. In July. No regrets."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "2-6",
+    "lane": "waterfront",
+    "vector": "photo-loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "walking-tour-group",
+   "label": "Walking-tour group member",
+   "category": "visitor",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "gastown-steam-clock",
+    "pender-chinatown",
+    "powell-japan-town"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     19
+    ],
+    "peakHours": [
+     11,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "wander"
+   ],
+   "barks": [
+    "Guide said this alley has a whole novel in it.",
+    "Photo, then catch up, repeat.",
+    "History hits different on foot."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "5-12",
+    "lane": "sidewalk",
+    "vector": "guided"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 3
+  },
+  {
+   "id": "downtown-student",
+   "label": "Downtown campus student",
+   "category": "student",
+   "ontologyRole": "pedestrian",
+   "procRole": "student",
+   "zones": [
+    "abbott-hastings",
+    "cambie-hastings",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     22
+    ],
+    "peakHours": [
+     9,
+     13,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian",
+     "pedestrians/skater"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white",
+     "backpack_grey",
+     "specs"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "phone-scroll",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Lecture, shift, essay, repeat.",
+    "Library seat wars are real.",
+    "Noodle budget is a personality now."
+   ],
+   "herd": {
+    "speedMps": 1.5,
+    "groupSize": "1-4",
+    "lane": "sidewalk",
+    "vector": "campus"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "uni_kid"
+   },
+   "weight": 8
+  },
+  {
+   "id": "international-student",
+   "label": "International student",
+   "category": "student",
+   "ontologyRole": "pedestrian",
+   "procRole": "student",
+   "zones": [
+    "stadium-chinatown-station",
+    "pender-chinatown",
+    "abbott-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     23
+    ],
+    "peakHours": [
+     10,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "tee_white",
+     "jeans",
+     "runners_white",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "browse",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Video call home, then dumplings.",
+    "Transit pass is my superpower.",
+    "Rain jacket was the best purchase."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "explore"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "uni_kid"
+   },
+   "weight": 6
+  },
+  {
+   "id": "art-student",
+   "label": "Art / animation student",
+   "category": "student",
+   "ontologyRole": "young-artist-painting",
+   "procRole": "student",
+   "zones": [
+    "gastown-water-st",
+    "union-strathcona",
+    "abbott-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     24
+    ],
+    "peakHours": [
+     11,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/punk",
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_logo",
+     "track_grey",
+     "runners_white",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "browse",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Portfolio's due, sleep is theoretical.",
+    "That brickwork is a masterclass.",
+    "Render farm ate my weekend."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "studio"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "uni_kid"
+   },
+   "weight": 5
+  },
+  {
+   "id": "school-kid-crew",
+   "label": "School kid crew (with adults nearby)",
+   "category": "family",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "union-strathcona",
+    "crab-park",
+    "powell-oppenheimer"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     18
+    ],
+    "peakHours": [
+     8,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "shorts_khaki",
+     "runners_white",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "hurry",
+    "wander"
+   ],
+   "barks": [
+    "Race you to the gate!",
+    "Trade you at lunch, no takebacks.",
+    "Field trip energy!"
+   ],
+   "herd": {
+    "speedMps": 1.6,
+    "groupSize": "3-8",
+    "lane": "sidewalk",
+    "vector": "school-run"
+   },
+   "combat": {
+    "role": "protected",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "tech-office-worker",
+   "label": "Tech / office worker",
+   "category": "worker",
+   "ontologyRole": "pedestrian",
+   "procRole": "worker",
+   "zones": [
+    "gastown-water-st",
+    "abbott-hastings",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     20
+    ],
+    "peakHours": [
+     8,
+     12,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/transit_passenger_commercial"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "phone-scroll",
+    "commute"
+   ],
+   "barks": [
+    "Standup in five, coffee in hand, alive.",
+    "Loft office, heritage bricks, modern deadlines.",
+    "Deploy Friday? Absolutely not."
+   ],
+   "herd": {
+    "speedMps": 1.6,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "office"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 8
+  },
+  {
+   "id": "restaurant-cook",
+   "label": "Restaurant cook (off shift)",
+   "category": "worker",
+   "ontologyRole": "delivery-worker",
+   "procRole": "worker",
+   "zones": [
+    "pender-chinatown",
+    "nightlife-chinatown",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     10,
+     24
+    ],
+    "peakHours": [
+     15,
+     23
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "tee_white",
+     "pants_black",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "smoke-break",
+    "chat-cluster",
+    "hurry"
+   ],
+   "barks": [
+    "Family meal was the real menu.",
+    "Knives sharp, feet dead.",
+    "Service survived. Barely. Beautifully."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-3",
+    "lane": "alley",
+    "vector": "shift"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 6
+  },
+  {
+   "id": "server-bartender",
+   "label": "Server / bartender",
+   "category": "worker",
+   "ontologyRole": "nightlife",
+   "procRole": "nightlife",
+   "zones": [
+    "nightlife-gastown",
+    "nightlife-chinatown",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     11,
+     3
+    ],
+    "peakHours": [
+     17,
+     23
+    ]
+   },
+   "clothing": {
+    "models": [
+     "nightlife/nightlife_regular",
+     "skin/nightlife"
+    ],
+    "layers": [
+     "tee_logo",
+     "pants_black",
+     "shoes_black"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "chat-cluster",
+    "smoke-break"
+   ],
+   "barks": [
+    "Tip your people, we're people.",
+    "Last call is a suggestion I enforce.",
+    "Regulars' orders memorized, names loading."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "shift"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 6
+  },
+  {
+   "id": "delivery-rider",
+   "label": "Delivery rider",
+   "category": "worker",
+   "ontologyRole": "delivery-worker",
+   "procRole": "delivery",
+   "zones": [
+    "hastings-bus-corridor",
+    "pender-chinatown",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     24
+    ],
+    "peakHours": [
+     12,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/delivery_worker_rush",
+     "pedestrians/helmet_cyclist"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "track_grey",
+     "runners_white",
+     "backpack_red"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "cross-street",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Two minutes away, spiritually.",
+    "Gate code roulette again.",
+    "Rain's just extra seasoning."
+   ],
+   "herd": {
+    "speedMps": 2.2,
+    "groupSize": "1",
+    "lane": "bike-lane",
+    "vector": "delivery"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 7
+  },
+  {
+   "id": "courier-driver",
+   "label": "Courier / trades van driver",
+   "category": "worker",
+   "ontologyRole": "delivery-worker",
+   "procRole": "delivery",
+   "zones": [
+    "prior-terminal",
+    "hastings-campbell-clark",
+    "alexander-waterfront"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     19
+    ],
+    "peakHours": [
+     8,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/delivery_worker_cedar"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "carry-groceries",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Loading zone is a state of mind.",
+    "Sign here, initial there, freedom.",
+    "Traffic's a group project nobody chose."
+   ],
+   "herd": {
+    "speedMps": 1.5,
+    "groupSize": "1-2",
+    "lane": "curb",
+    "vector": "delivery"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "port-worker",
+   "label": "Port / rail worker",
+   "category": "worker",
+   "ontologyRole": "delivery-worker",
+   "procRole": "worker",
+   "zones": [
+    "alexander-waterfront",
+    "prior-terminal",
+    "crab-park"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     23
+    ],
+    "peakHours": [
+     6,
+     14,
+     22
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "boots_brown",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "commute",
+    "chat-cluster",
+    "carry-groceries"
+   ],
+   "barks": [
+    "Shift whistle runs my calendar.",
+    "Harbour's honest work, honest weather.",
+    "Coffee strong enough to file paperwork."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-3",
+    "lane": "waterfront",
+    "vector": "shift"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "construction-worker",
+   "label": "Construction worker",
+   "category": "worker",
+   "ontologyRole": "delivery-worker",
+   "procRole": "worker",
+   "zones": [
+    "abbott-hastings",
+    "georgia-main",
+    "hastings-campbell-clark"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     18
+    ],
+    "peakHours": [
+     7,
+     12,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/delivery_worker_rush"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "jeans",
+     "boots_brown",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "chat-cluster",
+    "carry-groceries"
+   ],
+   "barks": [
+    "Crane's up, skyline's changing.",
+    "Lunch truck diplomacy at noon.",
+    "Hard hat hair, don't care."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "2-6",
+    "lane": "sidewalk",
+    "vector": "site"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 6
+  },
+  {
+   "id": "cleaner-night-shift",
+   "label": "Night-shift cleaner",
+   "category": "worker",
+   "ontologyRole": "pedestrian",
+   "procRole": "worker",
+   "zones": [
+    "abbott-hastings",
+    "gastown-water-st",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     18,
+     6
+    ],
+    "peakHours": [
+     22,
+     2
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "pants_black",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "commute",
+    "linger",
+    "phone-scroll"
+   ],
+   "barks": [
+    "City's cleanest at 3 a.m. You're welcome.",
+    "Keys to every kingdom, mop in hand.",
+    "Night shift solidarity is real."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "shift"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "shopkeeper",
+   "label": "Shopkeeper",
+   "category": "worker",
+   "ontologyRole": "vendor",
+   "procRole": "vendor",
+   "zones": [
+    "pender-chinatown",
+    "keefer-main",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     21
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "bodega/mira",
+     "skin/bodega"
+    ],
+    "layers": [
+     "tee_white",
+     "pants_black",
+     "shoes_black"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "browse",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Regulars get the good stuff first.",
+    "Rent's up, spirits also up, somehow.",
+    "Open sign's on, kettle's on."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "1-2",
+    "lane": "doorway",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "vendor"
+   },
+   "weight": 6
+  },
+  {
+   "id": "social-enterprise-worker",
+   "label": "Social-enterprise worker",
+   "category": "worker",
+   "ontologyRole": "workshop-assistant-handing-out-tools",
+   "procRole": "worker",
+   "zones": [
+    "hastings-market-0-300",
+    "cordova-market",
+    "heatley-services"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     19
+    ],
+    "peakHours": [
+     9,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "boots_brown",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "carry-groceries",
+    "linger"
+   ],
+   "barks": [
+    "Low-barrier shifts, high-barrier weather.",
+    "Tool library returns save friendships.",
+    "Work that fits a life, finally."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "crew"
+   },
+   "combat": {
+    "role": "civilian-aid",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "street-market-vendor",
+   "label": "Street-market vendor",
+   "category": "market",
+   "ontologyRole": "vendor",
+   "procRole": "vendor",
+   "zones": [
+    "cordova-market",
+    "hastings-market-0-300",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     18
+    ],
+    "peakHours": [
+     10,
+     14
+    ]
+   },
+   "clothing": {
+    "models": [
+     "bodega/mira",
+     "skin/bodega"
+    ],
+    "layers": [
+     "parka_green",
+     "jeans",
+     "boots_brown",
+     "cap_ev",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "browse"
+   ],
+   "barks": [
+    "Everything's priced to move, friend.",
+    "Blanket's my storefront, respect it.",
+    "Trade you fair, no games."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "1-3",
+    "lane": "market",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "blanket_vendor"
+   },
+   "weight": 8
+  },
+  {
+   "id": "blanket-vendor",
+   "label": "Blanket vendor (Hastings)",
+   "category": "market",
+   "ontologyRole": "vendor",
+   "procRole": "vendor",
+   "zones": [
+    "hastings-market-0-300",
+    "hastings-100block"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     20
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor",
+     "sprite/down"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "runners_white",
+     "toque_red"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "sit-watch",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Survival vending, honest prices.",
+    "Rain plan: tarp, patience, tea.",
+    "This corner feeds people. Remember that."
+   ],
+   "herd": {
+    "speedMps": 0.8,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "blanket_vendor"
+   },
+   "weight": 7
+  },
+  {
+   "id": "binner",
+   "label": "Binner / recycler",
+   "category": "market",
+   "ontologyRole": "binner",
+   "procRole": "regular",
+   "zones": [
+    "hastings-jackson-heatley",
+    "cordova-sro",
+    "hastings-market-0-300"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     22
+    ],
+    "peakHours": [
+     7,
+     13,
+     19
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian",
+     "sprite/down"
+    ],
+    "layers": [
+     "parka_green",
+     "track_grey",
+     "boots_brown",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "push-cart",
+    "wander",
+    "linger"
+   ],
+   "barks": [
+    "Deposit economy keeps the lights on.",
+    "Route's mine, bottles know me.",
+    "Cart's got more miles than your car."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-2",
+    "lane": "alley",
+    "vector": "route"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "digger"
+   },
+   "weight": 7
+  },
+  {
+   "id": "busker-musician",
+   "label": "Busker musician",
+   "category": "artist",
+   "ontologyRole": "musician",
+   "procRole": "busker",
+   "zones": [
+    "gastown-steam-clock",
+    "waterfront-station",
+    "stadium-chinatown-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     23
+    ],
+    "peakHours": [
+     12,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "musician/musician"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "boots_brown",
+     "shades"
+    ]
+   },
+   "behaviours": [
+    "busk",
+    "linger",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Requests cost extra, tips cost love.",
+    "Steam clock's my drummer.",
+    "One more song, then rent math."
+   ],
+   "herd": {
+    "speedMps": 0.8,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "busker"
+   },
+   "weight": 6
+  },
+  {
+   "id": "street-artist",
+   "label": "Street artist / portrait sketcher",
+   "category": "artist",
+   "ontologyRole": "street-artist-displaying",
+   "procRole": "busker",
+   "zones": [
+    "gastown-water-st",
+    "crab-park",
+    "powell-oppenheimer"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     21
+    ],
+    "peakHours": [
+     12,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/punk",
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "browse",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Sit for five, keep the sketch forever.",
+    "That skyline owes me royalties.",
+    "Art first, algorithm never."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "1-2",
+    "lane": "park",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "busker"
+   },
+   "weight": 4
+  },
+  {
+   "id": "mural-painter",
+   "label": "Mural painter",
+   "category": "artist",
+   "ontologyRole": "young-artist-painting",
+   "procRole": "crew",
+   "zones": [
+    "union-strathcona",
+    "hastings-campbell-clark",
+    "keefer-main"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     20
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/punk"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Wall was blank, now it talks.",
+    "Primer, patience, colour, repeat.",
+    "Neighbourhood approved the sketch. Mostly."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "1-4",
+    "lane": "wall",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 3
+  },
+  {
+   "id": "market-shopper",
+   "label": "Market shopper",
+   "category": "market",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "cordova-market",
+    "pender-chinatown",
+    "keefer-main"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     20
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "runners_white",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "browse",
+    "carry-groceries",
+    "queue"
+   ],
+   "barks": [
+    "List says six things, bag says twelve.",
+    "Best greens are at the far stall.",
+    "Cash, card, and optimism."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-3",
+    "lane": "market",
+    "vector": "shop-loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 8
+  },
+  {
+   "id": "food-truck-queue",
+   "label": "Food-truck queue regular",
+   "category": "market",
+   "ontologyRole": "pedestrian",
+   "procRole": "shopper",
+   "zones": [
+    "gastown-water-st",
+    "main-science-world",
+    "abbott-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     10,
+     22
+    ],
+    "peakHours": [
+     12,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_white",
+     "jeans",
+     "runners_white"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "chat-cluster",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Line's long because it's worth it.",
+    "Order envy is real.",
+    "Napkins: grab double, trust me."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "3-8",
+    "lane": "sidewalk",
+    "vector": "queue-anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "nightlife-regular",
+   "label": "Nightlife regular",
+   "category": "nightlife",
+   "ontologyRole": "nightlife",
+   "procRole": "nightlife",
+   "zones": [
+    "nightlife-gastown",
+    "nightlife-chinatown"
+   ],
+   "schedule": {
+    "activeHours": [
+     17,
+     3
+    ],
+    "peakHours": [
+     21,
+     0
+    ]
+   },
+   "clothing": {
+    "models": [
+     "nightlife/nightlife_regular",
+     "skin/nightlife"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "queue"
+   ],
+   "barks": [
+    "Same booth, same stories, new year.",
+    "Cover's worth it when the band's on.",
+    "Water between rounds, veteran move."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "bar-hop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 7
+  },
+  {
+   "id": "cocktail-nerd",
+   "label": "Cocktail-bar pilgrim",
+   "category": "nightlife",
+   "ontologyRole": "nightlife",
+   "procRole": "nightlife",
+   "zones": [
+    "nightlife-chinatown",
+    "keefer-main"
+   ],
+   "schedule": {
+    "activeHours": [
+     17,
+     2
+    ],
+    "peakHours": [
+     20,
+     23
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/nightlife"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "shoes_black",
+     "specs"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "chat-cluster",
+    "browse"
+   ],
+   "barks": [
+    "That amaro selection is a library.",
+    "Hidden door, obvious line.",
+    "Chef's night off energy in here."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "2-4",
+    "lane": "sidewalk",
+    "vector": "bar-hop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "club-queue-crew",
+   "label": "Club queue crew",
+   "category": "nightlife",
+   "ontologyRole": "nightlife",
+   "procRole": "crew",
+   "zones": [
+    "nightlife-gastown",
+    "georgia-main"
+   ],
+   "schedule": {
+    "activeHours": [
+     20,
+     3
+    ],
+    "peakHours": [
+     22,
+     1
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/skater",
+     "skin/nightlife"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white"
+    ]
+   },
+   "behaviours": [
+    "queue",
+    "chat-cluster",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Guest list is a myth we believe in.",
+    "Bass through the wall counts as preview.",
+    "ID ready, dignity ready."
+   ],
+   "herd": {
+    "speedMps": 1.0,
+    "groupSize": "3-8",
+    "lane": "sidewalk",
+    "vector": "queue-anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "bouncer",
+   "label": "Door bouncer",
+   "category": "nightlife",
+   "ontologyRole": "cop",
+   "procRole": "crew",
+   "zones": [
+    "nightlife-gastown",
+    "nightlife-chinatown"
+   ],
+   "schedule": {
+    "activeHours": [
+     18,
+     3
+    ],
+    "peakHours": [
+     22,
+     1
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "shades"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "sit-watch",
+    "chat-cluster"
+   ],
+   "barks": [
+    "ID out, attitude in check.",
+    "Capacity's capacity, friend.",
+    "Walk it off, come back kinder."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "1-2",
+    "lane": "doorway",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "hostile-bouncer",
+    "lootTable": "security"
+   },
+   "weight": 3
+  },
+  {
+   "id": "late-night-eats-seeker",
+   "label": "Late-night eats seeker",
+   "category": "nightlife",
+   "ontologyRole": "nightlife",
+   "procRole": "nightlife",
+   "zones": [
+    "pender-chinatown",
+    "nightlife-chinatown",
+    "hastings-bus-corridor"
+   ],
+   "schedule": {
+    "activeHours": [
+     21,
+     4
+    ],
+    "peakHours": [
+     0,
+     2
+    ]
+   },
+   "clothing": {
+    "models": [
+     "nightlife/nightlife_regular"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "queue",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Noodles fix most timelines.",
+    "Open-late sign is a lighthouse.",
+    "Eat first, existential crisis later."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "2-5",
+    "lane": "sidewalk",
+    "vector": "food-hunt"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "pedicab-driver",
+   "label": "Pedicab driver",
+   "category": "nightlife",
+   "ontologyRole": "pedicab-driver",
+   "procRole": "cyclist",
+   "zones": [
+    "gastown-water-st",
+    "nightlife-gastown",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     10,
+     3
+    ],
+    "peakHours": [
+     19,
+     0
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/helmet_cyclist"
+    ],
+    "layers": [
+     "tee_logo",
+     "shorts_khaki",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "hurry"
+   ],
+   "barks": [
+    "Legs are the engine, tips are the fuel.",
+    "Rain cover up, romance on.",
+    "Shortcut knowledge is my superpower."
+   ],
+   "herd": {
+    "speedMps": 2.4,
+    "groupSize": "1-3",
+    "lane": "curb",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "trike_rider"
+   },
+   "weight": 4
+  },
+  {
+   "id": "bike-commuter",
+   "label": "Bike commuter",
+   "category": "active",
+   "ontologyRole": "pedestrian",
+   "procRole": "cyclist",
+   "zones": [
+    "union-strathcona",
+    "alexander-waterfront",
+    "hastings-bus-corridor"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     22
+    ],
+    "peakHours": [
+     7,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/helmet_cyclist"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "track_grey",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "commute",
+    "hurry",
+    "cross-street"
+   ],
+   "barks": [
+    "Bike lane's a promise, keep it.",
+    "Rain gear is formal wear here.",
+    "Bell means hello, mostly."
+   ],
+   "herd": {
+    "speedMps": 3.5,
+    "groupSize": "1-3",
+    "lane": "bike-lane",
+    "vector": "corridor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 7
+  },
+  {
+   "id": "skater",
+   "label": "Skater",
+   "category": "active",
+   "ontologyRole": "pedestrian",
+   "procRole": "skater",
+   "zones": [
+    "crab-park",
+    "main-science-world",
+    "powell-oppenheimer"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     23
+    ],
+    "peakHours": [
+     15,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/skater"
+    ],
+    "layers": [
+     "tee_logo",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "wander",
+    "chat-cluster"
+   ],
+   "barks": [
+    "One more try, then one more.",
+    "Concrete's honest feedback.",
+    "Film it, I almost had it."
+   ],
+   "herd": {
+    "speedMps": 2.0,
+    "groupSize": "1-5",
+    "lane": "park",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "dog-walker",
+   "label": "Dog walker",
+   "category": "active",
+   "ontologyRole": "pedestrian",
+   "procRole": "dog-walker",
+   "zones": [
+    "crab-park",
+    "union-strathcona",
+    "alexander-waterfront"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     22
+    ],
+    "peakHours": [
+     7,
+     12,
+     18
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor"
+    ],
+    "layers": [
+     "parka_green",
+     "jeans",
+     "boots_brown",
+     "bag_shoulder"
+    ]
+   },
+   "behaviours": [
+    "dog-walk",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "He's friendly, I'm the shy one.",
+    "Poop bag economy: always stocked.",
+    "Dog's social calendar beats mine."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-2",
+    "lane": "park",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 7
+  },
+  {
+   "id": "runner",
+   "label": "Waterfront runner",
+   "category": "active",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "alexander-waterfront",
+    "crab-park",
+    "waterfront-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     5,
+     21
+    ],
+    "peakHours": [
+     6,
+     17
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "tee_white",
+     "shorts_khaki",
+     "runners_white"
+    ]
+   },
+   "behaviours": [
+    "hurry",
+    "commute"
+   ],
+   "barks": [
+    "Seawall miles cure most moods.",
+    "Pace is a liar, finish is truth.",
+    "Rain run counts double."
+   ],
+   "herd": {
+    "speedMps": 3.0,
+    "groupSize": "1-3",
+    "lane": "waterfront",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "trike-rider",
+   "label": "Trike / cargo rider",
+   "category": "active",
+   "ontologyRole": "delivery-worker",
+   "procRole": "cyclist",
+   "zones": [
+    "cordova-market",
+    "union-strathcona",
+    "hastings-market-0-300"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     21
+    ],
+    "peakHours": [
+     10,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/helmet_cyclist"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "push-cart",
+    "wander",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Three wheels, zero hurry, all cargo.",
+    "Bell's broken, voice works fine.",
+    "Market run complete, victory lap pending."
+   ],
+   "herd": {
+    "speedMps": 1.8,
+    "groupSize": "1-2",
+    "lane": "bike-lane",
+    "vector": "route"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "trike_rider"
+   },
+   "weight": 4
+  },
+  {
+   "id": "wheelchair-neighbour",
+   "label": "Wheelchair-using neighbour",
+   "category": "resident",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "main-hastings",
+    "hastings-bus-corridor",
+    "union-strathcona"
+   ],
+   "schedule": {
+    "activeHours": [
+     6,
+     22
+    ],
+    "peakHours": [
+     9,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "skin/neighbor"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "shoes_black",
+     "gloves_work"
+    ]
+   },
+   "behaviours": [
+    "commute",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "Curb cut's blocked again \u2014 noted, reported.",
+    "Bus ramp works, day improves.",
+    "Sidewalk's for everybody. Act like it."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "protected",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "grandparent-grandkid",
+   "label": "Grandparent + grandkid pair",
+   "category": "family",
+   "ontologyRole": "grandmother",
+   "procRole": "grandmother",
+   "zones": [
+    "crab-park",
+    "pender-chinatown",
+    "powell-oppenheimer"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     19
+    ],
+    "peakHours": [
+     10,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "sprite/grandma",
+     "church/eileen"
+    ],
+    "layers": [
+     "parka_green",
+     "pants_black",
+     "shoes_black",
+     "hair_bun_grey"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "browse",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Slow down, the ducks aren't leaving.",
+    "Story first, snack second. Fine, snack first.",
+    "This park raised three generations."
+   ],
+   "herd": {
+    "speedMps": 0.9,
+    "groupSize": "2-3",
+    "lane": "park",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "protected",
+    "lootTable": "grandmother"
+   },
+   "weight": 5
+  },
+  {
+   "id": "young-parent-stroller",
+   "label": "Young parent with stroller",
+   "category": "family",
+   "ontologyRole": "pedestrian",
+   "procRole": "neighbour",
+   "zones": [
+    "union-strathcona",
+    "crab-park",
+    "keefer-main"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     20
+    ],
+    "peakHours": [
+     9,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/market_shopper"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "carry-groceries",
+    "linger",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Nap window is sacred geometry.",
+    "Coffee's cold, heart's full.",
+    "Ramp access is not a luxury."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "2-3",
+    "lane": "sidewalk",
+    "vector": "loop"
+   },
+   "combat": {
+    "role": "protected",
+    "lootTable": "generic"
+   },
+   "weight": 5
+  },
+  {
+   "id": "youth-crew",
+   "label": "Youth crew (hanging out)",
+   "category": "youth",
+   "ontologyRole": "pedestrian",
+   "procRole": "crew",
+   "zones": [
+    "powell-oppenheimer",
+    "main-science-world",
+    "stadium-chinatown-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     12,
+     23
+    ],
+    "peakHours": [
+     15,
+     20
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/skater",
+     "pedestrians/punk"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "jeans",
+     "runners_white",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Group chat said meet here, so here.",
+    "Battery at 4%, living dangerously.",
+    "We're not loitering, we're place-making."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "3-7",
+    "lane": "park",
+    "vector": "cluster"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "uni_kid"
+   },
+   "weight": 6
+  },
+  {
+   "id": "street-involved-youth",
+   "label": "Street-involved youth",
+   "category": "youth",
+   "ontologyRole": "pedestrian",
+   "procRole": "regular",
+   "zones": [
+    "main-hastings",
+    "powell-oppenheimer",
+    "shelter-thornton"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     24
+    ],
+    "peakHours": [
+     14,
+     21
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/punk",
+     "skin/pedestrian"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "runners_white",
+     "hood_grey",
+     "backpack_grey"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "wander"
+   ],
+   "barks": [
+    "Youth centre's got showers and no lectures.",
+    "My people check on me. I check back.",
+    "Future's loading, give it a minute."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "1-4",
+    "lane": "sidewalk",
+    "vector": "cluster"
+   },
+   "combat": {
+    "role": "protected",
+    "lootTable": "generic"
+   },
+   "weight": 4
+  },
+  {
+   "id": "elder-storyteller",
+   "label": "Elder storyteller",
+   "category": "family",
+   "ontologyRole": "elder",
+   "procRole": "elder",
+   "zones": [
+    "powell-oppenheimer",
+    "pender-chinatown",
+    "crab-park"
+   ],
+   "schedule": {
+    "activeHours": [
+     8,
+     20
+    ],
+    "peakHours": [
+     11,
+     16
+    ]
+   },
+   "clothing": {
+    "models": [
+     "elder/elder",
+     "sprite/grandma"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "specs"
+    ]
+   },
+   "behaviours": [
+    "sit-watch",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "This block used to be all neon and nerve.",
+    "Sit, I'll tell you who built what.",
+    "History's just gossip that survived."
+   ],
+   "herd": {
+    "speedMps": 0.8,
+    "groupSize": "2-5",
+    "lane": "park",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "grandmother"
+   },
+   "weight": 4
+  },
+  {
+   "id": "conspiracy-uncle",
+   "label": "Conspiracy uncle",
+   "category": "resident",
+   "ontologyRole": "conspiracy-uncle",
+   "procRole": "conspiracy",
+   "zones": [
+    "powell-oppenheimer",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     9,
+     23
+    ],
+    "peakHours": [
+     13,
+     19
+    ]
+   },
+   "clothing": {
+    "models": [
+     "conspiracy/conspiracy_uncle"
+    ],
+    "layers": [
+     "parka_green",
+     "track_grey",
+     "boots_brown",
+     "toque_red",
+     "shades"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "wander"
+   ],
+   "barks": [
+    "Follow the puddles, they connect everything.",
+    "I'm not saying aliens. I'm saying paperwork.",
+    "New year, same beautiful nonsense."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-3",
+    "lane": "park",
+    "vector": "cluster"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "corner_local"
+   },
+   "weight": 3
+  },
+  {
+   "id": "beat-cop",
+   "label": "Beat cop",
+   "category": "authority",
+   "ontologyRole": "cop",
+   "procRole": "crew",
+   "zones": [
+    "main-hastings",
+    "hastings-bus-corridor",
+    "gastown-water-st"
+   ],
+   "schedule": {
+    "activeHours": [
+     0,
+     24
+    ],
+    "peakHours": [
+     10,
+     22
+    ]
+   },
+   "clothing": {
+    "models": [
+     "sprite/down"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "chat-cluster",
+    "linger"
+   ],
+   "barks": [
+    "Evening. Keep it moving, keep it kind.",
+    "Know the regulars, earn the corner.",
+    "Radio says one thing, street says another."
+   ],
+   "herd": {
+    "speedMps": 1.3,
+    "groupSize": "2",
+    "lane": "sidewalk",
+    "vector": "patrol-loop"
+   },
+   "combat": {
+    "role": "hostile-law",
+    "lootTable": "law"
+   },
+   "weight": 3
+  },
+  {
+   "id": "bylaw-officer",
+   "label": "Bylaw / city worker",
+   "category": "authority",
+   "ontologyRole": "cop",
+   "procRole": "worker",
+   "zones": [
+    "hastings-market-0-300",
+    "cordova-market"
+   ],
+   "schedule": {
+    "activeHours": [
+     7,
+     19
+    ],
+    "peakHours": [
+     9,
+     15
+    ]
+   },
+   "clothing": {
+    "models": [
+     "delivery/delivery_worker_cedar"
+    ],
+    "layers": [
+     "slicker_yellow",
+     "pants_black",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "wander",
+    "linger",
+    "chat-cluster"
+   ],
+   "barks": [
+    "Market rules keep the market alive.",
+    "Warnings first, tickets last.",
+    "Tarp line's fine, just keep the lane clear."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-2",
+    "lane": "sidewalk",
+    "vector": "patrol-loop"
+   },
+   "combat": {
+    "role": "civilian-flee",
+    "lootTable": "security"
+   },
+   "weight": 2
+  },
+  {
+   "id": "private-security",
+   "label": "Private security guard",
+   "category": "authority",
+   "ontologyRole": "cop",
+   "procRole": "crew",
+   "zones": [
+    "abbott-hastings",
+    "gastown-water-st",
+    "stadium-chinatown-station"
+   ],
+   "schedule": {
+    "activeHours": [
+     0,
+     24
+    ],
+    "peakHours": [
+     9,
+     21
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/night_worker"
+    ],
+    "layers": [
+     "jacket_black",
+     "pants_black",
+     "boots_brown"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "wander",
+    "sit-watch"
+   ],
+   "barks": [
+    "Lobby's warm, shift's long.",
+    "Cameras see, I decide.",
+    "Move along means I need coffee too."
+   ],
+   "herd": {
+    "speedMps": 1.1,
+    "groupSize": "1-2",
+    "lane": "doorway",
+    "vector": "patrol-loop"
+   },
+   "combat": {
+    "role": "hostile-security",
+    "lootTable": "security"
+   },
+   "weight": 4
+  },
+  {
+   "id": "hustler",
+   "label": "Hustler",
+   "category": "street",
+   "ontologyRole": "hustler",
+   "procRole": "hustler",
+   "zones": [
+    "main-hastings",
+    "nightlife-chinatown",
+    "hastings-market-0-300"
+   ],
+   "schedule": {
+    "activeHours": [
+     10,
+     3
+    ],
+    "peakHours": [
+     16,
+     23
+    ]
+   },
+   "clothing": {
+    "models": [
+     "hustler",
+     "skin/hustler"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "runners_white",
+     "shades"
+    ]
+   },
+   "behaviours": [
+    "chat-cluster",
+    "linger",
+    "wander"
+   ],
+   "barks": [
+    "Everybody's got an angle, mine's honest-ish.",
+    "Cash talks, credit walks.",
+    "New year, new hustle, same shoes."
+   ],
+   "herd": {
+    "speedMps": 1.4,
+    "groupSize": "1-3",
+    "lane": "sidewalk",
+    "vector": "cluster"
+   },
+   "combat": {
+    "role": "hostile-hustler",
+    "lootTable": "hustler"
+   },
+   "weight": 4
+  },
+  {
+   "id": "lookout-runner",
+   "label": "Lookout / runner",
+   "category": "street",
+   "ontologyRole": "hustler",
+   "procRole": "crew",
+   "zones": [
+    "hastings-100block",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     10,
+     3
+    ],
+    "peakHours": [
+     18,
+     0
+    ]
+   },
+   "clothing": {
+    "models": [
+     "pedestrians/skater"
+    ],
+    "layers": [
+     "hoodie_rust",
+     "track_grey",
+     "runners_white",
+     "hood_grey"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "hurry",
+    "phone-scroll"
+   ],
+   "barks": [
+    "Corner's clear, corner's never clear.",
+    "Fast feet, faster texting.",
+    "Just passing through. Always just passing."
+   ],
+   "herd": {
+    "speedMps": 1.7,
+    "groupSize": "1-2",
+    "lane": "corner",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "hostile-hustler",
+    "lootTable": "runner"
+   },
+   "weight": 3
+  },
+  {
+   "id": "dealer-corner",
+   "label": "Corner dealer",
+   "category": "street",
+   "ontologyRole": "hustler",
+   "procRole": "hustler",
+   "zones": [
+    "hastings-100block",
+    "main-hastings"
+   ],
+   "schedule": {
+    "activeHours": [
+     12,
+     4
+    ],
+    "peakHours": [
+     20,
+     1
+    ]
+   },
+   "clothing": {
+    "models": [
+     "hustler"
+    ],
+    "layers": [
+     "jacket_black",
+     "jeans",
+     "boots_brown",
+     "cap_ev"
+    ]
+   },
+   "behaviours": [
+    "linger",
+    "chat-cluster",
+    "wander"
+   ],
+   "barks": [
+    "Business is business, block is block.",
+    "Don't start nothing, won't be nothing.",
+    "Heat's up, I'm ghost."
+   ],
+   "herd": {
+    "speedMps": 1.2,
+    "groupSize": "1-3",
+    "lane": "corner",
+    "vector": "anchor"
+   },
+   "combat": {
+    "role": "hostile-dealer",
+    "lootTable": "dealer"
+   },
+   "weight": 3
+  }
+ ]
+}
