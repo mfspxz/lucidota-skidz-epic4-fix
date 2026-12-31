@@ -196,12 +196,11 @@ const SHELL = [
   './js/v1-secret.js',
   './js/v1-sros.js',
   './js/weather.js',
-  './assets/art/characters/hustler/hustler_down_0.svg',
-  './assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-  './assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-  './assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-  './assets/art/characters/delivery_transit/delivery_worker_rush.svg',
-  './assets/benchmark/player.svg',
+  './assets/sprites/side_down_0.png',
+  './assets/sprites/down_down_0.png',
+  './assets/sprites/grandma_down_0.png',
+  './assets/sprites/rock_down_0.png',
+  './assets/sprites/player_down_0.png',
   './assets/benchmark/player.png',
   './assets/audio/soundtrack/cash.wav',
   './assets/audio/soundtrack/success.wav',
@@ -253,12 +252,11 @@ self.addEventListener('message', event => {
 });
 
 function isCacheableAsset(url) {
-  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|svg|wav)$/i.test(url.pathname);
+  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|wav)$/i.test(url.pathname);
 }
 
 function hasExpectedType(url, response) {
   const type = response.headers.get('Content-Type') || '';
-  if (/\.svg$/i.test(url.pathname)) return /image\/svg\+xml/i.test(type);
   if (/\.png$/i.test(url.pathname)) return /image\/png/i.test(type);
   if (/\.wav$/i.test(url.pathname)) return /^(?:audio\/|application\/octet-stream)/i.test(type);
   return false;

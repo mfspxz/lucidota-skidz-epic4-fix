@@ -28,7 +28,7 @@ import {
   drawSkyTrain,
 } from './minigames-extra.js';
 import { PORT_GEO } from './systems/port.js';
-import { buildingArtKey, buildingArtRect, STOREFRONT_CARDS } from './building-art.js';
+import { buildingArtKey, buildingArtRect, BUILDING_ART, STOREFRONT_CARDS } from './building-art.js';
 import { drawGateBase } from './landmarks.js';
 import { Topo } from './topo.js'; // TOPOGRAPHY (2026-11-23): relief pass
 import { drawGISGround } from './gis-base.js'; // GIS BASE (2026-12-31): estate OSM geometry ground plane
@@ -914,6 +914,24 @@ function drawRoad(ctx, road, view) {
   }
 }
 
+// VISUAL FIX + SVG PURGE (2026-12-31, Zack): only ~186 of
+// 2117 buildings have a bespoke portrait and spawn view had
+// ZERO — flat slabs. Every unregistered building now wears
+// a deterministic pick from Zack's PNG building portraits
+// (assets/buildings/small/*.png via Sprites, hash-dealt,
+// same building same face); bespoke portrait still wins.
+const BUILDING_PNG_POOL = [...new Set([
+  ...BUILDING_ART.values(), ...STOREFRONT_CARDS.map((c) => c.key),
+])];
+export function buildingArtImage(building) {
+  const artKey = buildingArtKey(building);
+  const bespoke = artKey ? Sprites.get(`building:${artKey}`) : null;
+  if (bespoke) return bespoke;
+  if (!BUILDING_PNG_POOL.length) return null;
+  const pick = BUILDING_PNG_POOL[(building.hash ?? hashId(building.id)) % BUILDING_PNG_POOL.length];
+  return Sprites.get(`building:${pick}`);
+}
+
 // The façade pass (spec §3.2): shadow, wall body at the
 // footprint, windows + recessed entrance in the south strip,
 // then the roof raised by the building's height. The wall strip
@@ -935,8 +953,7 @@ function drawBuilding(ctx, building) {
   // into the silhouette rect, clipped to footprint ∪ raised
   // roof so no painted pixel leaves the lot. The depth-cap pass
   // redraws the same portrait over bodies behind the building.
-  const artKey = buildingArtKey(building);
-  const artImg = artKey ? Sprites.get(`building:${artKey}`) : null;
+  const artImg = buildingArtImage(building);
   if (artImg) {
     const r = buildingArtRect(building);
     ctx.save();
@@ -1112,8 +1129,7 @@ function drawDepthCaps(ctx, view) {
       // WO-4: a dressed building's cap is its own portrait,
       // redrawn clipped to the cap polygon — same occlusion,
       // the building's own face.
-      const artKey = buildingArtKey(building);
-      const artImg = artKey ? Sprites.get(`building:${artKey}`) : null;
+      const artImg = buildingArtImage(building);
       if (artImg) {
         const r = buildingArtRect(building);
         ctx.save();

@@ -144,11 +144,11 @@ function init(game) {
 
 function loadArt() {
   const sources = {
-    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
-    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
+    hustler: 'assets/sprites/side_down_0.png',
+    passenger: 'assets/sprites/down_down_0.png',
+    commercial: 'assets/sprites/grandma_down_0.png',
+    courier: 'assets/sprites/rock_down_0.png',
+    rush: 'assets/sprites/player_down_0.png',
   };
   for (const [id, src] of Object.entries(sources)) {
     const image = new Image();

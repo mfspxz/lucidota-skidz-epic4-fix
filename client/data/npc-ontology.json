@@ -922,31 +922,31 @@
  "clothing": [
   {
    "id": "hustler-set",
-   "art": "assets/art/characters/hustler/hustler_{dir}_{frame}.svg",
+   "art": "assets/sprites/side_{dir}_0.png",
    "frames": 8,
    "origin": "estate-art"
   },
   {
    "id": "delivery-cedar",
-   "art": "assets/art/characters/delivery_transit/delivery_worker_cedar.svg",
+   "art": "assets/sprites/rock_down_0.png",
    "frames": 1,
    "origin": "estate-art"
   },
   {
    "id": "delivery-rush",
-   "art": "assets/art/characters/delivery_transit/delivery_worker_rush.svg",
+   "art": "assets/sprites/player_down_0.png",
    "frames": 1,
    "origin": "estate-art"
   },
   {
    "id": "transit-commercial",
-   "art": "assets/art/characters/delivery_transit/transit_passenger_commercial.svg",
+   "art": "assets/sprites/grandma_down_0.png",
    "frames": 1,
    "origin": "estate-art"
   },
   {
    "id": "transit-rain",
-   "art": "assets/art/characters/delivery_transit/transit_passenger_rain.svg",
+   "art": "assets/sprites/down_down_0.png",
    "frames": 1,
    "origin": "estate-art"
   },

@@ -45,11 +45,11 @@ const RELATIONSHIPS = ['pair-walking','cluster-chat','queue-neighbours','vendor-
  .map(id=>base(id,'relationship',ZONES,5));
 // Clothing sets = real art on disk (Zack art at all costs); palette variants procgen.
 const CLOTHING = [
- {id:'hustler-set',art:'assets/art/characters/hustler/hustler_{dir}_{frame}.svg',frames:8,origin:'estate-art'},
- {id:'delivery-cedar',art:'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',frames:1,origin:'estate-art'},
- {id:'delivery-rush',art:'assets/art/characters/delivery_transit/delivery_worker_rush.svg',frames:1,origin:'estate-art'},
- {id:'transit-commercial',art:'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',frames:1,origin:'estate-art'},
- {id:'transit-rain',art:'assets/art/characters/delivery_transit/transit_passenger_rain.svg',frames:1,origin:'estate-art'},
+ {id:'hustler-set',art:'assets/sprites/side_{dir}_0.png',frames:8,origin:'estate-art'},
+ {id:'delivery-cedar',art:'assets/sprites/rock_down_0.png',frames:1,origin:'estate-art'},
+ {id:'delivery-rush',art:'assets/sprites/player_down_0.png',frames:1,origin:'estate-art'},
+ {id:'transit-commercial',art:'assets/sprites/grandma_down_0.png',frames:1,origin:'estate-art'},
+ {id:'transit-rain',art:'assets/sprites/down_down_0.png',frames:1,origin:'estate-art'},
  {id:'grandma-sprite',art:'assets/sprites/grandma_{dir}_0.png',frames:4,origin:'estate-art'},
  {id:'cop-sprite',art:'assets/sprites/cop_{dir}_0.png',frames:4,origin:'estate-art'},
  {id:'rock-sprite',art:'assets/sprites/rock_{dir}_0.png',frames:4,origin:'estate-art'},

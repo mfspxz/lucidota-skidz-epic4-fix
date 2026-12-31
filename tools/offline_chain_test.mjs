@@ -126,8 +126,8 @@ globalThis.fetch = async (input) => {
   if (url.includes(SW_CACHE.weatherHost)) {
     return new Response(JSON.stringify(liveBody()), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
-  if (url.endsWith('.svg')) {
-    return new Response('<svg>v1</svg>', { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
+  if (url.endsWith('.png')) {
+    return new Response('PNGv1', { status: 200, headers: { 'Content-Type': 'image/png' } });
   }
   return new Response(`BODY ${url}`, { status: 200, headers: { 'Content-Type': 'text/plain' } });
 };

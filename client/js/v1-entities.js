@@ -794,7 +794,7 @@ function drawPopulationBody(ctx, body) {
   RealArt.load();
   // Proc-gen people (2026-12-31): every census body gets a
   // seeded unique clothing composite from the real layer sets;
-  // falls through to godot role sprites until layers load.
+  // falls through to PNG role sprites until layers load.
   ProcPeople.dressBody(body);
   if (ProcPeople.drawProcPerson(ctx, body)) {
     if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - 44, color);

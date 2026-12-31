@@ -149,8 +149,8 @@ export async function runV1Tests(game) {
     assert(await fileOk('assets/audio/voice/the_twenty_dollar_emergency_011.wav'), 'Mira voice missing');
   });
 
-  await check('original SVG art is deployable', async () => {
-    assert(await fileOk('assets/art/characters/hustler/hustler_down_0.svg'), 'hustler art missing');
+  await check('original PNG art is deployable', async () => {
+    assert(await fileOk('assets/sprites/side_down_0.png'), 'hustler PNG art missing');
   });
 
   const failures = results.filter(result => result.startsWith('FAIL'));

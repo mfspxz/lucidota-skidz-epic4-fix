@@ -22,7 +22,7 @@ const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 
 // --- mock network ------------------------------------------------------
-const network = { down: false, svgBody: '<svg>v1</svg>' };
+const network = { down: false, pngBody: 'PNGv1' };
 const liveBody = {
   timezone: 'America/Vancouver',
   current: { time: '2026-11-22T18:45', temperature_2m: 5.3, precipitation: 0.0, rain: 0.0, weather_code: 3, wind_speed_10m: 8.3 },
@@ -34,8 +34,8 @@ globalThis.fetch = async (input) => {
   if (url.includes(SW_CACHE.weatherHost)) {
     return new Response(JSON.stringify(liveBody), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
-  if (url.endsWith('.svg')) {
-    return new Response(network.svgBody, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
+  if (url.endsWith('.png')) {
+    return new Response(network.pngBody, { status: 200, headers: { 'Content-Type': 'image/png' } });
   }
   return new Response(`BODY ${url}`, { status: 200, headers: { 'Content-Type': 'text/plain' } });
 };
@@ -140,13 +140,13 @@ check('shell bundle file served from cache offline', shellRes && shellRes.status
 
 // cacheable asset: online fetch populates, offline fetch serves the cache
 network.down = false;
-const assetUrl = `${SCOPE}assets/art/characters/hustler/hustler_down_1.svg`;
+const assetUrl = `${SCOPE}assets/sprites/side_down_0.png`;
 const assetOnline = await fireFetch(assetUrl);
-check('asset online served from network', (await assetOnline.text()) === '<svg>v1</svg>');
-network.svgBody = '<svg>v2-must-not-appear</svg>';
+check('asset online served from network', (await assetOnline.text()) === 'PNGv1');
+network.pngBody = 'PNGv2-must-not-appear';
 network.down = true;
 const assetOffline = await fireFetch(assetUrl);
-check('asset offline served from cache, not the network', (await assetOffline.text()) === '<svg>v1</svg>');
+check('asset offline served from cache, not the network', (await assetOffline.text()) === 'PNGv1');
 
 // --- activate cleans old config versions ------------------------------------
 await cacheStorage.open('skidz-static-v1-legacy');

@@ -2,7 +2,7 @@
 // (2026-12-31, Zack: 6969 extra spawns of 1-3, real entropy,
 // MY ART AT ALL COSTS). Every visual component below is an
 // existing estate asset: client/assets/layers clothing sets,
-// godot character SVGs, pedestrians, delivery, hustler, skins.
+// PNG sprite families, pedestrians, delivery, hustler (SVG purged 2026-12-31).
 // No external art, no ethnic criminal classes, parody brands.
 //
 // Entropy breadbasket: a refillable pool fed by
@@ -25,20 +25,15 @@ export const CLOTHING = {
   glasses: ['shades', 'specs', null],
   acc: ['backpack_grey', 'backpack_red', 'bag_shoulder', null],
 };
-// Character models: godot sets (4-dir x2 frames), pedestrians,
-// delivery/transit, hustler, sprite-skins, sprite chars.
-export const MODELS = [
-  'bodega/mira', 'church/eileen', 'conspiracy/conspiracy_uncle',
-  'elder/elder', 'musician/musician', 'nightlife/nightlife_regular',
-  'pedestrians/helmet_cyclist', 'pedestrians/market_shopper',
-  'pedestrians/night_worker', 'pedestrians/punk',
-  'pedestrians/rain_commuter', 'pedestrians/skater',
-  'delivery/delivery_worker_cedar', 'delivery/delivery_worker_rush',
-  'delivery/transit_passenger_commercial', 'delivery/transit_passenger_rain',
-  'hustler', 'skin/bodega', 'skin/church', 'skin/hustler',
-  'skin/neighbor', 'skin/nightlife', 'skin/pedestrian',
-  'sprite/grandma', 'sprite/down', 'sprite/rock', 'sprite/side',
-];
+// Character models: Zack's PNG sprite families (4-dir) +
+// benchmark PNGs. SVG sets purged 2026-12-31.
+export const MODELS = ['sprite/cop-down','sprite/cop-left','sprite/cop-right','sprite/cop-up',
+  'sprite/down-down','sprite/down-left','sprite/down-right','sprite/down-up',
+  'sprite/grandma-down','sprite/grandma-left','sprite/grandma-right','sprite/grandma-up',
+  'sprite/player-down','sprite/player-left','sprite/player-right','sprite/player-up',
+  'sprite/rock-down','sprite/rock-left','sprite/rock-right','sprite/rock-up',
+  'sprite/side-down','sprite/side-left','sprite/side-right','sprite/side-up',
+  'benchmark/player','benchmark/npc-grandma','benchmark/street-props'];
 export const PALETTES = [ // hue-rotate degrees + label, OG-adjacent
   ['municipal', 0], ['magenta-shift', 40], ['harbour', 90], ['moss', 140],
   ['rust', 180], ['night-bus', 220], ['sodium', 270], ['rain', 315],
@@ -129,16 +124,16 @@ export const ZONE_BIAS = {
   'main-street': [['commuter', 3], ['shopper', 3], ['vendor', 2], ['crew', 1]],
 };
 const ROLE_MODEL = {
-  vendor: ['bodega/mira', 'skin/bodega'], grandmother: ['church/eileen', 'sprite/grandma'],
-  elder: ['elder/elder', 'sprite/grandma'], musician: ['musician/musician'],
-  busker: ['musician/musician'], nightlife: ['nightlife/nightlife_regular', 'skin/nightlife'],
-  conspiracy: ['conspiracy/conspiracy_uncle'], cyclist: ['pedestrians/helmet_cyclist'],
-  skater: ['pedestrians/skater'], shopper: ['pedestrians/market_shopper'],
-  commuter: ['pedestrians/rain_commuter', 'delivery/transit_passenger_rain'],
-  delivery: ['delivery/delivery_worker_cedar', 'delivery/delivery_worker_rush'],
-  worker: ['pedestrians/night_worker', 'delivery/delivery_worker_rush'],
-  hustler: ['hustler', 'skin/hustler'], outreach: ['church/eileen', 'skin/church'],
-  student: ['pedestrians/punk', 'skin/pedestrian'], neighbour: ['skin/neighbor', 'sprite/side'],
+  vendor: ['sprite/side-down', 'sprite/down-down'], grandmother: ['sprite/grandma-down'],
+  elder: ['sprite/grandma-down'], musician: ['sprite/down-down'],
+  busker: ['sprite/down-down'], nightlife: ['sprite/side-down', 'sprite/rock-down'],
+  conspiracy: ['sprite/rock-down'], cyclist: ['sprite/side-right'],
+  skater: ['sprite/side-left'], shopper: ['sprite/down-down'],
+  commuter: ['sprite/down-down', 'sprite/side-down'],
+  delivery: ['sprite/rock-down', 'sprite/player-down'],
+  worker: ['sprite/down-down', 'sprite/rock-down'],
+  hustler: ['sprite/side-down'], outreach: ['sprite/grandma-down', 'sprite/down-down'],
+  student: ['sprite/side-down', 'sprite/down-down'], neighbour: ['sprite/side-down'],
 };
 
 export function combinatorialSpace() {
@@ -223,7 +218,7 @@ export function drawProcPerson(ctx, body) {
   const dir = (body.vy ?? body.dy ?? 1) < 0 ? 'up' : 'down';
   const base = RealArt.get(`layers/base_${dir}.png`) || RealArt.get('layers/base_down.png');
   if (!base) return RealArt.drawBody(ctx, { ...body, type: p.role });
-  const w = 32 * p.scale, h = 48 * p.scale, x = body.x - w / 2, y = body.y - h + 10;
+  const w = 46 * p.scale, h = 69 * p.scale // ART VISIBLE scale, x = body.x - w / 2, y = body.y - h + 10;
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.fillRect(body.x - 13 * p.scale, body.y + 8, 26 * p.scale, 4);
   const stack = [['bottom', p.clothing.bottom], ['feet', p.clothing.feet],
