@@ -218,7 +218,10 @@ export function drawProcPerson(ctx, body) {
   const dir = (body.vy ?? body.dy ?? 1) < 0 ? 'up' : 'down';
   const base = RealArt.get(`layers/base_${dir}.png`) || RealArt.get('layers/base_down.png');
   if (!base) return RealArt.drawBody(ctx, { ...body, type: p.role });
-  const w = 46 * p.scale, h = 69 * p.scale // ART VISIBLE scale, x = body.x - w / 2, y = body.y - h + 10;
+  // ART VISIBLE scale (2026-12-31: x/y were inside this comment,
+  // so drawProcPerson threw ReferenceError every frame and the
+  // draw pass died before player/HUD — black-gameplay P0).
+  const w = 46 * p.scale, h = 69 * p.scale, x = body.x - w / 2, y = body.y - h + 10;
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.fillRect(body.x - 13 * p.scale, body.y + 8, 26 * p.scale, 4);
   const stack = [['bottom', p.clothing.bottom], ['feet', p.clothing.feet],
@@ -228,10 +231,10 @@ export function drawProcPerson(ctx, body) {
   ctx.drawImage(base, x, y, w, h);
   for (const [kind, value] of stack) {
     const img = layerImg(kind, value, dir); if (!img) continue;
-    if (kind === 'top' && p.palette[1] && 'filter' in ctx) {
-      ctx.save(); ctx.filter = `hue-rotate(${p.palette[1]}deg)`;
-      ctx.drawImage(img, x, y, w, h); ctx.restore();
-    } else ctx.drawImage(img, x, y, w, h);
+    // No per-person ctx.filter hue-rotate: it forces a full
+    // offscreen pass per body per frame (fps defect). Palette
+    // variety comes from clothing picks themselves.
+    ctx.drawImage(img, x, y, w, h);
   }
   return true;
 }
