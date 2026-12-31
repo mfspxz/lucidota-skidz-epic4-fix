@@ -16,6 +16,14 @@ const ITEM_LIST = [
   { id: 'coffee', name: 'Rainy-Day Coffee', description: 'A fictional warm drink with no simulated health claims.', category: 'consumable', buyPrice: 4, sellPrice: 2, maxStack: 99 },
   { id: 'green_label', name: 'Green Label', description: 'A fictional sealed bag of the block’s benchmark product — bought at $5 from a vendor, resold at $7 to a dealer (production package U-036). Entirely invented merchandise.', category: 'handoff', buyPrice: 5, sellPrice: 7, maxStack: 99 },
   { id: 'black_market', name: 'Black Market', description: 'A fictional bundle traded under that name on the blanket; the $12 ask everyone on the block quotes (production package U-037/U-038).', category: 'resale', buyPrice: 12, sellPrice: 8, maxStack: 99 },
+  { id: 'trike_sign_tee', name: 'Trike Sign Tee', description: 'CUTESHITTY / EAT PUSSY OR DIE / BRO, screen-printed crooked on purpose. Wearable merch.', category: 'merch', buyPrice: 25, sellPrice: 10, maxStack: 99 },
+  { id: 'boots_stamp_hoodie', name: 'Boots Stamp Hoodie', description: 'Miss Information Boots RECEIVED stamp, rotated red, over the heart. Wearable merch.', category: 'merch', buyPrice: 40, sellPrice: 16, maxStack: 99 },
+  { id: 'pony_glitter', name: 'Pony Glitter (Pocket)', description: 'Regulation sparkle. Apply liberally; de-escalation not guaranteed.', category: 'merch', buyPrice: 12, sellPrice: 5, maxStack: 99 },
+  { id: 'complaint_pad', name: 'Complaint Form Pad', description: 'Fifty blank CD-#### forms. The silent glare, in triplicate.', category: 'merch', buyPrice: 6, sellPrice: 2, maxStack: 99 },
+  { id: 'balmoral_tee', name: 'Balmoral House Rules Tee', description: 'EYES YES. HANDS NO. TIPS LOUD. Wearable merch.', category: 'merch', buyPrice: 25, sellPrice: 10, maxStack: 99 },
+  { id: 'hobo_cop_cap', name: 'Hobo Cop Cap', description: 'Badge sold separately. Four hooves, one badge, zero fixed address. Wearable merch.', category: 'merch', buyPrice: 18, sellPrice: 7, maxStack: 99 },
+  { id: 'sparkle_pony_plush', name: 'Metal Sparkle Pony Plush', description: 'Chrome-look plush, rainbow mane, tiny trike sold separately.', category: 'merch', buyPrice: 30, sellPrice: 12, maxStack: 99 },
+  { id: 'famation_poster', name: 'FAMATION Poster', description: 'LOUDLY SUPPORT, gold banner. The praise is the joke.', category: 'merch', buyPrice: 9, sellPrice: 3, maxStack: 99 },
 ];
 
 const UPGRADE_LIST = [

@@ -1651,6 +1651,114 @@
    "zone": "hastings_100block",
    "event": "balmoral",
    "origin": "agent-generated-2026-12-31"
+  },
+  {
+   "id": "dlg-207",
+   "line": "Glitter Gwen: 'I am not high-maintenance, I am high-visibility. Safety first.'",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-208",
+   "line": "Professor Pigeon: 'Objection. Sustained. Now tip.'",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-209",
+   "line": "Night Bus Nadia: 'Last bus is a rumour. I am a schedule.'",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-210",
+   "line": "Buff Crew Bev: 'I buff tags and egos. Both come back shinier.'",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-211",
+   "line": "SRO Sam: 'My booth, my plaque, my opinions. In that order.'",
+   "role": "balmoral_regular",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-212",
+   "line": "Velvet Vice: 'Val and I split the velvet market. Monopoly is illegal, duopoly is showbiz.'",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-213",
+   "line": "Madame Ledger: 'The books balance. Your story does not.'",
+   "role": "balmoral_coatcheck",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-214",
+   "line": "Cherry Chrome: 'He brings glitter, I bring the invoice. Romance is accounting.'",
+   "role": "balmoral_dancer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-215",
+   "line": "Big Dee: 'Door list is a consent list. You are not on either.'",
+   "role": "balmoral_bouncer",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-216",
+   "line": "Marla Pour: 'Water is free. Pride is full price.'",
+   "role": "balmoral_bartender",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-217",
+   "line": "DJ Pantydrop: 'Request denied. The playlist has a thesis and you are a footnote.'",
+   "role": "balmoral_dj",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
+  },
+  {
+   "id": "dlg-218",
+   "line": "Coats McGee: 'Lost coat? Found secrets. Trade you.'",
+   "role": "balmoral_coatcheck",
+   "time": "night",
+   "zone": "hastings_100block",
+   "event": "balmoral",
+   "origin": "agent-generated-2026-12-31-expansion"
   }
  ],
  "factionBands": [

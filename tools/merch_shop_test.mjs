@@ -1,0 +1,32 @@
+import { readFileSync } from 'node:fs';
+import { createMerchShop, MERCH_ITEMS } from '../client/js/merch-shop.js';
+import { ITEMS } from '../client/js/v1-economy.js';
+const J = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+const merch = J('../client/data/merch-block.json');
+let pass = 0, fail = 0;
+const check = (n, ok) => { ok ? pass++ : fail++; if (!ok) console.log('FAIL', n); };
+check('8 merch items', MERCH_ITEMS.length === 8);
+const stall = merch.stalls.find(s => s.id === 'merch-main-10');
+check('merch stall exists', !!stall);
+for (const item of MERCH_ITEMS) {
+  check(`${item.id} in economy catalog`, !!ITEMS[item.id] && ITEMS[item.id].category === 'merch');
+  const line = stall.inventory.find(i => i.itemId === item.id);
+  check(`${item.id} stall price=catalog`, !!line && line.buyPrice === ITEMS[item.id].buyPrice);
+  check(`${item.id} registry catalog`, merch.registry.lines.some(l => l.itemId === item.id && l.resolvesTo === 'catalog'));
+}
+const inv = { trike_sign_tee: 1, hobo_cop_cap: 1 };
+const store = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
+const shop = createMerchShop({ inventory: () => inv, storage: store });
+check('owned lists bought only', shop.owned().length === 2);
+check('wear owned ok', shop.wear('trike_sign_tee').ok);
+check('wear unowned refused', !shop.wear('boots_stamp_hoodie').ok);
+check('unknown refused', !shop.wear('nope').ok);
+check('outfit cosmetic shape', shop.outfitCosmetic().render.title.includes('EAT PUSSY'));
+shop.wear('hobo_cop_cap');
+check('two slots worn', Object.keys(shop.worn()).length === 2);
+const shop2 = createMerchShop({ inventory: () => inv, storage: store });
+check('worn persists', shop2.worn().torso === 'trike_sign_tee');
+shop.unwear('torso');
+check('unwear works', !shop.worn().torso);
+console.log(`merch-shop: ${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);

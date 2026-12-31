@@ -36,6 +36,10 @@
   {
    "id": "sign-coat-check",
    "text": "COATS $2. SECRETS FREE. CHARGERS BY NEGOTIATION."
+  },
+  {
+   "id": "sign-merch",
+   "text": "HOUSE MERCH AT THE SKIDZ STALL ON MAIN \u2014 WEAR THE RULES"
   }
  ],
  "cast": [
@@ -158,6 +162,86 @@
    "bio": "Organizes the 2am walk-home train. Nobody leaves alone who doesn't want to.",
    "adult": true,
    "fictional": true
+  },
+  {
+   "id": "glitter-gwen",
+   "name": "Glitter Gwen",
+   "role": "dancer",
+   "age": 34,
+   "personType": "balmoral-dancer",
+   "bio": "Glitter is not a phase, it is a pension plan.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "professor-pigeon",
+   "name": "Professor Pigeon",
+   "role": "regular / tribunal counsel",
+   "age": 29,
+   "personType": "balmoral-regular",
+   "bio": "Appointed counsel by the absurd tribunal. Tips in exact change and case law.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "night-bus-nadia",
+   "name": "Night Bus Nadia",
+   "role": "dancer",
+   "age": 37,
+   "personType": "balmoral-dancer",
+   "bio": "Works the pole, rides the N19, knows every driver by first name.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "buff-crew-bev",
+   "name": "Buff Crew Bev",
+   "role": "dancer / poster crew",
+   "age": 45,
+   "personType": "balmoral-dancer",
+   "bio": "Buffs rival tags by day, headlines Standards & Practices by night.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "sro-sam",
+   "name": "SRO Sam",
+   "role": "regular",
+   "age": 52,
+   "personType": "balmoral-regular",
+   "bio": "Thirty years on the block. His booth has a plaque. He paid for the plaque.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "velvet-vice",
+   "name": "Velvet Vice",
+   "role": "dancer",
+   "age": 28,
+   "personType": "balmoral-dancer",
+   "bio": "Stage name legally distinct from Velvet Val. The feud is choreographed. The tips are real.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "madame-ledger",
+   "name": "Madame Ledger",
+   "role": "house accountant / dancer emerita",
+   "age": 58,
+   "personType": "balmoral-coatcheck",
+   "bio": "Counts the house money, the tips, and the lies. Only two of those balance.",
+   "adult": true,
+   "fictional": true
+  },
+  {
+   "id": "cherry-chrome",
+   "name": "Cherry Chrome",
+   "role": "dancer",
+   "age": 30,
+   "personType": "balmoral-dancer",
+   "bio": "Metal sparkle pony's favourite duet partner. He whinnies, she invoices.",
+   "adult": true,
+   "fictional": true
   }
  ],
  "jokes": [
@@ -184,7 +268,19 @@
   "My heels are six inches and my boundaries are higher.",
   "Everybody wants a lap dance, nobody wants to fund the laundry. Glitter math.",
   "Ask, don't grab. It's not a farmers market and I'm not a melon.",
-  "The motto's on the poster, the poster's on the wall, the wall's seen worse than you."
+  "The motto's on the poster, the poster's on the wall, the wall's seen worse than you.",
+  "Glitter Gwen: 'I am not high-maintenance, I am high-visibility. Safety first.'",
+  "Professor Pigeon: 'Objection. Sustained. Now tip.'",
+  "Night Bus Nadia: 'Last bus is a rumour. I am a schedule.'",
+  "Buff Crew Bev: 'I buff tags and egos. Both come back shinier.'",
+  "SRO Sam: 'My booth, my plaque, my opinions. In that order.'",
+  "Velvet Vice: 'Val and I split the velvet market. Monopoly is illegal, duopoly is showbiz.'",
+  "Madame Ledger: 'The books balance. Your story does not.'",
+  "Cherry Chrome: 'He brings glitter, I bring the invoice. Romance is accounting.'",
+  "Big Dee: 'Door list is a consent list. You are not on either.'",
+  "Marla Pour: 'Water is free. Pride is full price.'",
+  "DJ Pantydrop: 'Request denied. The playlist has a thesis and you are a footnote.'",
+  "Coats McGee: 'Lost coat? Found secrets. Trade you.'"
  ],
  "quests": [
   {
@@ -249,6 +345,54 @@
     "respect": 5
    },
    "fail": "Posters up crooked: Madame Midnight makes you redo them. Standards."
+  },
+  {
+   "id": "balmoral-merch-run",
+   "title": "Merch Run For The House",
+   "giver": "madame-ledger",
+   "summary": "Pick up house merch from the SKIDZ stall on Main and bring it to coat check. Madame Ledger counts every shirt twice.",
+   "objectives": [
+    "Buy any 2 merch items on Main",
+    "Deliver to Coats McGee",
+    "Survive Madame Ledger's audit"
+   ],
+   "reward": {
+    "respect": 8,
+    "unlock": "house-merch-discount"
+   },
+   "fail": "Short a shirt: you wear the FAMATION poster as a hat for a week."
+  },
+  {
+   "id": "balmoral-glitter-cleanup",
+   "title": "Glitter Cleanup Crew",
+   "giver": "glitter-gwen",
+   "summary": "Glitter from Friday night has achieved sentience in the alley. Sweep three glitter drifts before Professor Pigeon files a claim.",
+   "objectives": [
+    "Sweep glitter drift at the door",
+    "Sweep glitter drift in the alley",
+    "Report to Glitter Gwen"
+   ],
+   "reward": {
+    "respect": 6,
+    "unlock": "pocket-glitter"
+   },
+   "fail": "Leave it: the alley sparkles forever. Gwen calls that a win, Ledger does not."
+  },
+  {
+   "id": "balmoral-pony-duet",
+   "title": "Pony Duet Night",
+   "giver": "cherry-chrome",
+   "summary": "Metal Sparkle Pony wants a duet. Bring the trike, whinny on cue, split the tips fairly or Big Dee splits you.",
+   "objectives": [
+    "Bring the trike to the Balmoral door",
+    "Whinny at Cherry Chrome's cue",
+    "Split tips 50/50, witnessed"
+   ],
+   "reward": {
+    "respect": 12,
+    "unlock": "duet-night"
+   },
+   "fail": "Skim the tips: neigh means neigh, and also means banned."
   }
  ],
  "clothingSets": {

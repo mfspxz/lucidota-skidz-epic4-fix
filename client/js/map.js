@@ -86,24 +86,30 @@ const SLICE_NORTH = projectLat(49.2845);
 // Street cross-sections are real metres (LIFE-SIZE): 8 m of
 // asphalt on the avenues and cross streets, 10 m on the
 // arterials (Hastings, Prior/Terminal, Main, Clark).
+// Avenue latitudes: OSM median at Main Street, audited
+// 2026-12-31 vs data/osm-dtes-core-raw.json (tools/
+// map_reality_audit.mjs). Real avenues run diagonal (Hastings
+// lat varies ~140 m Cambie->Clark); game draws them horizontal
+// at their Main-Street latitude — labelled simplification.
+// Prior spec was 49.27300, 419 m south of real Prior at Main.
 const AVENUE_SPECS = [
-  { name: 'Alexander Street', lat: 49.28390, heightM: 8 },
-  { name: 'Powell Street', lat: 49.28333, heightM: 8 },
-  { name: 'Cordova Street', lat: 49.28220, heightM: 8 },
-  { name: 'Hastings Street', lat: 49.28151, heightM: 10 },
-  { name: 'Pender Street', lat: 49.28080, heightM: 8 },
-  { name: 'Keefer Street', lat: 49.27935, heightM: 8 },
-  { name: 'Georgia Street', lat: 49.27843, heightM: 8 },
-  { name: 'Union Street', lat: 49.27760, heightM: 8 },
-  { name: 'Prior Street / Terminal Avenue', lat: 49.27300, heightM: 10 },
+  { name: 'Alexander Street', lat: 49.28409, heightM: 8 },
+  { name: 'Powell Street', lat: 49.28320, heightM: 8 },
+  { name: 'Cordova Street', lat: 49.28229, heightM: 8 },
+  { name: 'Hastings Street', lat: 49.28135, heightM: 10 },
+  { name: 'Pender Street', lat: 49.28039, heightM: 8 },
+  { name: 'Keefer Street', lat: 49.27948, heightM: 8 },
+  { name: 'Georgia Street', lat: 49.27858, heightM: 8 },
+  { name: 'Union Street', lat: 49.27770, heightM: 8 },
+  { name: 'Prior Street / Terminal Avenue', lat: 49.27677, heightM: 10 },
 ];
 // Cross-street longitudes: median OSM geometry at Hastings from
 // data/osm-dtes-core-raw.json (2026-12-31 lane PLAY). East of Gore
 // the old specs sat 154-364 m west of the real streets (compressed
 // grid vs OSM buildings); Dunlevy/Princess/Vernon were missing.
 const CROSS_SPECS = [
-  ['Cambie Street', -123.10984],
-  ['Abbott Street', -123.10780],
+  ['Cambie Street', -123.11032], // OSM @Hastings audited 2026-12-31
+  ['Abbott Street', -123.10748], // OSM @Hastings audited 2026-12-31
   ['Carrall Street', -123.10415],
   ['Columbia Street', -123.10245],
   ['Main Street', -123.09998],
