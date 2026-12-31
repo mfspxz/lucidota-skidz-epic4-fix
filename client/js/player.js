@@ -10,6 +10,7 @@ import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
 import { currentAppearance } from './systems/appearance.js';
 import { slopeSpeedFactor } from './elevation.js'; // TOPOGRAPHY (2026-11-23): slope physics
+import { Sprites } from './assets.js'; // real player sprite (2026-12-31 visual fix)
 
 const HALF_WIDTH = 6;
 const HALF_HEIGHT = 8;
@@ -217,6 +218,23 @@ export const Player = {
     const bumpNudge = this.bumpAge < 0.18 ? -this.bumpDir * 3 * (1 - this.bumpAge / 0.18) : 0;
     ctx.translate(Math.round(this.x + (this.bumpAxis === 'x' ? bumpNudge : 0)), Math.round(this.y + (this.bumpAxis === 'y' ? bumpNudge : 0)));
     ctx.imageSmoothingEnabled = false;
+
+    // Real art first (2026-12-31): the player sprite set was
+    // loaded by assets.js but the player drew procedural
+    // rects. Sprite is 96x128 authored, drawn 48x64 with
+    // boot soles at +11 (same feet line as the figure).
+    // Procedural figure below stays the not-loaded fallback.
+    const moving = Math.abs(this.vx || 0) + Math.abs(this.vy || 0) > 1;
+    const frame = moving ? Math.abs(Math.floor((this.x + this.y) / 24)) % 2 : 0;
+    const sprite = Sprites.get('player', this.facing || 'down', frame)
+      || Sprites.get('player', 'down', 0);
+    if (sprite) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.fillRect(-17, 9, 34, 5);
+      ctx.drawImage(sprite, -24, -53, 48, 64);
+      ctx.restore();
+      return;
+    }
 
     // Closure Lane F, Unit 4: the figure paints from the
     // appearance module — the chosen look's six slots, and

@@ -82,8 +82,11 @@ function buildRelief() {
       // 5 m contour lines: cells straddling a multiple of 5 m
       // darken, so the bench/bluff read as surveyed ground.
       const band = Math.abs(((h % 5) + 5) % 5);
-      if (Math.min(band, 5 - band) < 0.35 && alpha < 120) {
-        red = 20; green = 26; blue = 40; alpha = 120;
+      // 2026-12-31: contour alpha 120 painted over building
+      // art (relief is last in ground pass) — 36 reads as
+      // surveyed ground without burying the façades.
+      if (Math.min(band, 5 - band) < 0.35 && alpha < 36) {
+        red = 20; green = 26; blue = 40; alpha = 36;
       }
       img.data[i] = red;
       img.data[i + 1] = green;

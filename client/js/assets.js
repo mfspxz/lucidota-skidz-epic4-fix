@@ -27,15 +27,19 @@ function expectedFiles() {
   for (const name of STATIC_SPRITES) files.push({ key: name, url: `assets/sprites/${name}.png` });
   for (const name of TILES) files.push({ key: name, url: `assets/tiles/${name}.png` });
   // WO-8: the illustrative park renders (Cute City proper style).
-  for (const park of PARKS) files.push({ key: `park:${park.id}`, url: `assets/parks/${park.id}.png` });
-  files.push({ key: `park:${BLOOD_ALLEY.id}`, url: `assets/parks/${BLOOD_ALLEY.id}.png` });
+  // VISUAL FIX (2026-12-31): small derivatives (max 768/1024px)
+  // — originals are 2400px / 292MB of building portraits drawn
+  // into ~200px rects; firing all of them at import starved
+  // every small sprite and the player saw procedural fallback.
+  for (const park of PARKS) files.push({ key: `park:${park.id}`, url: `assets/parks/small/${park.id}.webp`, heavy: true });
+  files.push({ key: `park:${BLOOD_ALLEY.id}`, url: `assets/parks/small/${BLOOD_ALLEY.id}.webp`, heavy: true });
   // WO-8 (Zack's official art): the named alleys' ground textures.
-  files.push({ key: 'alley:piss-alley', url: 'assets/parks/official/piss-alley.png' });
-  files.push({ key: 'alley:ashtrey-alley', url: 'assets/parks/official/ashtray-alley.png' });
+  files.push({ key: 'alley:piss-alley', url: 'assets/parks/small/piss-alley.webp', heavy: true });
+  files.push({ key: 'alley:ashtrey-alley', url: 'assets/parks/small/ashtray-alley.webp', heavy: true });
   // WO-4: the bespoke building portraits + storefront cards
   // (registry: building-art.js).
-  for (const key of BUILDING_ART.values()) files.push({ key: `building:${key}`, url: `assets/buildings/${key}.png` });
-  for (const card of STOREFRONT_CARDS) files.push({ key: `building:${card.key}`, url: `assets/buildings/${card.key}.png` });
+  for (const key of BUILDING_ART.values()) files.push({ key: `building:${key}`, url: `assets/buildings/small/${key}.webp`, heavy: true });
+  for (const card of STOREFRONT_CARDS) files.push({ key: `building:${card.key}`, url: `assets/buildings/small/${card.key}.webp`, heavy: true });
   // WO-3: the Millennium Gate (geometry: landmarks.js).
   files.push({ key: 'landmark:millennium-gate', url: 'assets/landmarks/millennium-gate.png' });
   // WO-START (v13 integration): Machine 001's cabinet sprite
@@ -76,10 +80,23 @@ function load(timeoutMs = LOAD_TIMEOUT_MS) {
       resolve(Sprites);
     };
     const timer = setTimeout(finish, timeout);
-    Promise.all(expectedFiles().map(loadOne)).then(() => {
-      clearTimeout(timer);
-      finish();
-    });
+    // Priority: small sprites/tiles first (they are the art
+    // the player actually sees at spawn), heavy portraits
+    // after, capped at 6 concurrent so they cannot starve
+    // the shell, the SW, or each other.
+    const files = expectedFiles();
+    const light = files.filter((f) => !f.heavy);
+    const heavy = files.filter((f) => f.heavy);
+    const capped = async (list, cap) => {
+      let i = 0;
+      const workers = Array.from({ length: Math.min(cap, list.length) }, async () => {
+        while (i < list.length) { const f = list[i]; i += 1; await loadOne(f); }
+      });
+      await Promise.all(workers);
+    };
+    capped(light, 12)
+      .then(() => capped(heavy, 6))
+      .then(() => { clearTimeout(timer); finish(); });
   });
   return loadPromise;
 }

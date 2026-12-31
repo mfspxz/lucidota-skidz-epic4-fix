@@ -1008,6 +1008,22 @@ function drawBuilding(ctx, building) {
     ctx.fillRect(d.x, d.y, 1, d.height);
     ctx.fillRect(d.x + d.width - 1, d.y, 1, d.height);
   }
+  // ART VISIBLE (2026-12-31): portrait pool loads heavy/capped,
+  // spawn façades were flat slabs for minutes. Light shop-tile
+  // PNGs (sub-KB, load instantly) band every south façade now;
+  // bespoke portrait replaces whole building when it arrives.
+  {
+    const shops = ['shop_bodega', 'shop_bar', 'shop_hotel', 'shop_pharmacy'];
+    const tile = RealArt.get(`tiles/${shops[(building.hash ?? hashId(building.id)) % shops.length]}.png`);
+    const b = building.bounds;
+    if (tile && b && b.width > 64) {
+      ctx.save();
+      tracePolygon(ctx, building.points); ctx.clip();
+      const bandH = 44, y = b.y + b.height - bandH;
+      for (let x = b.x; x < b.x + b.width; x += 64) ctx.drawImage(tile, x, y, 64, bandH);
+      ctx.restore();
+    }
+  }
   // The raised roof.
   ctx.save();
   ctx.translate(0, -H);
