@@ -62,6 +62,7 @@ import { DIALOGUE_EVENTS } from './systems/dialogue.js';
 import { Entities } from './v1-entities.js';
 import NEWYEAR_EVENT from '../data/newyear-event.json' with { type: 'json' };
 import { Loot } from './loot.js';
+import { createIntegration } from './integration.js';
 import { createHudState, drawHud, pushFeed, pushToast, noteDamage } from './hud.js';
 import { createZoneStatusFeed, zoneAtAll, zoneById } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
@@ -72,6 +73,7 @@ import {
 import * as Manuals from './systems/manuals.js';
 import { gateDepthCap } from './landmarks.js';
 import { createMenus } from './menus.js';
+import { createComplaints } from './complaints.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -105,6 +107,8 @@ const hudState = createHudState();
 game.hud = hudState;
 game.hudFeed = (t) => pushFeed(hudState, t, performance.now() / 1000);
 game.hudToast = (t) => pushToast(hudState, t, performance.now() / 1000);
+// Complaints Department: Miss Information Boots, desk east of spawn.
+game.complaints = createComplaints({ x: Player.x + 220, y: Player.y + 60, storage: typeof localStorage !== 'undefined' ? localStorage : null });
 const combatWorld = createCombatWorld({
   onHit: null,
   onDamage: (e) => {
@@ -131,6 +135,15 @@ game.combat = {
     hit,
   ),
 };
+// Seam integration: enemy-ai, loot-on-death, heat/herdReact,
+// stamina spend, NYE beats. Events drained from combatWorld.
+game.seams = createIntegration({
+  playerRef: Player, stamina: game.combat.stamina,
+  onBeat: (beat) => UI.showPrompt(`🎆 ${beat.title} — ${beat.line}`),
+  onLoot: (drops) => { if (drops.length) UI.showPrompt(`Loot: ${drops.map((d) => `${d.name} x${d.qty}`).join(', ')}`); },
+  onPlayerDamage: (dmg) => { Player.stats.health = Math.max(0, Player.stats.health - dmg); },
+});
+let seamEventCursor = 0;
 
 let canvas;
 let ctx;
@@ -1887,7 +1900,18 @@ function update(dt) {
     }
   }
   if (Input.isPressed('throw-weapon')) combatWorld.throwWeapon(Player, game.weaponLoadout);
+  if (game.complaints.near(Player.x, Player.y)) {
+    UI.showPrompt('E — COMPLAINTS DEPARTMENT (Miss Information Boots)');
+    if (Input.isPressed('interact') && !game.complaints.open) {
+      game.complaints.openUI((entry) => game.hudToast(`${entry.id} ${entry.stamp} · REP +${entry.repDelta}`));
+    }
+  }
   combatWorld.update(dt, [{ actor: Player, loadout: game.weaponLoadout }], game.npcBodies || []);
+  for (; seamEventCursor < combatWorld.events.length; seamEventCursor += 1) {
+    const e = combatWorld.events[seamEventCursor];
+    if (e.type === 'hit') game.seams.handleDamage(e, game.npcBodies || []);
+  }
+  game.seams.step(dt, { player: Player, bodies: game.npcBodies || [], hourFloat: game.hour });
   for (const visual of stainVisuals) {
     if (visual.player.ended) visual.player.restart();
     visual.player.step(dt);
@@ -1981,6 +2005,7 @@ function draw() {
   // whatever pile is currently airborne.
   drawPortCranes(ctx, camera, portState);
   combatWorld.draw(ctx, camera, [{ actor: Player, loadout: game.weaponLoadout }]);
+  game.complaints.draw(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
