@@ -1,0 +1,2346 @@
+{
+ "model": "skidz-telemetry-zones",
+ "version": 1,
+ "generated": "2026-12-31",
+ "purpose": "Herd-traffic zones over the 674 NPC spawn spots: type, 24h intensity, directional vectors to neighbour zones, mapped to real Vancouver/DTES telemetry. Companion to population-density.json (people-present ranges); this file is flow/shape, that file is magnitude.",
+ "method": "Zone centres on real street geometry (map.js OSM medians). Hourly curves are normalized shapes per type: transit from TransLink Expo hourly profile, commercial from City Water St counts, market from DTES Street Market hours, others DERIVED from population-density.json zone curves. peakWeight is relative herd share anchored to cited volumes, NOT a headcount. Vectors: 4 nearest zones, bearing true-north, weight = neighbour peakWeight x 300/distanceM capped 1. No hourly pedestrian count exists for most DTES blocks - labelled per zone.",
+ "coverage": "30 zones covering Cambie-Clark, Alexander-Prior/Terminal: every spawn spot falls in >=1 zone radius (verify in spawner). Gaps: no per-block pedestrian series east of Gore (UNKNOWN), no DTES share of homeless PiT (unpublished), Chinatown footfall uncounted.",
+ "modifiers": {
+  "chequeDay": {
+   "multiplier": [
+    1.25,
+    1.4
+   ],
+   "appliesToTypes": [
+    "shelter",
+    "market",
+    "service"
+   ],
+   "basis": "T16 - last Wednesday monthly + 2 days"
+  },
+  "eventSpike": {
+   "appliesTo": [
+    "stadium-chinatown-station"
+   ],
+   "multiplier": [
+    1.29,
+    2.16
+   ],
+   "basis": "T05 event ridership"
+  },
+  "newYearEve": {
+   "appliesToTypes": [
+    "nightlife",
+    "commercial",
+    "transit"
+   ],
+   "note": "Dec 31 23:00-00:30 beats in newyear-event.json; magnitude UNKNOWN, shape only"
+  }
+ },
+ "sources": [
+  {
+   "id": "T01",
+   "name": "Water St Pedestrian Zone Pilot counts (12,600/15,900/25,300 pre; 19,200/21,500/31,700 pilot daily by block)",
+   "publisher": "City of Vancouver",
+   "url": "https://council.vancouver.ca/20241023/documents/pspc2_PDF.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T02",
+   "name": "Water St memo Aug 2024 Saturday peak hour 2,734 Steam Clock block",
+   "publisher": "City of Vancouver",
+   "url": "https://Vancouver.Ca/files/cov/2024-08-02-memo-updates-on-the-water-st-pedestrian-zone-pilot.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T03",
+   "name": "Hastings corridor: 68,000 daily transit trips routes 14/16/20/R5/N35; buses every 90s busiest sections; ~1,000 buses/day",
+   "publisher": "City of Vancouver / TransLink",
+   "url": "https://vancouver.ca/streets-transportation/hastings-street-transit-improvements.aspx",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T04",
+   "name": "SkyTrain boardings: Waterfront 10,684,000, Stadium-Chinatown 4,803,000 (2025); Main St-Science World 3,620,000",
+   "publisher": "TransLink",
+   "url": "https://buzzer.translink.ca/2026/06/the-top-10-busiest-skytrain-stations-and-bus-routes-of-2025/",
+   "label": "PROVEN (Main St secondary)"
+  },
+  {
+   "id": "T05",
+   "name": "Stadium-Chinatown event ridership +29% 2024, +116% concert period",
+   "publisher": "TransLink",
+   "url": "https://www.translink.ca/news/2025/may/transit%20growth%20outpaces%20driving%20growth%20in%20metro%20vancouver",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T06",
+   "name": "Bus boardings 2024: 16 = 5,316,000; R5 Hastings = 4,347,000; 20 Victoria ~4.05M (2025)",
+   "publisher": "TransLink TSPR via Buzzer",
+   "url": "https://buzzer.translink.ca/2025/05/the-top-10-most-popular-bus-routes-in-2024/",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T07",
+   "name": "Main & Hastings corner >100 people present, washrooms 500-600/day (2001)",
+   "publisher": "City of Vancouver",
+   "url": "https://council.vancouver.ca/previous_years/010802/pe9.htm",
+   "label": "PROVEN historical floor"
+  },
+  {
+   "id": "T08",
+   "name": "Encampment counts: E Hastings peak 180 structures 2022; CRAB Park ~70 residents",
+   "publisher": "City of Vancouver / BC Housing",
+   "url": "http://vancouver.ca/news-calendar/city-of-vancouver-to-bring-east-hastings-encampment-to-a-close.aspx",
+   "label": "PROVEN floor, DERIVED zone"
+  },
+  {
+   "id": "T09",
+   "name": "DTES Street Market 52 E Cordova, Mon-Sat 10:00-16:30",
+   "publisher": "place listing",
+   "url": "https://meta.ai?place_id=1681505976973673",
+   "label": "PROVEN location/hours, volume UNKNOWN"
+  },
+  {
+   "id": "T10",
+   "name": "Insite visits 480-1,028/day across years (conflict set, not averaged)",
+   "publisher": "Vancouver Coastal Health",
+   "url": "https://en.wikipedia.org/wiki/Insite",
+   "label": "PROVEN range"
+  },
+  {
+   "id": "T11",
+   "name": "0-300 E Hastings vendor corridor; 100-block highest low-income housing concentration",
+   "publisher": "The Mainlander / City",
+   "url": "https://themainlander.com/2015/11/17/city-launches-major-crackdown-on-street-vendors-and-homeless-coincides-with-opening-of-sequel-138-condos/",
+   "label": "DERIVED"
+  },
+  {
+   "id": "T12",
+   "name": "SRO stock 6,681 units / 7,000+ tenants (2019 survey); ~7,400 designated rooms 2025",
+   "publisher": "City of Vancouver",
+   "url": "https://vancouver.ca/files/cov/2022-05-11-housing-needs-report-consideration-for-downtown-eastside.pdf",
+   "label": "PROVEN stock"
+  },
+  {
+   "id": "T13",
+   "name": "Chinatown 1,821 residents 2016; no pedestrian footfall series exists",
+   "publisher": "City of Vancouver",
+   "url": "https://council.vancouver.ca/20220608ag/documents/cfsc1_000.pdf",
+   "label": "PROVEN residents, footfall UNKNOWN"
+  },
+  {
+   "id": "T14",
+   "name": "Strathcona 13,235 residents 2021",
+   "publisher": "City of Vancouver",
+   "url": "https://Vancouver.Ca/files/cov/social-indicators-profile-strathcona.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T15",
+   "name": "DTES jobs 21,105 employed in plan area 2016",
+   "publisher": "City of Vancouver",
+   "url": "https://vancouver.ca/files/cov/jobs-and-economy-snapshot-dtes.pdf",
+   "label": "PROVEN"
+  },
+  {
+   "id": "T16",
+   "name": "Cheque effect +40% overdose deaths post-payment; service visits +55% cheque day",
+   "publisher": "BCCDC / Atira",
+   "url": "https://www.arts.ubc.ca/news/a-sociologist-responds-to-the-overdose-crisis/",
+   "label": "PROVEN pulse, DERIVED multiplier"
+  },
+  {
+   "id": "T17",
+   "name": "Homeless PiT 2025: 2,715 people, 763 unsheltered, citywide, no DTES breakdown",
+   "publisher": "City of Vancouver",
+   "url": "https://council.vancouver.ca/20260414/documents/r1.pdf",
+   "label": "PROVEN citywide, zone share UNKNOWN"
+  },
+  {
+   "id": "T18",
+   "name": "SkyTrain hourly profile Expo 2011 midday ~40% of peak; Sat 65% / Sun 48% of weekday",
+   "publisher": "TransLink via BART review",
+   "url": "https://analytics.bart.gov/sites/default/files/docs/BART%20Access%20Policy%20Update%20-%20Policy%20Context%20and%20Best%20Practices%20Review.pdf",
+   "label": "PROVEN shape, dated"
+  },
+  {
+   "id": "T19",
+   "name": "CoV open data: intersection traffic movement counts + permanent count stations via VanMap; no public per-block DTES pedestrian API series",
+   "publisher": "City of Vancouver",
+   "url": "https://vancouver.ca/streets-transportation/traffic-count-data.aspx",
+   "label": "PROVEN availability, GAP for DTES blocks"
+  }
+ ],
+ "zones": [
+  {
+   "id": "waterfront-station",
+   "name": "Waterfront Station",
+   "type": "transit",
+   "center": {
+    "lat": 49.2859,
+    "lon": -123.1118
+   },
+   "radiusM": 160,
+   "peakWeight": 1.0,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "gastown-steam-clock",
+     "bearingDeg": 341,
+     "distanceM": 436,
+     "weight": 0.551,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 325,
+     "distanceM": 504,
+     "weight": 0.417,
+     "flow": "out"
+    },
+    {
+     "to": "cambie-hastings",
+     "bearingDeg": 344,
+     "distanceM": 509,
+     "weight": 0.354,
+     "flow": "out"
+    },
+    {
+     "to": "abbott-hastings",
+     "bearingDeg": 329,
+     "distanceM": 569,
+     "weight": 0.343,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T04",
+    "T05"
+   ],
+   "confidence": "PROVEN volume / DERIVED curve",
+   "note": "10.68M boardings 2025, region #1"
+  },
+  {
+   "id": "gastown-water-st",
+   "name": "Gastown Water St",
+   "type": "commercial",
+   "center": {
+    "lat": 49.2822,
+    "lon": -123.10415
+   },
+   "radiusM": 220,
+   "peakWeight": 0.95,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "cordova-market",
+     "bearingDeg": 279,
+     "distanceM": 81,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-100block",
+     "bearingDeg": 302,
+     "distanceM": 145,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "alexander-waterfront",
+     "bearingDeg": 213,
+     "distanceM": 226,
+     "weight": 0.465,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 90,
+     "distanceM": 265,
+     "weight": 0.792,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T01",
+    "T02"
+   ],
+   "confidence": "PROVEN footfall",
+   "note": "31,700/day busiest block pilot; Sat peak hr 2,734"
+  },
+  {
+   "id": "gastown-steam-clock",
+   "name": "Steam Clock / Cambie",
+   "type": "commercial",
+   "center": {
+    "lat": 49.2822,
+    "lon": -123.10984
+   },
+   "radiusM": 140,
+   "peakWeight": 0.8,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "cambie-hastings",
+     "bearingDeg": 0,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 270,
+     "distanceM": 148,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "abbott-hastings",
+     "bearingDeg": 297,
+     "distanceM": 167,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "stadium-chinatown-station",
+     "bearingDeg": 357,
+     "distanceM": 323,
+     "weight": 0.789,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T01",
+    "T02"
+   ],
+   "confidence": "PROVEN footfall",
+   "note": "tourist anchor, 37% visitor mix"
+  },
+  {
+   "id": "crab-park",
+   "name": "CRAB Park",
+   "type": "park",
+   "center": {
+    "lat": 49.2848,
+    "lon": -123.1015
+   },
+   "radiusM": 200,
+   "peakWeight": 0.35,
+   "hourlyIntensity": [
+    0.14,
+    0.1,
+    0.08,
+    0.07,
+    0.08,
+    0.14,
+    0.26,
+    0.4,
+    0.52,
+    0.64,
+    0.76,
+    0.85,
+    0.92,
+    0.95,
+    1,
+    0.96,
+    0.88,
+    0.76,
+    0.62,
+    0.46,
+    0.34,
+    0.26,
+    0.2,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "alexander-waterfront",
+     "bearingDeg": 35,
+     "distanceM": 122,
+     "weight": 0.863,
+     "flow": "out"
+    },
+    {
+     "to": "powell-japan-town",
+     "bearingDeg": 326,
+     "distanceM": 197,
+     "weight": 0.76,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-market",
+     "bearingDeg": 20,
+     "distanceM": 322,
+     "weight": 0.559,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 34,
+     "distanceM": 348,
+     "weight": 0.82,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T08"
+   ],
+   "confidence": "DERIVED",
+   "note": "~70 residents Aug 2022 encampment-era"
+  },
+  {
+   "id": "powell-oppenheimer",
+   "name": "Oppenheimer Park",
+   "type": "park",
+   "center": {
+    "lat": 49.28333,
+    "lon": -123.09344
+   },
+   "radiusM": 170,
+   "peakWeight": 0.55,
+   "hourlyIntensity": [
+    0.14,
+    0.1,
+    0.08,
+    0.07,
+    0.08,
+    0.14,
+    0.26,
+    0.4,
+    0.52,
+    0.64,
+    0.76,
+    0.85,
+    0.92,
+    0.95,
+    1,
+    0.96,
+    0.88,
+    0.76,
+    0.62,
+    0.46,
+    0.34,
+    0.26,
+    0.2,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 35,
+     "distanceM": 246,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-jackson-heatley",
+     "bearingDeg": 324,
+     "distanceM": 249,
+     "weight": 0.723,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 67,
+     "distanceM": 321,
+     "weight": 0.562,
+     "flow": "out"
+    },
+    {
+     "to": "heatley-services",
+     "bearingDeg": 306,
+     "distanceM": 349,
+     "weight": 0.516,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T08"
+   ],
+   "confidence": "DERIVED - weakest zone",
+   "note": "no direct daily count exists"
+  },
+  {
+   "id": "cordova-market",
+   "name": "DTES Street Market 52 E Cordova",
+   "type": "market",
+   "center": {
+    "lat": 49.28209,
+    "lon": -123.10305
+   },
+   "radiusM": 120,
+   "peakWeight": 0.6,
+   "hourlyIntensity": [
+    0.04,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.08,
+    0.2,
+    0.42,
+    0.66,
+    0.85,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.62,
+    0.42,
+    0.25,
+    0.14,
+    0.08,
+    0.05,
+    0.04,
+    0.04
+   ],
+   "vectors": [
+    {
+     "to": "hastings-100block",
+     "bearingDeg": 326,
+     "distanceM": 78,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 99,
+     "distanceM": 81,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "alexander-waterfront",
+     "bearingDeg": 192,
+     "distanceM": 206,
+     "weight": 0.509,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 286,
+     "distanceM": 232,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T09"
+   ],
+   "confidence": "PROVEN location/hours, DERIVED volume",
+   "note": "Mon-Sat 10:00-16:30"
+  },
+  {
+   "id": "main-hastings",
+   "name": "Main & Hastings / Carnegie",
+   "type": "shelter",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.09998
+   },
+   "radiusM": 150,
+   "peakWeight": 1.0,
+   "hourlyIntensity": [
+    0.55,
+    0.5,
+    0.46,
+    0.44,
+    0.46,
+    0.55,
+    0.7,
+    0.85,
+    0.95,
+    1,
+    0.92,
+    0.85,
+    0.82,
+    0.82,
+    0.85,
+    0.88,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.66,
+    0.6,
+    0.57
+   ],
+   "vectors": [
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 0,
+     "distanceM": 79,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-100block",
+     "bearingDeg": 90,
+     "distanceM": 179,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-market-0-300",
+     "bearingDeg": 270,
+     "distanceM": 180,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 247,
+     "distanceM": 196,
+     "weight": 0.919,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T07",
+    "T10"
+   ],
+   "confidence": "PROVEN congregation floor",
+   "note": ">100 present 2001 count; busiest by congregation not footfall"
+  },
+  {
+   "id": "hastings-100block",
+   "name": "100-block E Hastings",
+   "type": "shelter",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.10245
+   },
+   "radiusM": 160,
+   "peakWeight": 0.95,
+   "hourlyIntensity": [
+    0.55,
+    0.5,
+    0.46,
+    0.44,
+    0.46,
+    0.55,
+    0.7,
+    0.85,
+    0.95,
+    1,
+    0.92,
+    0.85,
+    0.82,
+    0.82,
+    0.85,
+    0.88,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.66,
+    0.6,
+    0.57
+   ],
+   "vectors": [
+    {
+     "to": "cordova-market",
+     "bearingDeg": 146,
+     "distanceM": 78,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 122,
+     "distanceM": 145,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 270,
+     "distanceM": 179,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 294,
+     "distanceM": 196,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T07",
+    "T11"
+   ],
+   "confidence": "DERIVED",
+   "note": "highest low-income housing concentration; Insite 480-1028 visits/day nearby"
+  },
+  {
+   "id": "hastings-market-0-300",
+   "name": "0-300 E Hastings vendor corridor",
+   "type": "market",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.0975
+   },
+   "radiusM": 240,
+   "peakWeight": 0.85,
+   "hourlyIntensity": [
+    0.04,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.08,
+    0.2,
+    0.42,
+    0.66,
+    0.85,
+    1,
+    0.98,
+    0.95,
+    0.92,
+    0.88,
+    0.8,
+    0.62,
+    0.42,
+    0.25,
+    0.14,
+    0.08,
+    0.05,
+    0.04,
+    0.04
+   ],
+   "vectors": [
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 180,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gore-pender-services",
+     "bearingDeg": 0,
+     "distanceM": 79,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 270,
+     "distanceM": 155,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 90,
+     "distanceM": 180,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T11"
+   ],
+   "confidence": "DERIVED",
+   "note": "vendor displacement zone 0-300 block"
+  },
+  {
+   "id": "hastings-jackson-heatley",
+   "name": "Hastings Jackson-Heatley",
+   "type": "residential",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.09145
+   },
+   "radiusM": 220,
+   "peakWeight": 0.6,
+   "hourlyIntensity": [
+    0.62,
+    0.58,
+    0.55,
+    0.53,
+    0.54,
+    0.6,
+    0.72,
+    0.82,
+    0.78,
+    0.66,
+    0.58,
+    0.55,
+    0.56,
+    0.56,
+    0.58,
+    0.64,
+    0.74,
+    0.85,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.67
+   ],
+   "vectors": [
+    {
+     "to": "heatley-services",
+     "bearingDeg": 270,
+     "distanceM": 139,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "powell-oppenheimer",
+     "bearingDeg": 144,
+     "distanceM": 249,
+     "weight": 0.663,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 90,
+     "distanceM": 285,
+     "weight": 0.948,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-market-0-300",
+     "bearingDeg": 90,
+     "distanceM": 439,
+     "weight": 0.58,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T12"
+   ],
+   "confidence": "DERIVED",
+   "note": "SRO frontage, 6,681 SRO units DTES"
+  },
+  {
+   "id": "hastings-campbell-clark",
+   "name": "Hastings Campbell-Clark",
+   "type": "residential",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.08241
+   },
+   "radiusM": 260,
+   "peakWeight": 0.5,
+   "hourlyIntensity": [
+    0.62,
+    0.58,
+    0.55,
+    0.53,
+    0.54,
+    0.6,
+    0.72,
+    0.82,
+    0.78,
+    0.66,
+    0.58,
+    0.55,
+    0.56,
+    0.56,
+    0.58,
+    0.64,
+    0.74,
+    0.85,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.67
+   ],
+   "vectors": [
+    {
+     "to": "clark-hastings",
+     "bearingDeg": 270,
+     "distanceM": 384,
+     "weight": 0.43,
+     "flow": "out"
+    },
+    {
+     "to": "heatley-services",
+     "bearingDeg": 90,
+     "distanceM": 517,
+     "weight": 0.348,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-jackson-heatley",
+     "bearingDeg": 90,
+     "distanceM": 656,
+     "weight": 0.274,
+     "flow": "out"
+    },
+    {
+     "to": "union-strathcona",
+     "bearingDeg": 50,
+     "distanceM": 676,
+     "weight": 0.2,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T12"
+   ],
+   "confidence": "DERIVED",
+   "note": "east corridor, density falls toward Clark"
+  },
+  {
+   "id": "hastings-bus-corridor",
+   "name": "Hastings bus corridor (14/16/20/R5)",
+   "type": "transit",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.09537
+   },
+   "radiusM": 300,
+   "peakWeight": 0.9,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "hastings-market-0-300",
+     "bearingDeg": 90,
+     "distanceM": 155,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 116,
+     "distanceM": 173,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gore-pender-services",
+     "bearingDeg": 63,
+     "distanceM": 174,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "powell-oppenheimer",
+     "bearingDeg": 215,
+     "distanceM": 246,
+     "weight": 0.67,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T03",
+    "T06"
+   ],
+   "confidence": "PROVEN corridor volume",
+   "note": "68,000 daily transit trips corridor; ~1,000 buses/day; R5 4.35M + 16 5.32M + 20 ~4.05M boardings/yr"
+  },
+  {
+   "id": "pender-chinatown",
+   "name": "Chinatown Pender/Keefer",
+   "type": "commercial",
+   "center": {
+    "lat": 49.2808,
+    "lon": -123.09998
+   },
+   "radiusM": 220,
+   "peakWeight": 0.7,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "main-hastings",
+     "bearingDeg": 180,
+     "distanceM": 79,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "keefer-main",
+     "bearingDeg": 0,
+     "distanceM": 161,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gore-pender-services",
+     "bearingDeg": 270,
+     "distanceM": 180,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-100block",
+     "bearingDeg": 114,
+     "distanceM": 196,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T13"
+   ],
+   "confidence": "DERIVED - no footfall series",
+   "note": "1,821 residents 2016; festival 50-60k excluded from baseline"
+  },
+  {
+   "id": "keefer-main",
+   "name": "Keefer & Main",
+   "type": "commercial",
+   "center": {
+    "lat": 49.27935,
+    "lon": -123.09998
+   },
+   "radiusM": 150,
+   "peakWeight": 0.55,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "georgia-main",
+     "bearingDeg": 0,
+     "distanceM": 102,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 180,
+     "distanceM": 161,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-chinatown",
+     "bearingDeg": 90,
+     "distanceM": 179,
+     "weight": 0.836,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 180,
+     "distanceM": 240,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T13"
+   ],
+   "confidence": "DERIVED",
+   "note": "retail-day pattern"
+  },
+  {
+   "id": "stadium-chinatown-station",
+   "name": "Stadium-Chinatown Station",
+   "type": "transit",
+   "center": {
+    "lat": 49.2793,
+    "lon": -123.1096
+   },
+   "radiusM": 170,
+   "peakWeight": 0.85,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "cambie-hastings",
+     "bearingDeg": 176,
+     "distanceM": 247,
+     "weight": 0.73,
+     "flow": "out"
+    },
+    {
+     "to": "abbott-hastings",
+     "bearingDeg": 208,
+     "distanceM": 279,
+     "weight": 0.7,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-steam-clock",
+     "bearingDeg": 177,
+     "distanceM": 323,
+     "weight": 0.742,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 202,
+     "distanceM": 348,
+     "weight": 0.603,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T04",
+    "T05"
+   ],
+   "confidence": "PROVEN volume, event-spiky",
+   "note": "4.80M boardings 2025; +29% event ridership, +116% concert period"
+  },
+  {
+   "id": "main-science-world",
+   "name": "Main St-Science World Station",
+   "type": "transit",
+   "center": {
+    "lat": 49.2733,
+    "lon": -123.1003
+   },
+   "radiusM": 170,
+   "peakWeight": 0.7,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "prior-terminal",
+     "bearingDeg": 325,
+     "distanceM": 41,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "shelter-thornton",
+     "bearingDeg": 224,
+     "distanceM": 187,
+     "weight": 0.722,
+     "flow": "out"
+    },
+    {
+     "to": "georgia-main",
+     "bearingDeg": 182,
+     "distanceM": 572,
+     "weight": 0.262,
+     "flow": "out"
+    },
+    {
+     "to": "keefer-main",
+     "bearingDeg": 182,
+     "distanceM": 674,
+     "weight": 0.245,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T04"
+   ],
+   "confidence": "PROVEN volume (secondary table)",
+   "note": "3.62M boardings 2025"
+  },
+  {
+   "id": "georgia-main",
+   "name": "Georgia & Main",
+   "type": "transit",
+   "center": {
+    "lat": 49.27843,
+    "lon": -123.09998
+   },
+   "radiusM": 150,
+   "peakWeight": 0.5,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "keefer-main",
+     "bearingDeg": 180,
+     "distanceM": 102,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-chinatown",
+     "bearingDeg": 120,
+     "distanceM": 207,
+     "weight": 0.726,
+     "flow": "out"
+    },
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 180,
+     "distanceM": 264,
+     "weight": 0.796,
+     "flow": "out"
+    },
+    {
+     "to": "gore-pender-services",
+     "bearingDeg": 214,
+     "distanceM": 319,
+     "weight": 0.61,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T03"
+   ],
+   "confidence": "DERIVED",
+   "note": "bus transfer node"
+  },
+  {
+   "id": "union-strathcona",
+   "name": "Union / Strathcona",
+   "type": "residential",
+   "center": {
+    "lat": 49.2776,
+    "lon": -123.08953
+   },
+   "radiusM": 260,
+   "peakWeight": 0.45,
+   "hourlyIntensity": [
+    0.62,
+    0.58,
+    0.55,
+    0.53,
+    0.54,
+    0.6,
+    0.72,
+    0.82,
+    0.78,
+    0.66,
+    0.58,
+    0.55,
+    0.56,
+    0.56,
+    0.58,
+    0.64,
+    0.74,
+    0.85,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.67
+   ],
+   "vectors": [
+    {
+     "to": "heatley-services",
+     "bearingDeg": 180,
+     "distanceM": 435,
+     "weight": 0.414,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-jackson-heatley",
+     "bearingDeg": 162,
+     "distanceM": 457,
+     "weight": 0.394,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 136,
+     "distanceM": 608,
+     "weight": 0.444,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-campbell-clark",
+     "bearingDeg": 230,
+     "distanceM": 676,
+     "weight": 0.222,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T14"
+   ],
+   "confidence": "DERIVED",
+   "note": "13,235 Strathcona residents 2021"
+  },
+  {
+   "id": "prior-terminal",
+   "name": "Prior/Terminal corridor",
+   "type": "transit",
+   "center": {
+    "lat": 49.273,
+    "lon": -123.09998
+   },
+   "radiusM": 260,
+   "peakWeight": 0.4,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "main-science-world",
+     "bearingDeg": 145,
+     "distanceM": 41,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "shelter-thornton",
+     "bearingDeg": 213,
+     "distanceM": 199,
+     "weight": 0.68,
+     "flow": "out"
+    },
+    {
+     "to": "georgia-main",
+     "bearingDeg": 180,
+     "distanceM": 604,
+     "weight": 0.248,
+     "flow": "out"
+    },
+    {
+     "to": "keefer-main",
+     "bearingDeg": 180,
+     "distanceM": 707,
+     "weight": 0.233,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T03"
+   ],
+   "confidence": "DERIVED",
+   "note": "arterial through-flow, low dwell"
+  },
+  {
+   "id": "cordova-sro",
+   "name": "Cordova SRO frontages",
+   "type": "residential",
+   "center": {
+    "lat": 49.2822,
+    "lon": -123.0975
+   },
+   "radiusM": 220,
+   "peakWeight": 0.6,
+   "hourlyIntensity": [
+    0.62,
+    0.58,
+    0.55,
+    0.53,
+    0.54,
+    0.6,
+    0.72,
+    0.82,
+    0.78,
+    0.66,
+    0.58,
+    0.55,
+    0.56,
+    0.56,
+    0.58,
+    0.64,
+    0.74,
+    0.85,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.67
+   ],
+   "vectors": [
+    {
+     "to": "hastings-market-0-300",
+     "bearingDeg": 0,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gore-pender-services",
+     "bearingDeg": 0,
+     "distanceM": 156,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 296,
+     "distanceM": 173,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 67,
+     "distanceM": 196,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T12"
+   ],
+   "confidence": "DERIVED",
+   "note": "SRO stock anchor"
+  },
+  {
+   "id": "powell-japan-town",
+   "name": "Powell / Japantown",
+   "type": "commercial",
+   "center": {
+    "lat": 49.28333,
+    "lon": -123.09998
+   },
+   "radiusM": 180,
+   "peakWeight": 0.5,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "alexander-waterfront",
+     "bearingDeg": 109,
+     "distanceM": 190,
+     "weight": 0.552,
+     "flow": "out"
+    },
+    {
+     "to": "crab-park",
+     "bearingDeg": 146,
+     "distanceM": 197,
+     "weight": 0.532,
+     "flow": "out"
+    },
+    {
+     "to": "main-hastings",
+     "bearingDeg": 0,
+     "distanceM": 203,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 305,
+     "distanceM": 220,
+     "weight": 0.819,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T15"
+   ],
+   "confidence": "DERIVED",
+   "note": "21,105 DTES jobs 2016 daytime inflow"
+  },
+  {
+   "id": "alexander-waterfront",
+   "name": "Alexander / waterfront edge",
+   "type": "residential",
+   "center": {
+    "lat": 49.2839,
+    "lon": -123.10245
+   },
+   "radiusM": 220,
+   "peakWeight": 0.35,
+   "hourlyIntensity": [
+    0.62,
+    0.58,
+    0.55,
+    0.53,
+    0.54,
+    0.6,
+    0.72,
+    0.82,
+    0.78,
+    0.66,
+    0.58,
+    0.55,
+    0.56,
+    0.56,
+    0.58,
+    0.64,
+    0.74,
+    0.85,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.67
+   ],
+   "vectors": [
+    {
+     "to": "crab-park",
+     "bearingDeg": 215,
+     "distanceM": 122,
+     "weight": 0.863,
+     "flow": "out"
+    },
+    {
+     "to": "powell-japan-town",
+     "bearingDeg": 289,
+     "distanceM": 190,
+     "weight": 0.788,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-market",
+     "bearingDeg": 12,
+     "distanceM": 206,
+     "weight": 0.873,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 33,
+     "distanceM": 226,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T15"
+   ],
+   "confidence": "DERIVED",
+   "note": "edge zone, shore carve"
+  },
+  {
+   "id": "abbott-hastings",
+   "name": "Abbott & Hastings / Woodwards",
+   "type": "commercial",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.1078
+   },
+   "radiusM": 150,
+   "peakWeight": 0.65,
+   "hourlyIntensity": [
+    0.05,
+    0.03,
+    0.02,
+    0.02,
+    0.03,
+    0.06,
+    0.14,
+    0.28,
+    0.45,
+    0.62,
+    0.78,
+    0.88,
+    0.95,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.8,
+    0.72,
+    0.6,
+    0.45,
+    0.3,
+    0.16,
+    0.08
+   ],
+   "vectors": [
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 180,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cambie-hastings",
+     "bearingDeg": 90,
+     "distanceM": 148,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-steam-clock",
+     "bearingDeg": 117,
+     "distanceM": 167,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 254,
+     "distanceM": 276,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T15"
+   ],
+   "confidence": "DERIVED",
+   "note": "Woodwards anchor 111 W Hastings"
+  },
+  {
+   "id": "cambie-hastings",
+   "name": "Cambie & Hastings",
+   "type": "transit",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.10984
+   },
+   "radiusM": 150,
+   "peakWeight": 0.6,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "gastown-steam-clock",
+     "bearingDeg": 180,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "abbott-hastings",
+     "bearingDeg": 270,
+     "distanceM": 148,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "nightlife-gastown",
+     "bearingDeg": 243,
+     "distanceM": 167,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "stadium-chinatown-station",
+     "bearingDeg": 356,
+     "distanceM": 247,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T03"
+   ],
+   "confidence": "DERIVED",
+   "note": "west gateway"
+  },
+  {
+   "id": "clark-hastings",
+   "name": "Clark & Hastings",
+   "type": "transit",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.07712
+   },
+   "radiusM": 170,
+   "peakWeight": 0.55,
+   "hourlyIntensity": [
+    0.08,
+    0.05,
+    0.04,
+    0.04,
+    0.1,
+    0.3,
+    0.62,
+    0.92,
+    1,
+    0.72,
+    0.55,
+    0.52,
+    0.55,
+    0.55,
+    0.58,
+    0.68,
+    0.88,
+    1,
+    0.78,
+    0.55,
+    0.42,
+    0.34,
+    0.26,
+    0.16
+   ],
+   "vectors": [
+    {
+     "to": "hastings-campbell-clark",
+     "bearingDeg": 90,
+     "distanceM": 384,
+     "weight": 0.39,
+     "flow": "out"
+    },
+    {
+     "to": "heatley-services",
+     "bearingDeg": 90,
+     "distanceM": 901,
+     "weight": 0.2,
+     "flow": "out"
+    },
+    {
+     "to": "union-strathcona",
+     "bearingDeg": 64,
+     "distanceM": 1001,
+     "weight": 0.135,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-jackson-heatley",
+     "bearingDeg": 90,
+     "distanceM": 1041,
+     "weight": 0.173,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T03"
+   ],
+   "confidence": "DERIVED",
+   "note": "east gateway, R5 stop pattern"
+  },
+  {
+   "id": "gore-pender-services",
+   "name": "Gore/Pender services",
+   "type": "service",
+   "center": {
+    "lat": 49.2808,
+    "lon": -123.0975
+   },
+   "radiusM": 170,
+   "peakWeight": 0.65,
+   "hourlyIntensity": [
+    0.1,
+    0.08,
+    0.07,
+    0.07,
+    0.09,
+    0.16,
+    0.3,
+    0.5,
+    0.72,
+    0.88,
+    1,
+    0.96,
+    0.9,
+    0.92,
+    0.95,
+    0.9,
+    0.78,
+    0.6,
+    0.45,
+    0.34,
+    0.26,
+    0.2,
+    0.15,
+    0.12
+   ],
+   "vectors": [
+    {
+     "to": "hastings-market-0-300",
+     "bearingDeg": 180,
+     "distanceM": 79,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cordova-sro",
+     "bearingDeg": 180,
+     "distanceM": 156,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 243,
+     "distanceM": 174,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 90,
+     "distanceM": 180,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T10",
+    "T16"
+   ],
+   "confidence": "DERIVED",
+   "note": "service visit volumes; cheque-day pulse applies"
+  },
+  {
+   "id": "heatley-services",
+   "name": "Heatley services / OPS",
+   "type": "service",
+   "center": {
+    "lat": 49.28151,
+    "lon": -123.08953
+   },
+   "radiusM": 150,
+   "peakWeight": 0.6,
+   "hourlyIntensity": [
+    0.1,
+    0.08,
+    0.07,
+    0.07,
+    0.09,
+    0.16,
+    0.3,
+    0.5,
+    0.72,
+    0.88,
+    1,
+    0.96,
+    0.9,
+    0.92,
+    0.95,
+    0.9,
+    0.78,
+    0.6,
+    0.45,
+    0.34,
+    0.26,
+    0.2,
+    0.15,
+    0.12
+   ],
+   "vectors": [
+    {
+     "to": "hastings-jackson-heatley",
+     "bearingDeg": 90,
+     "distanceM": 139,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "powell-oppenheimer",
+     "bearingDeg": 126,
+     "distanceM": 349,
+     "weight": 0.473,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-bus-corridor",
+     "bearingDeg": 90,
+     "distanceM": 424,
+     "weight": 0.637,
+     "flow": "out"
+    },
+    {
+     "to": "union-strathcona",
+     "bearingDeg": 0,
+     "distanceM": 435,
+     "weight": 0.31,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T10",
+    "T16"
+   ],
+   "confidence": "DERIVED",
+   "note": "overdose-prevention/service flow"
+  },
+  {
+   "id": "nightlife-gastown",
+   "name": "Gastown nightlife",
+   "type": "nightlife",
+   "center": {
+    "lat": 49.2822,
+    "lon": -123.1078
+   },
+   "radiusM": 190,
+   "peakWeight": 0.7,
+   "hourlyIntensity": [
+    0.72,
+    0.55,
+    0.34,
+    0.18,
+    0.1,
+    0.06,
+    0.05,
+    0.06,
+    0.1,
+    0.16,
+    0.24,
+    0.32,
+    0.4,
+    0.44,
+    0.48,
+    0.54,
+    0.62,
+    0.7,
+    0.8,
+    0.9,
+    1,
+    0.98,
+    0.9,
+    0.8
+   ],
+   "vectors": [
+    {
+     "to": "abbott-hastings",
+     "bearingDeg": 0,
+     "distanceM": 77,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-steam-clock",
+     "bearingDeg": 90,
+     "distanceM": 148,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "cambie-hastings",
+     "bearingDeg": 63,
+     "distanceM": 167,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "gastown-water-st",
+     "bearingDeg": 270,
+     "distanceM": 265,
+     "weight": 1.0,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T01"
+   ],
+   "confidence": "DERIVED curve",
+   "note": "evening peak inversion vs commercial"
+  },
+  {
+   "id": "nightlife-chinatown",
+   "name": "Chinatown nightlife",
+   "type": "nightlife",
+   "center": {
+    "lat": 49.27935,
+    "lon": -123.10245
+   },
+   "radiusM": 170,
+   "peakWeight": 0.5,
+   "hourlyIntensity": [
+    0.72,
+    0.55,
+    0.34,
+    0.18,
+    0.1,
+    0.06,
+    0.05,
+    0.06,
+    0.1,
+    0.16,
+    0.24,
+    0.32,
+    0.4,
+    0.44,
+    0.48,
+    0.54,
+    0.62,
+    0.7,
+    0.8,
+    0.9,
+    1,
+    0.98,
+    0.9,
+    0.8
+   ],
+   "vectors": [
+    {
+     "to": "keefer-main",
+     "bearingDeg": 270,
+     "distanceM": 179,
+     "weight": 0.92,
+     "flow": "out"
+    },
+    {
+     "to": "georgia-main",
+     "bearingDeg": 300,
+     "distanceM": 207,
+     "weight": 0.726,
+     "flow": "out"
+    },
+    {
+     "to": "hastings-100block",
+     "bearingDeg": 180,
+     "distanceM": 240,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "pender-chinatown",
+     "bearingDeg": 228,
+     "distanceM": 241,
+     "weight": 0.87,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T13"
+   ],
+   "confidence": "DERIVED",
+   "note": "bar/restaurant evening flow"
+  },
+  {
+   "id": "shelter-thornton",
+   "name": "Thornton Park / Main St shelter edge",
+   "type": "shelter",
+   "center": {
+    "lat": 49.2745,
+    "lon": -123.0985
+   },
+   "radiusM": 180,
+   "peakWeight": 0.45,
+   "hourlyIntensity": [
+    0.55,
+    0.5,
+    0.46,
+    0.44,
+    0.46,
+    0.55,
+    0.7,
+    0.85,
+    0.95,
+    1,
+    0.92,
+    0.85,
+    0.82,
+    0.82,
+    0.85,
+    0.88,
+    0.92,
+    0.95,
+    0.9,
+    0.82,
+    0.74,
+    0.66,
+    0.6,
+    0.57
+   ],
+   "vectors": [
+    {
+     "to": "main-science-world",
+     "bearingDeg": 44,
+     "distanceM": 187,
+     "weight": 1.0,
+     "flow": "out"
+    },
+    {
+     "to": "prior-terminal",
+     "bearingDeg": 33,
+     "distanceM": 199,
+     "weight": 0.604,
+     "flow": "out"
+    },
+    {
+     "to": "georgia-main",
+     "bearingDeg": 166,
+     "distanceM": 450,
+     "weight": 0.333,
+     "flow": "out"
+    },
+    {
+     "to": "keefer-main",
+     "bearingDeg": 169,
+     "distanceM": 550,
+     "weight": 0.3,
+     "flow": "out"
+    }
+   ],
+   "sources": [
+    "T17"
+   ],
+   "confidence": "DERIVED",
+   "note": "605-763 unsheltered citywide PiT, DTES share unpublished"
+  }
+ ]
+}
