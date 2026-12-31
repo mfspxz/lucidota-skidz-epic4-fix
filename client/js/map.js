@@ -31,6 +31,7 @@ import { PORT_GEO } from './systems/port.js';
 import { buildingArtKey, buildingArtRect, STOREFRONT_CARDS } from './building-art.js';
 import { drawGateBase } from './landmarks.js';
 import { Topo } from './topo.js'; // TOPOGRAPHY (2026-11-23): relief pass
+import { drawGISGround } from './gis-base.js'; // GIS BASE (2026-12-31): estate OSM geometry ground plane
 import { heightAt as topoHeightAt, sightBonusM } from './elevation.js'; // TOPOGRAPHY: sight lines
 
 const TILE = CONFIG.TILE;
@@ -1416,9 +1417,12 @@ function draw(ctx, view = camera) {
   ctx.save();
   ctx.translate(-activeView.x, -activeView.y);
   ctx.fillStyle = '#11161a';
-  ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+  ctx.fillRect(activeView.x, activeView.y, activeView.width, activeView.height);
   ctx.fillStyle = '#3b4243';
-  ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+  ctx.fillRect(activeView.x, activeView.y, activeView.width, activeView.height);
+  // GIS BASE: real OSM road/footway/cycleway ribbons + parking/leisure
+  // polygons (estate extract) as the ground plane, under dealt streets.
+  drawGISGround(ctx, activeView, PIXELS_PER_METER);
   for (let i = 0; i < DTES_ALLEYS.length; i += 1) {
     if (isVisible(alleyBoundsList[i], activeView)) drawAlley(ctx, DTES_ALLEYS[i]);
   }

@@ -97,6 +97,8 @@ const SHELL = [
   './js/dawn.js',
   './js/depot.js',
   './js/elevation.js',
+  './js/gis-base.js',
+  './js/gis-data.js',
   './js/herd.js',
   './js/hud.js',
   './js/install.js',

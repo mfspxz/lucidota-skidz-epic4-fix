@@ -9,6 +9,7 @@ import { saveSlot, loadSlot } from './systems/save.js';
 import ZONES from '../data/telemetry-zones.json' with { type: 'json' };
 import HOODS from '../data/neighbourhoods.json' with { type: 'json' };
 import FLOWS from '../data/city-flows.json' with { type: 'json' };
+import { drawGISPanel } from './gis-base.js'; // GIS BASE: real OSM geometry on full map
 
 export const DIFFICULTIES = {
   alley:  { label: 'ALLEY (easy)',   enemyDmg: 0.6, enemyHp: 0.8, staminaRegen: 30 },
@@ -343,15 +344,15 @@ export function createMenus(deps) {
       const { lat, lon } = worldToLatLon(wx, wy, Map.pixelsPerMeter);
       return projectToMap(lat, lon, rect);
     };
-    ctx.strokeStyle = '#3f3a4d'; ctx.lineWidth = Math.max(2, 5 * mapZoom);
+    // GIS BASE: every real OSM way (2,378) projected metres->panel,
+    // replacing the straight dealt-street strokes.
+    drawGISPanel(ctx, (mx, my) => {
+      const { lat, lon } = worldToLatLon(mx * 32, my * 32, 32);
+      return projectToMap(lat, lon, rect);
+    }, mapScale(rect));
     for (const s of Map.streets || []) {
-      const a = worldToMap(s.x, s.centerY); const b = worldToMap(s.x + s.width, s.centerY);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const a = worldToMap(s.x, s.centerY);
       if (mapZoom >= 1) { ctx.fillStyle = C.dim; ctx.font = '9px monospace'; ctx.fillText(s.name.replace(' Street', '').toUpperCase(), rect.x + 8, a.y - 3); }
-    }
-    for (const s of Map.crossStreets || []) {
-      const a = worldToMap(s.centerX, s.y); const b = worldToMap(s.centerX, s.y + s.height);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
     const hour = Math.floor(game.hour) % 24;
     for (const z of ZONES.zones) {
