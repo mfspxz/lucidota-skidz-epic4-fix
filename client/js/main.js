@@ -76,6 +76,7 @@ import { createMenus } from './menus.js';
 import { createComplaints } from './complaints.js';
 import { createDuoCops } from './duo-cops.js';
 import { createCitywide } from './sparkle-pony-citywide.js';
+import { createSparkleGps } from './sparkle-gps.js';
 
 // WO-3: the Millennium Gate's canopy is a registered depth cap
 // (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
@@ -126,7 +127,16 @@ game.citywide = createCitywide({
   storage: typeof localStorage !== 'undefined' ? localStorage : null,
   onEvent: (e) => { if (e?.text) UI.showPrompt(e.text); },
 });
+// SPARKLE GPS HAIL: P = big menu WHERE IS THE SPARKLE PONY?
+// Zack opt-in live GPS, off by default, coarse default. Polls
+// /api/sparkle-location when ON; marker draws in-world.
+game.sparkleGps = createSparkleGps({
+  storage: typeof localStorage !== 'undefined' ? localStorage : null,
+  fetchFn: typeof fetch !== 'undefined' ? fetch.bind(window) : null,
+});
+setInterval(() => game.sparkleGps.poll(), 20000);
 window.addEventListener('keydown', (ev) => {
+  if (ev.code === 'KeyP') { game.sparkleGps.openMenu(); return; }
   if (ev.code !== 'KeyY') return;
   if (game.citywide.dismissCard()) return;
   if (game.citywide.open) game.citywide.closeApp();
@@ -2056,6 +2066,7 @@ function draw() {
   game.complaints.draw(ctx, camera);
   game.duoCops.draw(ctx, camera, performance.now() / 1000);
   game.citywide.draw(ctx, camera);
+  game.sparkleGps.draw(ctx, camera, performance.now() / 1000);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
