@@ -175,6 +175,10 @@ export function heatStep(heat, event, dtMs = 0) {
   if (event?.witnesses > 0) score += Math.min(3, event.witnesses * 0.5) +
     (event.kind === 'death' ? 3 : event.kind === 'gunshot' ? 2 : 1);
   if (dtMs > 0 && !event?.witnesses) score = Math.max(0, score - dtMs / 20000);
+  // Cap score just under 6: unbounded score made decay a lie
+  // (playthrough-2: 8 witnessed deaths = score 48, 60s unseen
+  // decayed only to 45 — heat effectively permanent).
+  score = Math.min(5.99, score);
   level = Math.min(5, Math.floor(score));
   return { level, score: Math.round(score * 100) / 100 };
 }
