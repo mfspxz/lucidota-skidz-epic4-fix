@@ -68,7 +68,9 @@ export const SW_CACHE = {
   // Version 12 (2026-12-31 black-gameplay P0): v20.1 shipped a
   // mixed bundle missing js/multiplayer.js — module graph never
   // linked, black canvas. Bump retires the broken v11 cache.
-  version: 12,
+  // Version 13 (2026-12-31 DEPLOY-V20.2): visual fixes + SVG purge
+  // + GIS + multiplayer client; retire v12 cache on activate.
+  version: 13,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',
