@@ -87,14 +87,20 @@ const SLICE_NORTH = projectLat(49.2845);
 // asphalt on the avenues and cross streets, 10 m on the
 // arterials (Hastings, Prior/Terminal, Main, Clark).
 const AVENUE_SPECS = [
+  { name: 'Alexander Street', lat: 49.28390, heightM: 8 },
   { name: 'Powell Street', lat: 49.28333, heightM: 8 },
   { name: 'Cordova Street', lat: 49.28220, heightM: 8 },
   { name: 'Hastings Street', lat: 49.28151, heightM: 10 },
   { name: 'Pender Street', lat: 49.28080, heightM: 8 },
   { name: 'Keefer Street', lat: 49.27935, heightM: 8 },
   { name: 'Georgia Street', lat: 49.27843, heightM: 8 },
+  { name: 'Union Street', lat: 49.27760, heightM: 8 },
   { name: 'Prior Street / Terminal Avenue', lat: 49.27300, heightM: 10 },
 ];
+// Cross-street longitudes: median OSM geometry at Hastings from
+// data/osm-dtes-core-raw.json (2026-12-31 lane PLAY). East of Gore
+// the old specs sat 154-364 m west of the real streets (compressed
+// grid vs OSM buildings); Dunlevy/Princess/Vernon were missing.
 const CROSS_SPECS = [
   ['Cambie Street', -123.10984],
   ['Abbott Street', -123.10780],
@@ -102,13 +108,16 @@ const CROSS_SPECS = [
   ['Columbia Street', -123.10245],
   ['Main Street', -123.09998],
   ['Gore Avenue', -123.09750],
-  ['Jackson Avenue', -123.09555],
-  ['Heatley Avenue', -123.09320],
-  ['Hawks Avenue', -123.09120],
-  ['Campbell Avenue', -123.08930],
-  ['Raymur Avenue', -123.08740],
-  ['Glen Drive', -123.08480],
-  ['Clark Drive', -123.07850],
+  ['Dunlevy Avenue', -123.09537],
+  ['Jackson Avenue', -123.09344],
+  ['Princess Avenue', -123.09145],
+  ['Heatley Avenue', -123.08953],
+  ['Hawks Avenue', -123.08713],
+  ['Campbell Avenue', -123.08481],
+  ['Raymur Avenue', -123.08241],
+  ['Glen Drive', -123.08129],
+  ['Vernon Drive', -123.07918],
+  ['Clark Drive', -123.07712],
 ];
 
 const streets = AVENUE_SPECS.map(spec => ({
