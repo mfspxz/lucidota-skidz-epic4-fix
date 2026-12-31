@@ -1,218 +1,160 @@
+// Spray painting, in-world: hold G to paint the wall/ground
+// you face. C colour · T design · B buff mode. Cans from loot/
+// merch (spray_can) + walk-over ground cans. Rival tags buff
+// out, zones fill to 100%, heat via main.js painting watcher
+// (strokes book kept compatible), state persists localStorage.
 import { Input } from './input.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
+import { V1Economy } from './v1-economy.js';
+import { AudioSFX } from './audio.js';
+import * as Core from './systems/spray-paint.js';
 
-const PALETTE = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#f1f0d8', '#171426'];
-const PANEL = { x: 160, y: 88, width: 640, height: 360 };
-const strokes = new globalThis.Map(); // built-in Map — the imported game Map shadows the global (U-007 repair)
-let context = null;
-let active = null;
-let pointer = { x: 0, y: 0, down: false };
+const SAVE_KEY = 'skidz-spray-v1';
+const state = Core.createSprayState();
+const strokes = new globalThis.Map(); // main.js heat watcher reads this
+let context = null, particles = [], groundCans = [], painting = false, seeded = false;
+let lastSave = 0, commentCooldown = 0;
 
-function init(entityContext) {
-  context = entityContext;
-  const canvas = document.getElementById('game');
-  canvas.addEventListener('pointerdown', event => {
-    pointer.down = true;
-    updatePointer(event);
-  });
-  canvas.addEventListener('pointermove', updatePointer);
-  window.addEventListener('pointerup', () => { pointer.down = false; });
+function bounds() {
+  const bs = Map.buildings || [];
+  if (!bs.length) return null;
+  let x = 1e9, y = 1e9, X = -1e9, Y = -1e9;
+  for (const b of bs) { x = Math.min(x, b.bounds.x); y = Math.min(y, b.bounds.y);
+    X = Math.max(X, b.bounds.x + b.bounds.width); Y = Math.max(Y, b.bounds.y + b.bounds.height); }
+  return { x, y, width: X - x, height: Y - y };
 }
-
-function updatePointer(event) {
-  const canvas = document.getElementById('game');
-  const bounds = canvas.getBoundingClientRect();
-  pointer.x = (event.clientX - bounds.left) * canvas.width / bounds.width;
-  pointer.y = (event.clientY - bounds.top) * canvas.height / bounds.height;
-  if (active && pointer.down) addPoint(pointer.x, pointer.y);
+function seed() {
+  if (seeded) return; seeded = true;
+  const bs = (Map.buildings || []).filter((_, i) => i % 37 === 0).slice(0, 24);
+  const bd = bounds();
+  Core.seedRivals(state, bs.map(b => ({ x: b.bounds.x + b.bounds.width / 2,
+    y: b.bounds.y + b.bounds.height + 14, zone: Core.zoneFor(b.bounds.x, b.bounds.y, bd) })));
+  groundCans = bs.slice(0, 12).map((b, i) => ({ x: b.bounds.x - 24, y: b.bounds.y + b.bounds.height + 30, taken: false, i }));
+  try { Core.deserialize(localStorage.getItem(SAVE_KEY), state); } catch { /* no storage */ }
+  syncStrokes();
 }
-
-function pointSegmentDistance(point, a, b) {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const lengthSquared = dx * dx + dy * dy;
-  if (lengthSquared === 0) return Math.hypot(point.x - a[0], point.y - a[1]);
-  const t = Math.max(0, Math.min(1, ((point.x - a[0]) * dx + (point.y - a[1]) * dy) / lengthSquared));
-  return Math.hypot(point.x - a[0] - t * dx, point.y - a[1] - t * dy);
+function syncStrokes() {
+  strokes.clear();
+  for (const t of state.tags) if (t.done) strokes.set(t.id, [{ color: t.color, points: t.points?.length ? t.points : [[t.x, t.y]] }]);
 }
-
-function nearestWall() {
-  let result = null;
-  let nearest = 42;
-  for (const building of Map.buildings) {
-    const bounds = building.bounds;
-    if (Player.x < bounds.x - 50 || Player.x > bounds.x + bounds.width + 50 || Player.y < bounds.y - 50 || Player.y > bounds.y + bounds.height + 50) continue;
-    for (let index = 0; index < building.points.length; index += 1) {
-      const a = building.points[index];
-      const b = building.points[(index + 1) % building.points.length];
-      const current = pointSegmentDistance(Player, a, b);
-      if (current < nearest) {
-        nearest = current;
-        result = building;
-      }
+function persist(now) {
+  if (now - lastSave < 1) return; lastSave = now;
+  try { localStorage.setItem(SAVE_KEY, Core.serialize(state)); } catch { /* full/blocked */ }
+}
+function init(entityContext) { context = entityContext; seed(); }
+function aimPoint() {
+  const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[Player.facing] || [0, 1];
+  return { x: Player.x + d[0] * 40, y: Player.y + d[1] * 40 };
+}
+function surfaceAt(p) {
+  for (const b of Map.buildings || []) {
+    const bb = b.bounds;
+    if (p.x > bb.x - 46 && p.x < bb.x + bb.width + 46 && p.y > bb.y - 46 && p.y < bb.y + bb.height + 46)
+      return { surface: 'wall', wall: b };
+  }
+  return { surface: 'ground', wall: null };
+}
+function syncInventoryCans() {
+  const inv = V1Economy.inventory?.spray_can || 0;
+  if (inv > 0 && state.cans === 0) { Core.addCan(state, inv); V1Economy.removeItem('spray_can', inv, 'spray-equip'); }
+}
+function update(dt = 1 / 60) {
+  seed(); syncInventoryCans();
+  commentCooldown = Math.max(0, commentCooldown - dt);
+  if (Input.isPressed('color')) { state.colorIndex = (state.colorIndex + 1) % Core.PALETTE.length;
+    context?.notify(`Spray colour ${Core.PALETTE[state.colorIndex]}`); }
+  if (Input.isPressed('spray-design')) { state.designIndex = (state.designIndex + 1) % Core.DESIGNS.length;
+    context?.notify(`Tag design: ${Core.DESIGNS[state.designIndex].name}`); }
+  if (Input.isPressed('spray-buff')) { state.buffMode = !state.buffMode;
+    context?.notify(state.buffMode ? 'Buff mode: grey over rival tags.' : 'Paint mode.'); }
+  for (const can of groundCans) {
+    if (!can.taken && Math.hypot(can.x - Player.x, can.y - Player.y) < 30) {
+      can.taken = true; Core.addCan(state, 1);
+      context?.notify(`Spray can picked up (${state.cans} cans). Hold G to paint, T design, C colour, B buff.`);
+      AudioSFX.play?.('click');
     }
   }
-  return result;
-}
-
-function start() {
-  if (active) return false;
-  const wall = nearestWall();
-  if (!wall) {
-    context.notify('No wall close enough. Find a building, not the concept of paint.');
-    return false;
+  painting = Input.isDown('spray');
+  if (painting) {
+    if (state.cans <= 0) { context?.notify('No spray can. Loot one, buy one ($8), or find one by a wall.'); painting = false; }
+    else {
+      const p = aimPoint(); const { surface } = surfaceAt(p);
+      const zone = Core.zoneFor(p.x, p.y, bounds());
+      const events = Core.paintTick(state, { x: p.x, y: p.y, dt, surface, zone });
+      for (let i = 0; i < 3; i++) particles.push({ x: p.x + (Math.random() - .5) * 26,
+        y: p.y + (Math.random() - .5) * 26, life: .45, color: state.buffMode ? Core.BUFF_COLOR : Core.PALETTE[state.colorIndex] });
+      if (Math.random() < dt * 6) AudioSFX.play?.('click'); // hiss hook (no spray wav yet)
+      for (const e of events) {
+        if (e.type === 'tag-complete') {
+          syncStrokes(); // main.js watcher turns this into heat + witness act
+          const z = Core.zoneCompletion(state)[e.zone];
+          context?.notify(`TAG UP — ${e.design} in ${e.zone} (${z?.pct ?? 0}% zone). ${e.comment}`);
+        }
+        if (e.type === 'buffed') context?.notify(`Rival tag buffed in ${e.zone}. ${Core.zoneCompletion(state)[e.zone]?.pct ?? 0}% zone.`);
+        if (e.type === 'can-empty') context?.notify(e.cansLeft ? `Can empty — ${e.cansLeft} left.` : 'Last can empty. The wall wins this round.');
+      }
+      persist(performance.now() / 1000);
+    }
   }
-  active = {
-    wall,
-    colorIndex: 0,
-    points: [],
-    view: {
-      x: wall.bounds.x - 30,
-      y: wall.bounds.y - 30,
-      width: wall.bounds.width + 60,
-      height: wall.bounds.height + 60,
-    },
-  };
-  context.notify('Spray canvas locked. C colour · drag to paint · G/Enter finish · Esc cancel.');
-  return true;
+  particles = particles.filter(p => (p.life -= dt) > 0);
+  return painting;
 }
-
-function finish() {
-  if (!active) return false;
-  if (active.points.length > 0) {
-    const wallStrokes = strokes.get(active.wall.id) || [];
-    wallStrokes.push({ color: PALETTE[active.colorIndex], points: active.points.slice() });
-    strokes.set(active.wall.id, wallStrokes);
+function drawDesign(ctx, designId, x, y, size, color, coverage) {
+  const design = Core.DESIGNS.find(d => d.id === designId);
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.globalAlpha = 0.35 + 0.65 * coverage;
+  ctx.beginPath(); ctx.rect(x - size, y - size, size * 2 * coverage, size * 2); ctx.clip(); // reveal L→R
+  for (const line of design?.lines || []) {
+    ctx.beginPath();
+    line.forEach(([px, py], i) => i ? ctx.lineTo(x + px * size, y + py * size) : ctx.moveTo(x + px * size, y + py * size));
+    ctx.stroke();
   }
-  active = null;
-  context.notify('Fresh municipal art applied directly over the previous municipal art.');
-  return true;
-}
-
-function cancel() {
-  if (!active) return false;
-  active = null;
-  context.notify('Spray cancelled. The wall remains disappointingly legal-looking.');
-  return true;
-}
-
-function cycleColor() {
-  if (!active) return false;
-  active.colorIndex = (active.colorIndex + 1) % PALETTE.length;
-  return true;
-}
-
-function update() {
-  if (Input.isPressed('spray')) {
-    if (active) finish();
-    else start();
-  }
-  if (!active) return false;
-  if (Input.isPressed('color')) cycleColor();
-  if (Input.isPressed('finish')) finish();
-  if (pointer.down) addPoint(pointer.x, pointer.y);
-  return true;
-}
-
-function handleEscape() {
-  return cancel();
-}
-
-function transform(view = active.view) {
-  const scale = Math.min(PANEL.width / view.width, PANEL.height / view.height);
-  return {
-    scale,
-    x: PANEL.x + (PANEL.width - view.width * scale) / 2 - view.x * scale,
-    y: PANEL.y + (PANEL.height - view.height * scale) / 2 - view.y * scale,
-  };
-}
-
-function worldToPanel(point, matrix) {
-  return [point[0] * matrix.scale + matrix.x, point[1] * matrix.scale + matrix.y];
-}
-
-function addPoint(panelX, panelY) {
-  if (!active || panelX < PANEL.x || panelX > PANEL.x + PANEL.width || panelY < PANEL.y || panelY > PANEL.y + PANEL.height) return false;
-  const matrix = transform();
-  const point = [(panelX - matrix.x) / matrix.scale, (panelY - matrix.y) / matrix.scale];
-  const previous = active.points[active.points.length - 1];
-  if (previous && Math.hypot(previous[0] - point[0], previous[1] - point[1]) < 2) return false;
-  active.points.push(point);
-  return true;
-}
-
-function drawStroke(ctx, stroke, matrix = null) {
-  if (!stroke || stroke.points.length === 0) return;
-  ctx.strokeStyle = stroke.color;
-  ctx.lineWidth = matrix ? 5 : 4;
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  const first = matrix ? worldToPanel(stroke.points[0], matrix) : stroke.points[0];
-  ctx.moveTo(first[0], first[1]);
-  for (let index = 1; index < stroke.points.length; index += 1) {
-    const point = matrix ? worldToPanel(stroke.points[index], matrix) : stroke.points[index];
-    ctx.lineTo(point[0], point[1]);
-  }
-  if (stroke.points.length === 1) ctx.lineTo(first[0] + 0.1, first[1] + 0.1);
-  ctx.stroke();
-}
-
-function drawWorld(ctx) {
-  for (const wallStrokes of strokes.values()) {
-    for (const stroke of wallStrokes) drawStroke(ctx, stroke);
-  }
-}
-
-function drawOverlay(ctx) {
-  if (!active) return;
-  ctx.save();
-  ctx.fillStyle = 'rgba(5,4,10,0.95)';
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = '#171426';
-  ctx.fillRect(PANEL.x - 8, PANEL.y - 8, PANEL.width + 16, PANEL.height + 16);
-  ctx.strokeStyle = PALETTE[active.colorIndex];
-  ctx.lineWidth = 3;
-  ctx.strokeRect(PANEL.x - 8, PANEL.y - 8, PANEL.width + 16, PANEL.height + 16);
-  ctx.beginPath();
-  ctx.rect(PANEL.x, PANEL.y, PANEL.width, PANEL.height);
-  ctx.clip();
-  ctx.fillStyle = '#3b4243';
-  ctx.fillRect(PANEL.x, PANEL.y, PANEL.width, PANEL.height);
-  const matrix = transform();
-  ctx.beginPath();
-  const first = worldToPanel(active.wall.points[0], matrix);
-  ctx.moveTo(first[0], first[1]);
-  for (let index = 1; index < active.wall.points.length; index += 1) {
-    const point = worldToPanel(active.wall.points[index], matrix);
-    ctx.lineTo(point[0], point[1]);
-  }
-  ctx.closePath();
-  ctx.fillStyle = active.wall.color;
-  ctx.fill();
-  ctx.strokeStyle = '#30383b';
-  ctx.stroke();
-  for (const stroke of strokes.get(active.wall.id) || []) drawStroke(ctx, stroke, matrix);
-  drawStroke(ctx, { color: PALETTE[active.colorIndex], points: active.points }, matrix);
-  ctx.strokeStyle = PALETTE[active.colorIndex];
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.arc(pointer.x, pointer.y, 8, 0, Math.PI * 2);
-  ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = '#f1f0d8';
-  ctx.font = 'bold 14px monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(`SPRAY · C colour · drag to paint · G/Enter finish · Esc cancel`, ctx.canvas.width / 2, 36);
-  ctx.fillStyle = PALETTE[active.colorIndex];
-  ctx.fillRect(ctx.canvas.width / 2 - 50, 50, 100, 18);
-  ctx.fillStyle = '#f1f0d8';
-  ctx.fillText(active.wall.name.toUpperCase(), ctx.canvas.width / 2, 82);
 }
-
-function getDebug() {
-  return { active, strokes, start, cycleColor, finish, addPoint };
+function drawWorld(ctx) {
+  seed();
+  for (const r of state.rivals) {
+    if (r.buffed) { ctx.fillStyle = Core.BUFF_COLOR; ctx.globalAlpha = .8;
+      ctx.fillRect(r.x - 34, r.y - 22, 68, 44); ctx.globalAlpha = 1; }
+    else { drawDesign(ctx, r.design, r.x, r.y, 30, r.color, 1);
+      if (r.cover > 0) { ctx.fillStyle = Core.BUFF_COLOR; ctx.globalAlpha = .85;
+        ctx.fillRect(r.x - 34, r.y - 22, 68 * r.cover, 44); ctx.globalAlpha = 1; } }
+  }
+  for (const t of state.tags) {
+    if (t.design === 'freehand' && t.points.length) {
+      ctx.strokeStyle = t.color; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+      t.points.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.stroke();
+    } else drawDesign(ctx, t.design, t.x, t.y, 34, t.color, t.coverage);
+  }
+  for (const can of groundCans) if (!can.taken) {
+    ctx.fillStyle = '#e927a9'; ctx.fillRect(can.x - 5, can.y - 10, 10, 16);
+    ctx.fillStyle = '#f1f0d8'; ctx.fillRect(can.x - 5, can.y - 13, 10, 4);
+  }
+  for (const p of particles) { ctx.globalAlpha = Math.max(0, p.life * 1.6);
+    ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  if (painting && state.cans > 0) { // aim reticle + meter over player
+    const p = aimPoint();
+    ctx.strokeStyle = Core.PALETTE[state.colorIndex]; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#171426'; ctx.fillRect(Player.x - 26, Player.y - 58, 52, 7);
+    ctx.fillStyle = Core.PALETTE[state.colorIndex];
+    ctx.fillRect(Player.x - 25, Player.y - 57, 50 * state.meter / 100, 5);
+  }
 }
-
-export const Spray = { init, start, update, handleEscape, drawWorld, drawOverlay, getDebug };
+function drawOverlay(ctx) {
+  if (!state.cans && !state.completed) return;
+  const zones = Core.zoneCompletion(state);
+  const line = Object.entries(zones).map(([z, v]) => `${z} ${v.pct}%`).join(' · ');
+  ctx.save(); ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(5,4,10,0.72)'; ctx.fillRect(10, ctx.canvas.height - 34, 560, 24);
+  ctx.fillStyle = Core.PALETTE[state.colorIndex];
+  ctx.fillText(`SPRAY ${state.cans} can(s) ${Math.round(state.meter)}% · ${Core.DESIGNS[state.designIndex].name}${state.buffMode ? ' · BUFF' : ''} · tags ${state.completed} buffed ${state.buffed}${line ? ' · ' + line : ''}`, 16, ctx.canvas.height - 18);
+  ctx.restore();
+}
+function handleEscape() { return false; }
+function getDebug() { return { active: painting, strokes, state, start: () => true,
+  cycleColor: () => { state.colorIndex = (state.colorIndex + 1) % Core.PALETTE.length; },
+  finish: () => false, addPoint: () => false, zoneCompletion: () => Core.zoneCompletion(state) }; }
+export const Spray = { init, update, handleEscape, drawWorld, drawOverlay, getDebug };

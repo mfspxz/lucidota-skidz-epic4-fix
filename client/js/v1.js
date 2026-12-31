@@ -260,11 +260,11 @@ function update(dt, game) {
   // S6a: the spray can wakes (it was init'd and never
   // stepped — G starts/finishes a piece, the pointer
   // paints; a finished piece is main.js's painting heat).
-  Spray.update();
+  Spray.update(dt);
   // C browses a stall's stock — unless the spray can is
   // live, where C is its colour key (the spray module
   // reads the same press itself).
-  if (Input.isPressed('color') && !Spray.getDebug().active) {
+  if (Input.isPressed('color') && !Spray.getDebug().active && !Spray.getDebug().state.cans) {
     const t = nearestTarget();
     if (t?.type === 'merch') Merch.cycle(t.ref);
   }
@@ -1307,6 +1307,7 @@ function draw(ctx, camera) {
   // included), service vehicles (the PIGGY patrol cars) and
   // the legacy street people. drawWorld is draw() minus the
   // parked rides — those stay drawRides below (U-047).
+  Spray.drawWorld(ctx);
   Entities.drawWorld(ctx);
   Entities.drawPopulation(ctx);
   drawRival(ctx);
@@ -1566,6 +1567,7 @@ function drawOverlay(ctx) {
     const lines = wrapText(state.dialogue.text, 74);
     lines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 132, height - 94 + index * 20));
   }
+  Spray.drawOverlay(ctx);
   SROS.drawOverlay(ctx);
   // The interior is a full-screen scene: it draws last,
   // over the street view it replaced.

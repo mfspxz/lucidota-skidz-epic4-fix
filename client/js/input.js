@@ -41,6 +41,8 @@ const ACTION_KEYS = {
   KeyX: 'drop-weapon',
   KeyR: 'throw-weapon',
   KeyC: 'color',
+  KeyT: 'spray-design',
+  KeyB: 'spray-buff',
   Enter: 'finish',
   // U-045: dialogue option keys — the number row (and the
   // numpad) pick the dialogue box's numbered options. The
@@ -56,7 +58,7 @@ const ACTION_KEYS = {
   Numpad4: 'choice4'
 };
 
-const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'attack', 'swap-weapon', 'drop-weapon', 'throw-weapon', 'finish', 'choice1', 'choice2', 'choice3', 'choice4'];
+const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'spray-design', 'spray-buff', 'attack', 'swap-weapon', 'drop-weapon', 'throw-weapon', 'finish', 'choice1', 'choice2', 'choice3', 'choice4'];
 
 // Accessibility dials (WO-X04; G3 — config, not buried constants).
 // touchTargetMinPx is the single touch-target dial for the whole
@@ -308,6 +310,11 @@ function resetJoystick(pointerId = joystickPointer, shouldReleaseCapture = true)
   touchMove.x = 0;
   touchMove.y = 0;
   joystickKnob.style.transform = '';
+  // Floating stick returns home (CSS position) on release.
+  if (joystick) {
+    joystick.style.left = ''; joystick.style.top = '';
+    joystick.style.bottom = ''; joystick.classList?.remove('live');
+  }
   if (shouldReleaseCapture) releasePointerCapture(joystickZone, pointerId);
 }
 
@@ -427,6 +434,19 @@ if (joystickZone && joystick && joystickKnob) {
 
     joystickPointer = event.pointerId;
     capturePointer(joystickZone, joystickPointer);
+    // Floating stick: base centres on the thumb-down point
+    // (clamped on-screen) instead of forcing the thumb to a
+    // fixed base — GTA-mobile style. Vector math unchanged:
+    // updateJoystick reads the base rect wherever it sits.
+    try {
+      const r = joystick.offsetWidth / 2 || 56;
+      const x = Math.max(r, Math.min(window.innerWidth - r, event.clientX));
+      const y = Math.max(r, Math.min(window.innerHeight - r, event.clientY));
+      joystick.style.left = `${x - r}px`;
+      joystick.style.top = `${y - r}px`;
+      joystick.style.bottom = 'auto';
+      joystick.classList?.add('live');
+    } catch { /* stub DOM: fixed base still works */ }
     updateJoystick(event);
   });
 
