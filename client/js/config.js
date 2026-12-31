@@ -1,5 +1,9 @@
 // Defines every shared game tuning contract and constant.
 
+// Bundle identity (v18/v19 BUILD_ID rule): dist copy stamped at freeze;
+// inventory hashing normalizes this value to the placeholder.
+export const BUILD_ID = 'skidz-bundle-v20-0000000000';
+
 export const CONFIG = {
   TILE: 32,
   WORLD: {
@@ -58,7 +62,9 @@ export const SW_CACHE = {
   // gained install-time skipWaiting and the shell gained the
   // boot watchdog; the bump gives the fixed worker a clean cache
   // namespace and retires every v4 cache on activate.
-  version: 5,
+  // Version 10 (2026-12-31, DEPLOY-V20): real-art wiring + street-grid
+  // correction + New Year event; live v19 shipped version 9.
+  version: 10,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',
