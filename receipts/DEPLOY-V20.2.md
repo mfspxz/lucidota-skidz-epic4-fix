@@ -1,0 +1,6 @@
+# DEPLOY V20.2 — BLOCKED on Cloudflare approval (2026-12-31)
+- Bundle ready: skidz-bundle-v20.2-f50e92eaac, inventory f50e92eaacb98d4082b0eaade3a87ebd64e898d0118b44f0273ef46ee24cfce7, freeze HEAD 404c6cf7 (visual fixes 94a3e52f, SVG purge daf8069f, GIS 55b671f8, multiplayer client, beg cb1b3725, redteam bfdf6909, SW_CACHE 13), dist-v202-new/ from git archive, 843 content files / 398,162,347 bytes, *.sig+.edge-* excluded.
+- Gate: boot BOOT OK 180 frames; bundle_link PASS 125 modules/991 checks on dist-v202-new.
+- Deploy NOT performed: Cloudflare connector execute approval_expired twice this lane (KV/settings read + assets-upload-session); action not performed, not retried after expiry. Session args prepared: ~/workspace/skidz-release-v16/release/deploy-state/cf-args-session-v202.json
+- Live verified still v20.1-0809a7c7db (play 200, /js/multiplayer.js 404); rollback oldplay v19-01fcb86907 verified 200. Byte-verify of v20.2 pending deploy.
+- Resume on Zack approval tap: execute cf-args-session-v202.json -> bucket uploads local JWT -> PUT worker/skidz-play-worker.js preserving KV bindings SPARKLE_KV/COMPLAINTS_KV + secret SPARKLE_PUBLISH_TOKEN (keep_bindings) + ASSETS run_worker_first -> domain bind -> byte-compare /, /sw.js, /js/config.js -> visual: title, Space, Space, gameplay art/HUD/keys.
